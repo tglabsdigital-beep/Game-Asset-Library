@@ -1,0 +1,17 @@
+{
+  "verified": [],
+  "failures": [
+    {
+      "id": "kenney-nature-kit",
+      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmpc6w6qcxd/asset.zip', 'https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip']' returned non-zero exit status 22."
+    },
+    {
+      "id": "kenney-survival-kit",
+      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmpzyezmby1/asset.zip', 'https://kenney.nl/media/pages/assets/survival-kit/4065a8185b-1712149243/kenney_survival-kit.zip']' returned non-zero exit status 22."
+    },
+    {
+      "id": "kenney-pirate-kit",
+      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmptjucz0rr/asset.zip', 'https://kenney.nl/media/pages/assets/pirate-kit/e6d4bb1525-1771333093/kenney_pirate-kit.zip']' returned non-zero exit status 22."
+    }
+  ]
+}
