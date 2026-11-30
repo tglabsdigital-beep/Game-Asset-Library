@@ -1,75 +1,5 @@
 [
   {
-    "key": "runner",
-    "package": "quaternius-character",
-    "path": "assets/quaternius-character/night-striker.glb",
-    "bytes": 6465208,
-    "meshes": 3,
-    "skins": 1,
-    "animations": [],
-    "external": [],
-    "license": "CC0-1.0",
-    "source": "https://raw.githubusercontent.com/Seyamalam/blood-league-kickoff/main/public/assets/vendor/quaternius/night-striker.glb",
-    "sha256": "a466828c67a4acc9b2413212ce6d9cde235e3aed9b675680c14fd9673858f118"
-  },
-  {
-    "key": "animations",
-    "package": "quaternius-character",
-    "path": "assets/quaternius-character/universal-animation-library.glb",
-    "bytes": 2714756,
-    "meshes": 1,
-    "skins": 1,
-    "animations": [
-      "A_TPose",
-      "Crouch_Fwd_Loop",
-      "Crouch_Idle_Loop",
-      "Dance_Loop",
-      "Death01",
-      "Driving_Loop",
-      "Fixing_Kneeling",
-      "Hit_Chest",
-      "Hit_Head",
-      "Idle_Loop",
-      "Idle_Talking_Loop",
-      "Idle_Torch_Loop",
-      "Interact",
-      "Jog_Fwd_Loop",
-      "Jump_Land",
-      "Jump_Loop",
-      "Jump_Start",
-      "PickUp_Table",
-      "Pistol_Aim_Down",
-      "Pistol_Aim_Neutral",
-      "Pistol_Aim_Up",
-      "Pistol_Idle_Loop",
-      "Pistol_Reload",
-      "Pistol_Shoot",
-      "Punch_Cross",
-      "Punch_Jab",
-      "Push_Loop",
-      "Roll",
-      "Sitting_Enter",
-      "Sitting_Exit",
-      "Sitting_Idle_Loop",
-      "Sitting_Talking_Loop",
-      "Spell_Simple_Enter",
-      "Spell_Simple_Exit",
-      "Spell_Simple_Idle_Loop",
-      "Spell_Simple_Shoot",
-      "Sprint_Loop",
-      "Swim_Fwd_Loop",
-      "Swim_Idle_Loop",
-      "Sword_Attack",
-      "Sword_Idle",
-      "Walk_Formal_Loop",
-      "Walk_Loop"
-    ],
-    "external": [],
-    "license": "CC0-1.0",
-    "source": "https://raw.githubusercontent.com/Seyamalam/blood-league-kickoff/main/public/assets/vendor/quaternius/universal-animation-library.glb",
-    "sha256": "4c748767741a3e495d89667b9a218b690ba9810b9517a12e960780e3ca72c4e9"
-  },
-  {
     "key": "building1",
     "package": "city-kit-commercial",
     "path": "assets/city-kit-commercial/Models/GLB format/building-e.glb",
@@ -710,6 +640,117 @@
       "Walk",
       "Wave"
     ]
+  },
+  {
+    "key": "skateboard",
+    "source": "https://tevy.dev/models/street-skateboard/v1/lod1.glb",
+    "license": "CC0-1.0",
+    "bytes": 721724,
+    "sha256": "974c2ee486aca3c68a4522f57905e044d8e28cd8297c9401a2c169d534700f3e",
+    "wheelNames": [
+      "skateboard_wheel_FL",
+      "skateboard_wheel_FR",
+      "skateboard_wheel_RL",
+      "skateboard_wheel_RR"
+    ]
+  },
+  {
+    "key": "audio-hit",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "file": "Audio/impactMetal_heavy_000.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8"
+  },
+  {
+    "key": "audio-hitSoft",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "file": "Audio/impactSoft_heavy_000.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8"
+  },
+  {
+    "key": "audio-land",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "file": "Audio/impactSoft_medium_000.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8"
+  },
+  {
+    "key": "audio-click",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "file": "Audio/click_001.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232"
+  },
+  {
+    "key": "audio-coin",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "file": "Audio/confirmation_001.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232"
+  },
+  {
+    "key": "audio-power",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "file": "Audio/confirmation_002.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232"
+  },
+  {
+    "key": "audio-reward",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "file": "Audio/confirmation_003.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232"
+  },
+  {
+    "key": "audio-board",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "file": "Audio/select_001.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232"
+  },
+  {
+    "key": "audio-step0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "file": "Audio/footstep00.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"
+  },
+  {
+    "key": "audio-step1",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "file": "Audio/footstep01.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"
+  },
+  {
+    "key": "audio-step2",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "file": "Audio/footstep02.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"
+  },
+  {
+    "key": "audio-step3",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "file": "Audio/footstep03.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"
+  },
+  {
+    "key": "audio-roll",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "file": "Audio/cloth1.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"
+  },
+  {
+    "key": "audio-jump",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "file": "Audio/cloth2.ogg",
+    "license": "CC0-1.0",
+    "archiveSHA256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"
   },
   {
     "key": "gravel",
