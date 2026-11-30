@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { assets } from './embedded-assets.mjs';
 
 const diagnostics = window.metroAssetDiagnostics = {status:'loading', loaded:[], frames:0, clip:null, errors:[], bindings:{}};
@@ -61,6 +63,7 @@ async function initialize() {
   canvas.id='asset-webgl'; canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden';
   input.after(canvas);
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const basisManager=new THREE.LoadingManager();basisManager.setURLModifier(url=>url.endsWith('basis_transcoder.js')?'data:text/javascript;base64,'+assets.basisJs:url.endsWith('basis_transcoder.wasm')?'data:application/wasm;base64,'+assets.basisWasm:url);const ktx2=new KTX2Loader(basisManager).setTranscoderPath('metro-basis/').setWorkerLimit(1).detectSupport(renderer);loader.setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
