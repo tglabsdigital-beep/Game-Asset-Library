@@ -178,12 +178,12 @@ func create_world() -> void:
 	create_held_tool()
 	for i in range(94):
 		var angle = rng.randf_range(0,TAU)
-		var radius = rng.randf_range(9,65)
+		var radius = sqrt(rng.randf()) * 56.0 + 9.0
 		var x = cos(angle)*radius
 		var z = sin(angle)*radius
 		if Vector2(x,z-55).length() < 6: continue
 		var kind = "palm" if i%3==0 else "tree"
-		add_resource(kind, "wood", Vector3(x,height_at(x,z),z),rng.randf_range(4.5,8.0),4)
+		add_resource(kind, "wood", Vector3(x,height_at(x,z),z),rng.randf_range(8.0,14.0),4)
 	for i in range(95):
 		var angle = rng.randf_range(0,TAU)
 		var radius = rng.randf_range(5,70)
@@ -211,9 +211,9 @@ func create_world() -> void:
 			var x = cos(a)*23
 			var z = sin(a)*23
 			add_resource("animal","animal",Vector3(x,height_at(x,z),z),1.1,2)
-	for i in range(112):
+	for i in range(180):
 		var a = rng.randf_range(0,TAU)
-		var r = rng.randf_range(10,63)
+		var r = sqrt(rng.randf()) * 53.0 + 10.0
 		var x = cos(a)*r
 		var z = sin(a)*r
 		if height_at(x,z)<0.6: continue
@@ -225,7 +225,7 @@ func create_world() -> void:
 				mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Nearby guaranteed starter resources.
 	add_resource("rock","stone",Vector3(3,height_at(3,50),50),1.2,3)
-	add_resource("tree","wood",Vector3(-4,height_at(-4,49),49),4.5,4)
+	add_resource("tree","wood",Vector3(-4,height_at(-4,49),49),9.0,4)
 	add_resource("fruit","fruit",Vector3(2,height_at(2,48),48),0.18,2)
 
 func create_terrain() -> void:
@@ -1105,6 +1105,8 @@ func capture_test() -> void:
 		return
 	close_panel()
 	show_main()
+	if is_instance_valid(held_tool):
+		held_tool.hide()
 	if not await capture_frame("res://build/menu.png"):
 		get_tree().quit(1)
 		return
