@@ -1,0 +1,36 @@
+name: Metro Rush asset import
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-metro-rush.yml'
+      - 'scripts/import_metro_rush_assets.py'
+permissions:
+  contents: write
+concurrency:
+  group: metro-rush-assets
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract licensed GLB assets
+        run: python3 scripts/import_metro_rush_assets.py
+      - name: Publish verified files and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/metro-rush
+          for folder in 3D-Models/kenney Environments/kenney Animations/animations; do
+            if [ -d "$folder" ]; then git add "$folder"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Import verified Metro Rush assets"
+            git pull --rebase
+            git push
+          fi
+      - name: Require all packs and at least one GLB
+        run: python3 -c 'import json; d=json.load(open("games/metro-rush/asset-manifest.json")); assert not d["failures"] and d["models"], d["failures"]'
