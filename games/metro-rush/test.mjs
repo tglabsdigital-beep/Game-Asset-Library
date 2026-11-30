@@ -60,6 +60,13 @@ try {
   const before=await page.evaluate(()=>{run.objects=[];run.power.board=0;run.power.shield=0;run.inv=0;run.lane=0;run.x=0;run.y=0;run.roof=0;run.vy=0;run.roll=0;run.objects.push({type:'coin',lane:0,z:.15,height:.85,done:false});return run.coins;});
   await page.waitForFunction(n=>run.coins>n,before,{timeout:10000});
   assert(await page.evaluate(n=>run.coins>n,before),'Coin pickup');
+  await page.evaluate(()=>{run.objects=[];run.power.magnet=8;run.lane=0;run.x=0;run.y=0;run.vy=0;window.magnetCoin={type:'coin',lane:1,z:8,height:.85,done:false};window.magnetBefore=run.coins;run.objects.push(window.magnetCoin);});
+  await page.waitForFunction(()=>window.magnetCoin.pull&&window.magnetCoin.pullX<2.9&&run.coins===window.magnetBefore);
+  assert(await page.evaluate(()=>window.magnetCoin.pullX>0&&!window.magnetCoin.done),'Magnet moves side coin before credit');
+  await page.screenshot({path:path.join(root,'dist/magnet.png')});
+  await page.waitForFunction(()=>window.magnetCoin.done&&run.coins===window.magnetBefore+1);
+  assert(await page.evaluate(()=>window.magnetCoin.credited),'Magnet credits arrival exactly once');
+  await page.evaluate(()=>{run.power.magnet=0;});
   await page.evaluate(()=>{run.objects=[{type:'train',lane:0,z:4.25,length:8,done:false}];});
   await page.waitForFunction(()=>run.crashStarted&&window.metroAssetDiagnostics.clip==='Hit_Chest');
   assert(await page.evaluate(()=>run.crashStarted&&run.crashObstacle.z>3.5),'Train remains at contact point during impact');
