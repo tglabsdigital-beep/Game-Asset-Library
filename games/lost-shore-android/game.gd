@@ -54,19 +54,45 @@ var action_stream: AudioStreamWAV
 var active_panel = ""
 var hits = 0
 var smoke = false
+var graphics_quality = 1
+var look_sensitivity = 0.0045
+var audio_enabled = true
+var ambience: AudioStreamPlayer
+var footstep: AudioStreamPlayer
+var foot_timer = 0.0
+var ui_timer = 0.0
+var decorative: Array[Node3D] = []
+var pbr_terrain: ShaderMaterial
+var held_tool: Node3D
+var hit_motion = 0.0
+var settings_return = "pause"
+var body_font: Font
+var display_font: Font
+var oxygen = 100.0
+var diving = false
+var oxygen_label: Label
+var settings_path = "user://lost_shore_settings.cfg"
 
 func _ready() -> void:
 	smoke = "--smoke" in OS.get_cmdline_user_args()
 	rng.seed = WORLD_SEED
 	load_models()
+	body_font = load("res://assets/fonts/body.ttf")
+	display_font = load("res://assets/fonts/display.ttf")
+	load_settings()
 	create_world()
 	create_ui()
 	create_audio()
+	apply_quality()
+	update_safe_area()
+	get_viewport().size_changed.connect(update_safe_area)
+	if "--capture" in OS.get_cmdline_user_args():
+		call_deferred("capture_test")
 	if smoke:
 		call_deferred("smoke_test")
 
 func load_models() -> void:
-	for key in ["palm","tree","rock","bush","log","fire","tent","fruit","fish","boat","crate","axe","spear","animal","water"]:
+	for key in ["palm","tree","rock","bush","log","fire","tent","fruit","fish","boat","crate","axe","spear","animal","water","stump","fern","grass"]:
 		var path = "res://assets/" + key + ".glb"
 		if ResourceLoader.exists(path):
 			var scene = load(path)
@@ -116,10 +142,13 @@ func create_world() -> void:
 	sky_material.ground_bottom_color = Color("#347e82")
 	sky_material.ground_horizon_color = Color("#c8e4dd")
 	sky.sky_material = sky_material
+	var panorama = PanoramaSkyMaterial.new()
+	panorama.panorama = load("res://assets/sky.hdr")
+	sky.sky_material = panorama
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("#b3cad0")
-	environment.ambient_light_energy = 0.65
+	environment.ambient_light_energy = 0.53
 	environment.fog_enabled = true
 	environment.fog_light_color = Color("#b2d3ce")
 	environment.fog_density = 0.003
@@ -143,6 +172,7 @@ func create_world() -> void:
 	camera.fov = 76
 	camera.far = 240
 	player.add_child(camera)
+	create_held_tool()
 	for i in range(94):
 		var angle = rng.randf_range(0,TAU)
 		var radius = rng.randf_range(9,65)
@@ -178,6 +208,15 @@ func create_world() -> void:
 			var x = cos(a)*23
 			var z = sin(a)*23
 			add_resource("animal","animal",Vector3(x,height_at(x,z),z),1.1,2)
+	for i in range(48):
+		var a = rng.randf_range(0,TAU)
+		var r = rng.randf_range(10,63)
+		var x = cos(a)*r
+		var z = sin(a)*r
+		if height_at(x,z)<0.6: continue
+		var kind = ["fern","grass","stump","log"][i%4]
+		var detail = model_at(kind,Vector3(x,height_at(x,z),z),rng.randf_range(.7,1.8),a)
+		if detail != null: decorative.append(detail)
 	# Nearby guaranteed starter resources.
 	add_resource("rock","stone",Vector3(3,height_at(3,50),50),1.2,3)
 	add_resource("tree","wood",Vector3(-4,height_at(-4,49),49),4.5,4)
@@ -186,28 +225,32 @@ func create_world() -> void:
 func create_terrain() -> void:
 	var st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var step = 2.5
-	for iz in range(72):
-		for ix in range(72):
+	var step = 1.5
+	for iz in range(120):
+		for ix in range(120):
 			var x = -90.0+ix*step
 			var z = -90.0+iz*step
 			var points = [Vector2(x,z),Vector2(x+step,z),Vector2(x,z+step),Vector2(x+step,z+step)]
-			for idx in [0,2,1,1,2,3]:
+			for idx in [0,1,2,1,3,2]:
 				var p: Vector2 = points[idx]
 				var y = height_at(p.x,p.y)
 				var color = Color("#c8b483").lerp(Color("#547b43"),smoothstep(0.6,3.0,y))
 				color = color.lerp(Color("#395a35"),smoothstep(5.0,13.0,y))
 				color = color.lightened(0.06*sin(p.x*1.1+p.y*0.72))
 				st.set_color(color)
+				st.set_uv(p*.36)
 				st.add_vertex(Vector3(p.x,y,p.y))
+	st.index()
 	st.generate_normals()
+	st.generate_tangents()
 	var terrain = MeshInstance3D.new()
 	terrain.mesh = st.commit()
-	var mat = StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.92
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	terrain.material_override = mat
+	pbr_terrain=ShaderMaterial.new()
+	pbr_terrain.shader=load("res://terrain.gdshader")
+	for pair in [["sand","sand"],["forest","forest"],["rock","rockground"]]:
+		for channel in [["color","diff"],["normal","nor_gl"],["rough","rough"]]:
+			pbr_terrain.set_shader_parameter(pair[0]+"_"+channel[0],load("res://assets/materials/"+pair[1]+"/"+channel[1]+".jpg"))
+	terrain.material_override=pbr_terrain
 	world.add_child(terrain)
 
 func create_ocean() -> void:
@@ -229,12 +272,16 @@ void vertex(){
 }
 void fragment(){
 	float wave = sin(world_pos.x*.55+world_pos.z*.31+TIME)*cos(world_pos.z*.48-TIME*.9);
-	float edge = smoothstep(62.0,91.0,length(world_pos.xz));
-	ALBEDO = mix(vec3(.16,.66,.62),vec3(.028,.22,.34),edge)+wave*.025;
-	ROUGHNESS=.22;
+	float r=length(world_pos.xz);
+	float a=atan(world_pos.z,world_pos.x);
+	float coast=77.0+5.0*sin(a*3.0)+3.0*cos(a*7.0);
+	float edge=smoothstep(coast-19.0,coast+10.0,r);
+	float foam=pow(max(0.0,sin((r-coast)*2.0-TIME*1.2+sin(a*18.0)*.6)),6.0)*(1.0-smoothstep(0.0,5.0,abs(r-coast+14.0)));
+	ALBEDO=mix(mix(vec3(.09,.43,.37),vec3(.025,.12,.18),edge)+wave*.025,vec3(.67,.82,.79),foam*.64);
+	ROUGHNESS=.32;
 	SPECULAR=.65;
 	NORMAL_MAP=vec3(.5+wave*.09,.5+sin(world_pos.z+TIME)*.09,1.);
-	ALPHA=.88;
+	ALPHA=.78+edge*.17;
 }
 """
 	water_material = ShaderMaterial.new()
@@ -260,7 +307,7 @@ func add_building(kind: String, pos: Vector3) -> bool:
 		model.add_child(light)
 	return true
 
-func style(bg: Color, border: Color, radius: int = 12) -> StyleBoxFlat:
+func style(bg: Color, border: Color, radius: int = 5) -> StyleBoxFlat:
 	var s = StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = border
@@ -268,14 +315,18 @@ func style(bg: Color, border: Color, radius: int = 12) -> StyleBoxFlat:
 	s.set_corner_radius_all(radius)
 	s.content_margin_left = 16
 	s.content_margin_right = 16
-	s.content_margin_top = 10
-	s.content_margin_bottom = 10
+	s.content_margin_top = 7
+	s.content_margin_bottom = 7
 	return s
 
 func label(text: String, size: int = 20, color: Color = Color("#f3f1e4")) -> Label:
 	var l = Label.new()
 	l.text = text
+	l.add_theme_font_override("font",display_font if size>=19 else body_font)
 	l.add_theme_font_size_override("font_size",size)
+	l.add_theme_color_override("font_shadow_color",Color(0,0,0,.75))
+	l.add_theme_constant_override("shadow_offset_x",1)
+	l.add_theme_constant_override("shadow_offset_y",2)
 	l.add_theme_color_override("font_color",color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
@@ -284,11 +335,12 @@ func button(text: String, callback: Callable, size: Vector2 = Vector2(150,53)) -
 	var b = Button.new()
 	b.text = text
 	b.custom_minimum_size = size
-	b.add_theme_font_size_override("font_size",20)
-	b.add_theme_stylebox_override("normal",style(Color("#d91b3033"),Color("#82b5ac")))
-	b.add_theme_stylebox_override("pressed",style(Color("#c0795031"),Color("#f1cb83")))
-	b.add_theme_stylebox_override("hover",style(Color("#db385452"),Color("#bde4d7")))
-	b.add_theme_stylebox_override("focus",style(Color("#db385452"),Color("#f1cb83")))
+	b.add_theme_font_override("font",display_font)
+	b.add_theme_font_size_override("font_size",23)
+	b.add_theme_stylebox_override("normal",style(Color("#202a2bd9"),Color("#6b7569")))
+	b.add_theme_stylebox_override("pressed",style(Color("#795031e8"),Color("#f1cb83")))
+	b.add_theme_stylebox_override("hover",style(Color("#35413de8"),Color("#a6aa92")))
+	b.add_theme_stylebox_override("focus",style(Color("#35413de8"),Color("#f1cb83")))
 	b.pressed.connect(callback)
 	return b
 
@@ -315,12 +367,16 @@ func create_ui() -> void:
 	place(vitals,0,0,0,0,Vector4(30,24,226,180))
 	for entry in [["SAĞLIK","#d97861"],["AÇLIK","#dbb96e"],["SUSUZLUK","#6bbfdb"],["ENERJİ","#a1c98a"]]:
 		var line = HBoxContainer.new()
-		line.add_child(label(entry[0],13))
+		line.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		var name_label=label(entry[0],14)
+		name_label.custom_minimum_size.x=86
+		line.add_child(name_label)
 		var b = ProgressBar.new()
-		b.custom_minimum_size=Vector2(104,12)
+		b.custom_minimum_size=Vector2(116,15)
+		b.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		b.show_percentage=false
 		b.value=100
-		b.add_theme_stylebox_override("background",style(Color("#b020292b"),Color("#4e6d68"),4))
+		b.add_theme_stylebox_override("background",style(Color("#20292bb0"),Color("#4e6d68"),4))
 		b.add_theme_stylebox_override("fill",style(Color(entry[1]),Color(entry[1]),4))
 		line.add_child(b)
 		vitals.add_child(line)
@@ -346,6 +402,16 @@ func create_ui() -> void:
 	notice_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(notice_label)
 	place(notice_label,.5,1,.5,1,Vector4(-310,-105,310,-55))
+	oxygen_label=label("",18,Color("#c7e8ed"))
+	hud.add_child(oxygen_label)
+	place(oxygen_label,.5,0,.5,0,Vector4(-95,82,170,110))
+	var hotbar=HBoxContainer.new()
+	hud.add_child(hotbar)
+	place(hotbar,.5,1,.5,1,Vector4(-210,-82,210,-21))
+	for item in ["axe","spear","fruit","cooked"]:
+		var slot=button(ITEM_NAMES[item],select_slot.bind(item),Vector2(96,58))
+		slot.add_theme_font_size_override("font_size",18)
+		hotbar.add_child(slot)
 	var top_buttons=HBoxContainer.new()
 	hud.add_child(top_buttons)
 	place(top_buttons,1,0,1,0,Vector4(-430,25,-24,80))
@@ -354,35 +420,36 @@ func create_ui() -> void:
 	top_buttons.add_child(button("DURAKLAT",func(): show_pause(),Vector2(125,52)))
 	var actions=VBoxContainer.new()
 	hud.add_child(actions)
-	place(actions,1,1,1,1,Vector4(-210,-255,-24,-29))
-	actions.add_child(button("ETKİLEŞİM",func(): interact(),Vector2(180,61)))
-	actions.add_child(button("VURUŞ",func(): interact(true),Vector2(180,61)))
-	var run=button("KOŞ / YÜZ",func(): pass,Vector2(180,61))
+	place(actions,1,1,1,1,Vector4(-194,-280,-24,-24))
+	actions.add_child(button("ETKİLEŞİM",func(): interact(),Vector2(162,55)))
+	actions.add_child(button("VURUŞ",func(): interact(true),Vector2(162,55)))
+	var run=button("KOŞ / YÜZ",func(): pass,Vector2(162,55))
 	run.button_down.connect(func(): sprinting=true)
 	run.button_up.connect(func(): sprinting=false)
 	actions.add_child(run)
+	actions.add_child(button("DAL / ÇIK",toggle_dive,Vector2(162,50)))
 	touch_draw=Control.new()
 	touch_draw.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	hud.add_child(touch_draw)
 	place(touch_draw,0,1,0,1,Vector4(24,-220,220,-24))
 	touch_draw.draw.connect(draw_joystick)
 	panel=PanelContainer.new()
-	panel.add_theme_stylebox_override("panel",style(Color("#f017292b"),Color("#678b83"),18))
+	panel.add_theme_stylebox_override("panel",style(Color("#17201ff5"),Color("#747c68"),18))
 	hud.add_child(panel)
 	place(panel,.5,.5,.5,.5,Vector4(-275,-254,275,254))
 	panel.hide()
 	menu=PanelContainer.new()
-	menu.add_theme_stylebox_override("panel",style(Color("#ed122629"),Color("#6e9b90"),20))
+	menu.add_theme_stylebox_override("panel",style(Color("#141d1ded"),Color("#8e9274"),20))
 	hud.add_child(menu)
 	place(menu,.5,.5,.5,.5,Vector4(-330,-235,330,235))
 	show_main()
 
 func draw_joystick() -> void:
 	var c=Vector2(98,98)
-	touch_draw.draw_circle(c,84,Color("#30202e2e"))
-	touch_draw.draw_arc(c,84,0,TAU,64,Color("#99bed4ca"),2,true)
-	touch_draw.draw_circle(c+joystick*50,30,Color("#a2a8c0b3"))
-	touch_draw.draw_arc(c+joystick*50,30,0,TAU,48,Color("#eadfd1a5"),2,true)
+	touch_draw.draw_circle(c,84,Color("#202e2e40"))
+	touch_draw.draw_arc(c,84,0,TAU,64,Color("#bed4ca99"),2,true)
+	touch_draw.draw_circle(c+joystick*50,30,Color("#a8c0b3a2"))
+	touch_draw.draw_arc(c+joystick*50,30,0,TAU,48,Color("#dfd1a5ea"),2,true)
 
 func clear_container(c: Control) -> VBoxContainer:
 	for child in c.get_children():
@@ -397,15 +464,17 @@ func show_main() -> void:
 	started=false
 	menu.show()
 	var box=clear_container(menu)
-	box.add_child(label("T G L A B S   /   H A Y A T T A   K A L M A",16,Color("#92b6aa")))
-	box.add_child(label("KAYIP KIYI",56,Color("#f0e1bc")))
-	box.add_child(label("Islak kum. Yabancı bir ada. Tek bir çıkış.",21))
+	box.add_child(label("TGLABS   /   HAYATTA KALMA",16,Color("#92b6aa")))
+	box.add_child(label("KAYIP KIYI",72,Color("#f0e1bc")))
+	box.add_child(label("HAYATTA KAL  /  İNŞA ET  /  KAÇ",21))
 	box.add_child(label("Sol parmak: hareket  •  Sağ parmak: bakış",17))
 	box.add_child(button("YENİ OYUN",func(): new_game()))
 	var resume=button("KALDIĞIN YERDEN",func(): load_game())
 	resume.disabled=not FileAccess.file_exists(SAVE_PATH)
 	box.add_child(resume)
-	box.add_child(label("Android  /  Çevrimdışı  /  Türkçe",15,Color("#8eb5a9")))
+	box.add_child(button("AYARLAR",func(): show_settings("menu")))
+	box.add_child(label("ÇEVRİMDIŞI   •   ANDROID   •   0.2.0",15,Color("#a5a99b")))
+	set_game_controls(false)
 
 func new_game() -> void:
 	inventory={"wood":0,"stone":0,"fiber":0,"fruit":2,"fish":0,"cooked":0,"axe":0,"spear":0}
@@ -416,6 +485,9 @@ func new_game() -> void:
 	started=true
 	menu.hide()
 	panel.hide()
+	set_game_controls(true)
+	diving=false
+	oxygen=100
 	player.position=Vector3(0,height_at(0,55)+1.7,55)
 	yaw=0
 	pitch=-0.08
@@ -435,6 +507,7 @@ func show_pause() -> void:
 	var box=panel.get_child(0)
 	box.add_child(button("DEVAM ET",func(): close_panel()))
 	box.add_child(button("KAYDET",func(): save_game(); notify("Oyun kaydedildi.")))
+	box.add_child(button("AYARLAR",func(): show_settings("pause")))
 	box.add_child(button("ANA MENÜ",func(): save_game(); close_panel(); show_main()))
 
 func open_panel(id: String, title: String) -> VBoxContainer:
@@ -575,6 +648,7 @@ func interact(attack: bool=false) -> void:
 		notify("Avlanmak için mızrak kullan.")
 		return
 	var amount=2 if kind=="wood" and inventory.get("axe",0)>0 else 1
+	hit_motion=1.0
 	amount=mini(amount,int(e.left))
 	if kind=="crate":
 		inventory.wood+=3
@@ -599,6 +673,7 @@ func notify(text: String) -> void:
 	notice_time=3.1
 
 func update_ui() -> void:
+	oxygen_label.text="OKSİJEN  %d%%"%int(oxygen) if oxygen<99 else ""
 	for i in range(4): bars[i].value=stats[i]
 	var day=1+int(elapsed/420)
 	var hour=fmod(8.0+elapsed/420*24.0,24.0)
@@ -626,6 +701,19 @@ func _process(delta: float) -> void:
 	sun.light_energy=daylight*(1.25-weather*.55)
 	environment.ambient_light_energy=.22+daylight*.48
 	environment.fog_density=.003+weather*.008
+	var underwater=player.position.y<-.08
+	oxygen=clampf(oxygen+delta*(-8.5 if underwater else 24.0),0,100)
+	if oxygen<=0: stats.x=maxf(0,stats.x-delta*9.0)
+	if held_tool:
+		hit_motion=maxf(0,hit_motion-delta*4.0)
+		held_tool.rotation.x=-.28-sin(hit_motion*PI)*.85
+		held_tool.visible=inventory.get("axe",0)>0
+	if audio_enabled and footstep and velocity.length()>.7 and not underwater:
+		foot_timer-=delta
+		if foot_timer<=0:
+			footstep.pitch_scale=rng.randf_range(.88,1.14)
+			footstep.play()
+			foot_timer=.39 if sprinting else .58
 	stats.y=maxf(0,stats.y-delta*.20)
 	stats.z=maxf(0,stats.z-delta*.34)
 	if stats.y<=0 or stats.z<=0: stats.x=maxf(0,stats.x-delta*2.4)
@@ -653,7 +741,11 @@ func _process(delta: float) -> void:
 	if save_timer>=20:
 		save_timer=0
 		save_game()
-	update_ui()
+	ui_timer+=delta
+	if ui_timer>.10:
+		ui_timer=0
+		update_ui()
+		update_detail_visibility()
 
 func _physics_process(delta: float) -> void:
 	if not started or paused_game or ended: return
@@ -683,7 +775,10 @@ func _physics_process(delta: float) -> void:
 			next.x=player.position.x
 			next.z=player.position.z
 			break
-	next.y=lerpf(player.position.y,maxf(-.65,height_at(next.x,next.z)+1.7),1-exp(-delta*12))
+	if not in_water: diving=false
+	var target_y=maxf(.6,height_at(next.x,next.z)+1.7)
+	if diving and height_at(next.x,next.z)<-.1: target_y=maxf(-.9,height_at(next.x,next.z)+.35)
+	next.y=lerpf(player.position.y,target_y,1-exp(-delta*12))
 	player.position=next
 	player.rotation.y=yaw
 	camera.rotation.x=pitch
@@ -718,11 +813,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			joystick=((event.position-touch_origin)/70.0).limit_length(1)
 			touch_draw.queue_redraw()
 		elif event.index==look_finger:
-			yaw-=event.relative.x*.0045
-			pitch=clampf(pitch-event.relative.y*.0045,-1.15,1.15)
+			yaw-=event.relative.x*look_sensitivity
+			pitch=clampf(pitch-event.relative.y*look_sensitivity,-1.15,1.15)
 	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		yaw-=event.relative.x*.0045
-		pitch=clampf(pitch-event.relative.y*.0045,-1.15,1.15)
+		yaw-=event.relative.x*look_sensitivity
+		pitch=clampf(pitch-event.relative.y*look_sensitivity,-1.15,1.15)
 
 func save_game() -> void:
 	if not started or ended: return
@@ -772,24 +867,166 @@ func finish(success: bool) -> void:
 func create_audio() -> void:
 	sound=AudioStreamPlayer.new()
 	add_child(sound)
-	action_stream=AudioStreamWAV.new()
-	action_stream.format=AudioStreamWAV.FORMAT_16_BITS
-	action_stream.mix_rate=22050
-	var data=PackedByteArray()
-	data.resize(4400)
-	for i in range(2200):
-		var t=float(i)/22050
-		var value=int(sin(t*TAU*340)*exp(-t*45)*6000)
-		data.encode_s16(i*2,value)
-	action_stream.data=data
-	sound.stream=action_stream
-	sound.volume_db=-10
+	sound.stream=load("res://assets/audio/impact.ogg")
+	sound.volume_db=-12
+	footstep=AudioStreamPlayer.new()
+	add_child(footstep)
+	footstep.stream=load("res://assets/audio/footstep.ogg")
+	footstep.volume_db=-18
+	music=AudioStreamPlayer.new()
+	add_child(music)
+	music.stream=load("res://assets/audio/music.ogg")
+	music.volume_db=-26
+	music.finished.connect(func(): if audio_enabled: music.play())
+	ambience=AudioStreamPlayer.new()
+	add_child(ambience)
+	ambience.stream=load("res://assets/audio/ambience.ogg")
+	ambience.volume_db=-17
+	ambience.finished.connect(func(): if audio_enabled: ambience.play())
+	apply_audio()
 
 func play_action() -> void:
-	sound.play()
+	if audio_enabled and sound:
+		sound.pitch_scale=rng.randf_range(.94,1.08)
+		sound.play()
+
+func apply_audio() -> void:
+	if not music or not ambience: return
+	if audio_enabled:
+		if not music.playing: music.play()
+		if not ambience.playing: ambience.play()
+	else:
+		music.stop()
+		ambience.stop()
+		footstep.stop()
+		sound.stop()
+
+func load_settings() -> void:
+	var cfg=ConfigFile.new()
+	if cfg.load(settings_path)==OK:
+		graphics_quality=clampi(int(cfg.get_value("game","quality",1)),0,2)
+		look_sensitivity=clampf(float(cfg.get_value("game","sensitivity",.0045)),.002,.009)
+		audio_enabled=bool(cfg.get_value("game","audio",true))
+
+func save_settings() -> void:
+	var cfg=ConfigFile.new()
+	cfg.set_value("game","quality",graphics_quality)
+	cfg.set_value("game","sensitivity",look_sensitivity)
+	cfg.set_value("game","audio",audio_enabled)
+	cfg.save(settings_path)
+
+func apply_quality() -> void:
+	Engine.max_fps=30 if graphics_quality==0 else 60
+	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if graphics_quality<2 else Viewport.MSAA_2X
+	sun.shadow_enabled=graphics_quality>0
+	sun.directional_shadow_max_distance=35.0 if graphics_quality==1 else 65.0
+	camera.far=140.0 if graphics_quality==0 else 230.0
+	update_detail_visibility()
+
+func update_detail_visibility() -> void:
+	for i in range(decorative.size()):
+		var detail=decorative[i]
+		detail.visible=(graphics_quality>0 or i%3==0) and detail.position.distance_squared_to(player.position)<(2500.0 if graphics_quality==2 else 900.0)
+
+func show_settings(origin: String) -> void:
+	settings_return=origin
+	if origin=="menu": menu.hide()
+	var box=open_panel("settings","AYARLAR")
+	box.add_child(label("GRAFİK KALİTESİ",18,Color("#b8beac")))
+	var quality=OptionButton.new()
+	quality.add_item("Düşük  /  30 FPS hedefi")
+	quality.add_item("Dengeli  /  60 FPS hedefi")
+	quality.add_item("Yüksek  /  Gelişmiş gölgeler")
+	quality.select(graphics_quality)
+	quality.custom_minimum_size.y=45
+	quality.item_selected.connect(func(index): graphics_quality=index; apply_quality(); save_settings())
+	box.add_child(quality)
+	box.add_child(label("KAMERA HASSASİYETİ",18))
+	var slider=HSlider.new()
+	slider.min_value=.002
+	slider.max_value=.009
+	slider.step=.0005
+	slider.value=look_sensitivity
+	slider.custom_minimum_size.y=42
+	slider.value_changed.connect(func(value): look_sensitivity=value; save_settings())
+	box.add_child(slider)
+	var audio=CheckButton.new()
+	audio.text="Müzik ve ortam sesleri"
+	audio.button_pressed=audio_enabled
+	audio.toggled.connect(func(value): audio_enabled=value; apply_audio(); save_settings())
+	box.add_child(audio)
+	box.add_child(button("LİSANSLAR",func(): show_credits()))
+	box.add_child(button("GERİ",func(): close_settings()))
+
+func close_settings() -> void:
+	close_panel()
+	if settings_return=="menu":
+		show_main()
+	else:
+		show_pause()
+
+func show_credits() -> void:
+	var box=open_panel("credits","VARLIK LİSANSLARI")
+	var l=label("Poly Haven, Kenney — CC0.\nMüzik: Ragnar Random — CC0.\nAyak sesleri: Fantozzi — CC0.\nDoğa sesleri: Antoine Goumain (Antoinemax), CC BY 4.0.\nOgg formatına dönüştürüldü.\nopengameart.org/content/nature-sounds-pack\ncreativecommons.org/licenses/by/4.0/\nBarlow Condensed, Noto Sans — OFL 1.1.",16)
+	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x=460
+	box.add_child(l)
+	box.add_child(button("GERİ",func(): show_settings(settings_return)))
+
+func update_safe_area() -> void:
+	if not hud or OS.get_name()!="Android": return
+	var safe=DisplayServer.get_display_safe_area()
+	var window_size=DisplayServer.window_get_size()
+	if window_size.x<=0 or window_size.y<=0: return
+	var view=get_viewport().get_visible_rect().size
+	var ratio=view/Vector2(window_size)
+	hud.offset_left=maxf(0,safe.position.x*ratio.x)
+	hud.offset_top=maxf(0,safe.position.y*ratio.y)
+	hud.offset_right=-maxf(0,(window_size.x-safe.end.x)*ratio.x)
+	hud.offset_bottom=-maxf(0,(window_size.y-safe.end.y)*ratio.y)
+
+func set_game_controls(value: bool) -> void:
+	for child in hud.get_children():
+		if child!=menu and child!=panel:
+			child.visible=value
+
+func select_slot(item: String) -> void:
+	if not started or paused_game or ended: return
+	if item=="fruit": consume("fruit",18,4)
+	elif item=="cooked": consume("cooked",35,0)
+	elif inventory.get(item,0)>0: notify("Hazır: "+ITEM_NAMES[item])
+	else: notify("Önce üretmelisin.")
+
+func toggle_dive() -> void:
+	if not started or paused_game: return
+	if height_at(player.position.x,player.position.z)<-.1:
+		diving=not diving
+	else: notify("Dalmak için suya gir.")
+
+func create_held_tool() -> void:
+	if not models.has("axe"): return
+	held_tool=models["axe"].instantiate() as Node3D
+	camera.add_child(held_tool)
+	held_tool.position=Vector3(.40,-.38,-.75)
+	held_tool.rotation_degrees=Vector3(-18,0,32)
+	held_tool.scale=Vector3.ONE*.7
+	held_tool.hide()
+
+func capture_test() -> void:
+	new_game()
+	graphics_quality=2
+	apply_quality()
+	await get_tree().create_timer(2.0).timeout
+	await RenderingServer.frame_post_draw
+	var image=get_viewport().get_texture().get_image()
+	if image and not image.is_empty():
+		image.save_png("res://build/gameplay.png")
+		print("LOST_SHORE_CAPTURE_PASS ",image.get_size())
+	get_tree().quit()
 
 func smoke_test() -> void:
 	new_game()
+	await get_tree().process_frame
 	var failures=[]
 	if models.size()<6: failures.append("model import")
 	if resources.size()<100: failures.append("resource population")
@@ -807,6 +1044,11 @@ func smoke_test() -> void:
 	load_game()
 	if inventory.get("wood",0)<=0: failures.append("save load")
 	if not built.any(func(b):return b.kind=="boat"): failures.append("building persistence")
+	if not pbr_terrain or not music.stream or not ambience.stream or not footstep.stream or not sound.stream: failures.append("production assets")
+	for q in range(3):
+		graphics_quality=q
+		apply_quality()
+	await get_tree().process_frame
 	if failures.is_empty():
 		print("LOST_SHORE_SMOKE_PASS models=",models.size()," resources=",resources.size())
 		get_tree().quit(0)
