@@ -1,0 +1,19 @@
+# Mobile game release gates — lessons from Metro Rush V1–V8
+Scope: every single-HTML mobile game in this repository; Turkish UI unless otherwise requested.
+
+## Art and animation
+- Approve an actual in-engine character and environment shot first. Do not confuse concept/key art with gameplay quality, UV tint with modeled clothes, or static pose with animation. Maintain an art bible, silhouettes, palette, materials, readable hazards, and consistent in-game portraits.
+- AI-generate original non-animated icons, branding, backgrounds and UI art where useful. Crop individual elements, retain alpha, optimize and embed them. Dynamic labels, prices, inventory, buttons and state are real UI, not baked images. Use a live animated 3D lobby for a 3D runner.
+- Select licensed production-ready rigs and animation assets. Verify mesh, skin, UV, material, bone mapping and actual frame output. Test idle/run/sprint/jump/land/roll/impact/fall/board poses and transitions on all avatars. A native clip or authored, verified retarget is preferred over unrelated pose reuse.
+- Integrate FX, Foley and music with events and respect accessibility/reduced motion. Keep visuals, collision volumes, and simulation in agreement: coin magnet must visibly move coins in 3D, then credit once at arrival; board must meet shoes, protected impacts must not erase obstacles.
+
+## Engineering and GitHub
+- Inspect existing files, git status, current behavior, tests, AGENTS and requirements before editing. Use separate simulation, rendering, audio, UI, asset manifest and deterministic test modules. Keep source and final combined distribution reproducible.
+- Pin dependencies and upstream licenses/checksums; validate archives and GLB dependencies, bundle compression decoders and offline assets, test offline. Use callback replacement for inline bundle injection to avoid dollar interpolation and escape script terminators.
+- Never silently fall back to old graphics. Report failed initialization; gate start on actual ready state. Maintain a deterministic world-space chunk pool; recycle only behind camera. Validate safe obstacle paths, collision boundaries, camera occlusion, spawn continuity and sustained performance.
+- GitHub Actions: build, syntax/type checks, browser smoke and behavioral E2E with offline actual WebGL, screenshots/video and artifact SHA; avoid screenshot-only or mock-only release evidence. Reproduce each reported bug, add regression checks before fixes. Inspect final combined file, not separate engines/UI. Check mobile and desktop layouts, touch, persistence, pause/resume, all menus, economy and sound. Profile real Android devices, frame pacing, memory and draw calls before claiming device performance.
+- Release gates: visual review of every relevant state, functional tests, actual build artifact verification, documented remaining gaps. Passing unit/E2E tests is NOT proof of studio-quality art. No demo advertised as full version. Never assert testing not performed.
+- Research reference: https://unity.com/resources/subway-surfers and https://unity.com/resources/sybo-subway-surfers-city (modular chunk layers, pooling, measured CPU/GPU/memory bottlenecks, quality tiers); https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/209-power-ups/ ; https://threejs.org/manual/pages/animation-system.html. Apply techniques, not proprietary assets or branding.
+
+## V8 open items
+New high-quality rigged characters with genuine authored clips, camera obstruction, coherent street assets and custom skateboard animation remain open. Local magnet simulation and CSS tests passed; final integrated WebGL and physical Android not yet verified.
