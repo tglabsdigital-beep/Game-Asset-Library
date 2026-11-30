@@ -32,6 +32,25 @@ def find_variant(tree,fmt):
             result=find_variant(v,fmt)
             if result:return result
     return None
+def variants(tree, keys=()):
+    if isinstance(tree,dict):
+        if isinstance(tree.get("url"),str):
+            yield keys,tree
+        for k,v in tree.items():
+            if isinstance(v,dict) and k!="include":
+                yield from variants(v,keys+(str(k).lower(),))
+def choose_map(tree, aliases, extensions):
+    import re
+    matches=[]
+    for keys,meta in variants(tree):
+        name=pathlib.PurePosixPath(urllib.parse.urlparse(meta["url"]).path).name.lower()
+        tokens=re.split(r"[^a-z0-9]+",name)
+        if "1k" not in keys and "1k" not in tokens:continue
+        ext=pathlib.PurePosixPath(name).suffix.lstrip(".")
+        if ext not in extensions:continue
+        if not any(a in keys or a in name for a in aliases):continue
+        matches.append((extensions.index(ext),meta["url"],meta))
+    return min(matches,key=lambda x:x[:2])[2] if matches else None
 def safe_rel(name):
     p=pathlib.PurePosixPath(name)
     if p.is_absolute() or ".." in p.parts:raise ValueError("Unsafe asset path "+name)
@@ -54,16 +73,17 @@ for item in sources:
             records=[]
             if kind=="texture":
                 for key in ["diff","nor_gl","rough","arm"]:
-                    meta=find_variant(api.get(key,{}).get("1k",{}),"jpg") or find_variant(api.get(key,{}).get("1k",{}),"png")
+                    aliases={"diff":["diff","diffuse","albedo","color"],"nor_gl":["nor_gl","normal_gl","normalgl"],"rough":["rough","roughness"],"arm":["arm","orm"]}[key]
+                    meta=choose_map(api,aliases,["jpg","png"])
                     if not meta:
                         if key=="arm":continue
-                        raise ValueError("Missing texture map "+key)
+                        raise ValueError("Missing texture map "+key+"; API keys: "+str(list(api)))
                     ext=pathlib.PurePosixPath(urllib.parse.urlparse(meta["url"]).path).suffix
                     name=key+ext
                     records.append((name,save(meta,stage/name)))
             elif kind=="hdri":
-                meta=find_variant(api.get("hdr",{}).get("1k",{}),"hdr")
-                if not meta: raise ValueError("Missing 1k HDRI")
+                meta=next((m for keys,m in variants(api) if ("1k" in keys or "_1k." in m["url"].lower()) and m["url"].lower().endswith(".hdr")),None)
+                if not meta: raise ValueError("Missing 1k HDRI; API keys: "+str(list(api)))
                 records.append(("sky.hdr",save(meta,stage/"sky.hdr")))
             else:
                 meta=find_variant(api.get("gltf",{}).get("1k",{}),"gltf")
