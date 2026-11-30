@@ -1,0 +1,242 @@
+[
+  {
+    "key": "step0",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteRun_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "8389371b5d2180af2c29b5f34028341855621c7b13bf80f4781b4a9bf58a0da6",
+    "bytes": 6603,
+    "file": "step0.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "step1",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteRun_OS_02.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "8506b984659f06b776420b38bba4ea76616ba71db35f3fce8c3576dca277d1e9",
+    "bytes": 5789,
+    "file": "step1.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "step2",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteRun_OS_03.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "cb86617645e99f3ec80b2c62901fdb146f97fa56acd80fbe5ce52f9ce7b025dd",
+    "bytes": 6039,
+    "file": "step2.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "step3",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteRun_OS_04.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "5853ec58b7a4ebc4dae92082986cb52be362c07a177bc70c5d0d1483726ff90a",
+    "bytes": 5676,
+    "file": "step3.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "step4",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteRun_OS_05.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "6afa540ce4f1d3cbf0869e57d46e1d5db03fcdf6205bae718a5e426e80239b70",
+    "bytes": 5826,
+    "file": "step4.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "land",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteLand_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "9c08726cd711fe69c6eade764def0def19aeacaaeb48a1c3fd595d59d84efded",
+    "bytes": 6681,
+    "file": "land.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "land2",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/FEETHmn_ShoeConcreteLand_OS_02.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "fc18f95bef7f68711c5521d6417ad8276ff0b94e0129fc868b32c104f551516c",
+    "bytes": 6673,
+    "file": "land2.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "lane",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "606f8d0b2b022f1470466e250613bd067ccff7697d58a2518661d1e5eaa8f153",
+    "bytes": 6221,
+    "file": "lane.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "jump",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/WHSH_WhooshMedium_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "802cb3298ec41abfaed7aca90766cc53c88e73ef5293d875e3a1b21230d61fba",
+    "bytes": 6510,
+    "file": "jump.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "roll",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/CLOTHMvmt_ClothingMovement_OS_03.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "4b93f4d33d0b8ba71ebbdc8dbf333154cb5fa7ce2ce00ded80bfcf2b9e1ddd3f",
+    "bytes": 15549,
+    "file": "roll.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "cloth",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/CLOTHMvmt_MovementWithGear_OS_02.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "e74911fc6055e5594b2bdec83d6f17bf688c731fecd4c52a255792ac19fa9c67",
+    "bytes": 10575,
+    "file": "cloth.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "hit",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/METLImpt_MetalHitSurface_OS_03.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "4a5e7916a5c62f7d289fad3cea44b41bc056a8f1bb011c748296c727bb7658f7",
+    "bytes": 16599,
+    "file": "hit.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "hit2",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/METLImpt_MetalHitSurface_OS_04.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "888fabf421f1d7ceaa47eeadf1752a9b0b5fafd8d5fef75f1b580cfd790d5daf",
+    "bytes": 20999,
+    "file": "hit2.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "train",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/TRNElec_TrainPassby_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "c4e28966d2a73641b2133cc03682745f43c8eff5616ad8da55cf656257659516",
+    "bytes": 271329,
+    "file": "train.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "subway",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/TRNSbwy_SubwayPassbyEnter_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "ba58e5c095655b9797569ebc54232308e136f9fb895621337893d6844fe9a1bf",
+    "bytes": 272844,
+    "file": "subway.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "coin",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/UIData_CasualCountup_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "4832f1ebf52a7008544a4eaa256cce239279fb88c1b28941841d7eed03dfd0ee",
+    "bytes": 16466,
+    "file": "coin.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "click",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/UIClick_ScifiHightechConfirm_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "efe4a444d789cc5358377bf7ca2ee09d50bd9a60de3a7edf82a8828cd9c28a83",
+    "bytes": 9852,
+    "file": "click.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "power",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/UIMisc_Powerup_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "5ac8a5587da38663c34f33068243d8a4dd66b9d6661c16ed3e7629aa36177491",
+    "bytes": 20398,
+    "file": "power.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "board",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/UIMisc_Powerup_OS_02.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "b6a121fe4a1e58d09a5a2c76a7f03272e6a9183a888deeab2b50927a47c96bd1",
+    "bytes": 17418,
+    "file": "board.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "reward",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/MUSCStngr_ElectricGuitarPositive_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "81f99bb4f81f5b581a9a8a2af06e2471b52f79288810aee9bd69499ddf8d0551",
+    "bytes": 42776,
+    "file": "reward.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "expire",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/UIAlert_ScifiHightechError_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "c1163b04bb8a0d6223f3608dd08a7b346a4e8546f5bb046ddce5bd7163496238",
+    "bytes": 6931,
+    "file": "expire.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "over",
+    "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/MUSCStngr_ElectricGuitarNegative_OS_01.ogg",
+    "credit": "Oculus Audio Pack 1 / Meta, CC BY 4.0",
+    "source": "https://github.com/facebookincubator/Meta-open-sound",
+    "sha256": "ee724b698c88b430a56f66599ecc636bd7e760451d0eeff2cd2462cf036e1f14",
+    "bytes": 49956,
+    "file": "over.ogg",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "musicMenu",
+    "url": "https://opengameart.org/sites/default/files/electric_city_-_part_1_loop.flac",
+    "credit": "Electric City Part 1 by Tsorthan Grove, CC BY 4.0",
+    "source": "https://opengameart.org/content/electric-city",
+    "sha256": "95b5b741c3b30d39e7f80a030f691fde6dcf272b24e2939772ac97aeb1875d2d",
+    "bytes": 11833276,
+    "file": "musicMenu.flac",
+    "modification": "Unmodified source recording"
+  },
+  {
+    "key": "musicRun",
+    "url": "https://opengameart.org/sites/default/files/electric_city_-_part_2_loop.flac",
+    "credit": "Electric City Part 2 by Tsorthan Grove, CC BY 4.0",
+    "source": "https://opengameart.org/content/electric-city",
+    "sha256": "ba5e98b35fb36e1aea2ea951496aa97a199379ac30f6bc0fe472d2f6c22babba",
+    "bytes": 24129116,
+    "file": "musicRun.flac",
+    "modification": "Unmodified source recording"
+  }
+]
