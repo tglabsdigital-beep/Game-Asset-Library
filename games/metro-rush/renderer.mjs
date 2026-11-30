@@ -293,7 +293,7 @@ async function initialize() {
       visible.add(o);
       let g=nodesByObject.get(o);
       if(!g){g=acquire(o.type);nodesByObject.set(o,g);scene.add(g);}
-      g.position.set(laneX(o.lane),o.height||0,-o.z);if(o.type==='ramp')g.rotation.y=0;
+      g.position.set(o.pull?o.pullX:laneX(o.lane),o.pull?o.pullY:o.height||0,-o.z);if(o.type==='ramp')g.rotation.y=0;
       if(o.type==='train'){
         const count=o.length>12?3:2, unit=o.length/count;
         for(let i=0;i<3;i++){
@@ -308,6 +308,7 @@ async function initialize() {
   const demo=[];
   const lobbyTrain={type:'train',lane:1,z:10,length:15};
   demo.push(lobbyTrain);for(let i=0;i<4;i++){demo.push({type:'train',lane:-1,z:22+i*26,length:15});for(let j=0;j<5;j++)demo.push({type:'coin',lane:0,z:8+i*15+j*1.65,height:.85});}
+  const magnetRing=mesh(new THREE.TorusGeometry(.83,.022,6,44),new THREE.MeshBasicMaterial({color:'#ffc746',transparent:true,opacity:.8,depthWrite:false}));magnetRing.rotation.x=Math.PI/2;magnetRing.position.y=.83;magnetRing.visible=false;player.add(magnetRing);
   const pmesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.045,5,4),new THREE.MeshBasicMaterial({color:0xffffff}),128);
   pmesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(pmesh);pmesh.count=0;
   const matrix=new THREE.Matrix4(),color=new THREE.Color();
@@ -326,7 +327,7 @@ async function initialize() {
     board.visible=!!run?.power.board&&!crash;board.rotation.y=board.visible?clamp((laneX(run.lane)-run.x)*-.12,-.22,.22):0;board.rotation.z=board.visible?clamp((laneX(run.lane)-run.x)*-.07,-.12,.12):0;
     for(const wheel of wheels)if(board.visible)wheel.rotation.x+=dt*run.speed/.115;
     rigPivot.position.y=board.visible?deckTop:0;rigPivot.rotation.y=lobby?-.22+Math.sin(menuTime*.65)*.18:Math.PI+(board.visible?.95:clamp((laneX(run?.lane||0)-(run?.x||0))*.055,-.14,.14));rigPivot.rotation.z=board.visible?board.rotation.z:run&&!crash?clamp((laneX(run.lane)-run.x)*-.055,-.14,.14):0;
-    aura.visible=!!run?.power.shield;diagnostics.boardVisible=board.visible;diagnostics.boardWheels=wheels.length;diagnostics.boardAsset='Tevy Street Skateboard';diagnostics.playerVisible=player.visible;
+    aura.visible=!!(run?.power.shield||run?.power.magnet);aura.material.color.set(run?.power.shield?'#77dcff':'#ffd25b');aura.material.opacity=run?.power.shield?.13:.055+.025*Math.sin(menuTime*8);aura.scale.set(.8+.07*Math.sin(menuTime*5),1.1,.8+.07*Math.sin(menuTime*5));diagnostics.boardVisible=board.visible;diagnostics.boardWheels=wheels.length;diagnostics.boardAsset='Tevy Street Skateboard';diagnostics.playerVisible=player.visible;
     if(skin!==lastSkin){lastSkin=skin;selectAvatar(skin);lastJump=false;}
     if(mode==='over'&&run?.crashStarted){/* preserve fall pose */}else if(!run||mode==='menu'||mode==='over'){animate('Idle_Loop');mixer.update(dt);lastJump=false;}
     else if(mode==='play'){
@@ -354,7 +355,8 @@ async function initialize() {
     }else{board.position.x=0;board.position.z=0;}
     updateObjects(run?run.objects:demo,menuTime);
     if(lobby){diagnostics.lobbyCameraX=camera.position.x;}
-    const ps=particles.slice(0,128);pmesh.count=ps.length;
+    magnetRing.visible=!!run?.power.magnet&&!crash;magnetRing.rotation.x=Math.PI/2+Math.sin(menuTime*4)*.24;magnetRing.rotation.y=menuTime*1.5;magnetRing.material.opacity=.45+.35*Math.sin(menuTime*8)**2;
+    const ps=particles.slice(0,104);if(lobby)for(let n=0;n<24;n++)ps.push({x:Math.sin(n*2.399+menuTime*.21)*(2+n%3),y:.35+((n*.39+menuTime*.19)%2.8),z:1+n%8,color:n%3===0?'#66e5ff':'#ffcc78'});pmesh.count=ps.length;
     for(let i=0;i<ps.length;i++){const p=ps[i];matrix.makeTranslation(p.x,p.y,-p.z);pmesh.setMatrixAt(i,matrix);pmesh.setColorAt(i,color.set(p.color));}
     pmesh.instanceMatrix.needsUpdate=true;if(pmesh.instanceColor)pmesh.instanceColor.needsUpdate=true;
     renderer.render(scene,camera);diagnostics.frames++;diagnostics.seenClips??={};diagnostics.seenClips[current]=(diagnostics.seenClips[current]||0)+1;diagnostics.calls=renderer.info.render.calls;diagnostics.triangles=renderer.info.render.triangles;
