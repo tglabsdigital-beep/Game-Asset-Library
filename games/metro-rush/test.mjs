@@ -16,11 +16,13 @@ try {
   const diag=await page.evaluate(()=>window.metroAssetDiagnostics);
   console.log('Asset diagnostics',JSON.stringify(diag));
   assert(diag.status==='ready','WebGL and embedded asset import');
-  assert(diag.loaded.length===33,'All selected meshes, animations and PBR maps loaded');
+  assert(diag.loaded.length===34,'All selected meshes, animations and PBR maps loaded');
   await page.waitForFunction(()=>window.metroAssetDiagnostics.frames>5&&window.metroAssetDiagnostics.outfit==='classic');
   assert(await page.evaluate(()=>window.metroAssetDiagnostics.outfit==='classic'&&window.metroAssetDiagnostics.clothingParts.length===4&&window.metroAssetDiagnostics.avatarBones>=50),'Real four-part clothed model loaded');
   await page.screenshot({path:path.join(root,'dist/menu-mobile.png')});
   await page.locator('#start').click();
+  await page.waitForFunction(()=>window.metroAudioDiagnostics?.decoded>=7);
+  assert(await page.evaluate(()=>window.metroAudioDiagnostics.keys.includes('hit')&&window.metroAudioDiagnostics.keys.includes('step0')),'Real Foley and interface audio decoded');
   await page.waitForFunction(()=>mode==='play'&&run.time>.15&&['Jog_Fwd_Loop','Sprint_Loop'].includes(window.metroAssetDiagnostics.clip));
   await page.screenshot({path:path.join(root,'dist/game-running.png')});
   await page.evaluate(()=>{window.sectionSamples=[];const sample=()=>{const d=window.metroAssetDiagnostics;if(d.sectionPositions)window.sectionSamples.push(d.sectionPositions.slice());if(window.sectionSamples.length<100)requestAnimationFrame(sample);};sample();});
@@ -42,7 +44,7 @@ try {
   await page.locator('#boardBtn').click();
   await page.waitForFunction(()=>window.metroAssetDiagnostics.boardVisible&&window.metroAssetDiagnostics.boardWheels===4&&Math.abs(run.x-2.9)<.1);
   assert(await page.evaluate(()=>Math.abs(window.metroAssetDiagnostics.playerScreen.x)<.78),'Outer lane camera framing');
-  assert(await page.evaluate(()=>run.power.board>0),'Visible skateboard with four wheels');
+  assert(await page.evaluate(()=>run.power.board>0&&window.metroAssetDiagnostics.boardAsset==='Tevy Street Skateboard'),'Visible original skateboard asset with four wheels');
   await page.waitForFunction(()=>Number.isFinite(window.metroAssetDiagnostics.footGap)&&window.metroAssetDiagnostics.footGap<.20);
   assert(await page.evaluate(()=>window.metroAssetDiagnostics.footGap<.20&&window.metroAssetDiagnostics.footSpan>0&&window.metroAssetDiagnostics.footSpan<1.9),'Skateboard foot contact and stance span');
   await page.screenshot({path:path.join(root,'dist/game-mobile.png')});
@@ -59,7 +61,7 @@ try {
   await page.waitForFunction(n=>run.coins>n,before,{timeout:10000});
   assert(await page.evaluate(n=>run.coins>n,before),'Coin pickup');
   await page.evaluate(()=>{run.objects=[{type:'train',lane:0,z:4.25,length:8,done:false}];});
-  await page.waitForFunction(()=>window.metroAssetDiagnostics.seenClips?.Hit_Chest>0);
+  await page.waitForFunction(()=>run.crashStarted&&window.metroAssetDiagnostics.clip==='Hit_Chest');
   assert(await page.evaluate(()=>run.crashStarted&&run.crashObstacle.z>3.5),'Train remains at contact point during impact');
   await page.screenshot({path:path.join(root,'dist/impact.png')});
   await page.waitForFunction(()=>window.metroAssetDiagnostics.seenClips?.Death01>0);
