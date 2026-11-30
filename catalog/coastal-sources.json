@@ -62,5 +62,221 @@
     "license": "CC0-1.0",
     "source": "https://polyhaven.com/a/secluded_beach",
     "resolution": "1k"
+  },
+  {
+    "id": "wood_planks",
+    "type": "texture",
+    "role": "timber",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/wood_planks",
+    "resolution": "1k"
+  },
+  {
+    "id": "wooden_rough_planks",
+    "type": "texture",
+    "role": "weathered_timber",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/wooden_rough_planks",
+    "resolution": "1k"
+  },
+  {
+    "id": "fine_grained_wood",
+    "type": "texture",
+    "role": "furniture",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/fine_grained_wood",
+    "resolution": "1k"
+  },
+  {
+    "id": "grassy_cobblestone",
+    "type": "texture",
+    "role": "stone_paving",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/grassy_cobblestone",
+    "resolution": "1k"
+  },
+  {
+    "id": "concrete_slab_wall_02",
+    "type": "texture",
+    "role": "concrete",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/concrete_slab_wall_02",
+    "resolution": "1k"
+  },
+  {
+    "id": "white_stucco_02",
+    "type": "texture",
+    "role": "plaster",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/white_stucco_02",
+    "resolution": "1k"
+  },
+  {
+    "id": "fabric_leather_02",
+    "type": "texture",
+    "role": "leather",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/fabric_leather_02",
+    "resolution": "1k"
+  },
+  {
+    "id": "denim_fabric_04",
+    "type": "texture",
+    "role": "clothing",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/denim_fabric_04",
+    "resolution": "1k"
+  },
+  {
+    "id": "mud_forest",
+    "type": "texture",
+    "role": "mud",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/mud_forest",
+    "resolution": "1k"
+  },
+  {
+    "id": "gravel_road",
+    "type": "texture",
+    "role": "road",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/gravel_road",
+    "resolution": "1k"
+  },
+  {
+    "id": "snow_03",
+    "type": "texture",
+    "role": "snow",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/snow_03",
+    "resolution": "1k"
+  },
+  {
+    "id": "gravelly_sand",
+    "type": "texture",
+    "role": "desert",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/gravelly_sand",
+    "resolution": "1k"
+  },
+  {
+    "id": "brown_mud_leaves_01",
+    "type": "texture",
+    "role": "forest_floor",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "dark_rock",
+    "type": "texture",
+    "role": "rock",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/dark_rock",
+    "resolution": "1k"
+  },
+  {
+    "id": "aerial_ground_rock",
+    "type": "texture",
+    "role": "mountain",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/aerial_ground_rock",
+    "resolution": "1k"
+  },
+  {
+    "id": "shrub_01",
+    "type": "model",
+    "role": "foliage",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/shrub_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "shrub_02",
+    "type": "model",
+    "role": "foliage",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/shrub_02",
+    "resolution": "1k"
+  },
+  {
+    "id": "fern_02",
+    "type": "model",
+    "role": "foliage",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/fern_02",
+    "resolution": "1k"
+  },
+  {
+    "id": "island_tree_01",
+    "type": "model",
+    "role": "coastal_tree",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/island_tree_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "pine_tree_01",
+    "type": "model",
+    "role": "pine",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/pine_tree_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "tree_small_02",
+    "type": "model",
+    "role": "tree",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/tree_small_02",
+    "resolution": "1k"
+  },
+  {
+    "id": "grass_medium_01",
+    "type": "model",
+    "role": "grass",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "burnt_warehouse",
+    "type": "hdri",
+    "role": "industrial",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/burnt_warehouse",
+    "resolution": "1k"
+  },
+  {
+    "id": "industrial_workshop_foundry",
+    "type": "hdri",
+    "role": "workshop",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/industrial_workshop_foundry",
+    "resolution": "1k"
+  },
+  {
+    "id": "urban_street_04",
+    "type": "hdri",
+    "role": "urban",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/urban_street_04",
+    "resolution": "1k"
+  },
+  {
+    "id": "forest_cave",
+    "type": "hdri",
+    "role": "forest",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/forest_cave",
+    "resolution": "1k"
+  },
+  {
+    "id": "umhlanga_sunrise",
+    "type": "hdri",
+    "role": "sunrise",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/umhlanga_sunrise",
+    "resolution": "1k"
   }
 ]
