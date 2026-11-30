@@ -79,7 +79,7 @@ async function initialize() {
   sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;sun.target.position.set(0,0,-12);
   scene.add(sun,sun.target);
   const fill=new THREE.DirectionalLight('#98cfff',1.05);fill.position.set(8,9,-20);scene.add(fill);
-  const keys=['hoodie','casual','punk','worker','building1','building2','building3','building4','building5','building6','building7','building8','building9','building10','train1','train2','train3','rail','barrier','lamp','bench','tree','dumpster','awning','fence','stationRoof','warningBarrier'];
+  const keys=['hoodie','casual','punk','worker','skateboard','building1','building2','building3','building4','building5','building6','building7','building8','building9','building10','train1','train2','train3','rail','barrier','lamp','bench','tree','dumpster','awning','fence','stationRoof','warningBarrier'];
   const results=await Promise.all(keys.map(model));
   const lib=Object.fromEntries(keys.map((k,i)=>[k,results[i]]));
   const [gravel,gravelN,gravelR,concrete,concreteN,concreteR]=await Promise.all([
@@ -203,7 +203,7 @@ async function initialize() {
     clips.Jump_Start=poseClip('Jump_Start',[run,roll],[[0,run,.10],[.10,run,.20],[.23,run,.25]]);
     clips.Jump_Loop=poseClip('Jump_Loop',[run],[[0,run,.25],[.18,run,.22],[.36,run,.25]]);
     clips.Jump_Land=poseClip('Jump_Land',[run,roll],[[0,run,.25],[.10,roll,1.20],[.24,run,.04]]);
-    clips.Crouch_Idle_Loop=poseClip('Crouch_Idle_Loop',[roll],[[0,roll,1.225],[.5,roll,1.24],[1,roll,1.225]]);
+    clips.Crouch_Idle_Loop=poseClip('Crouch_Idle_Loop',[roll],[[0,roll,1.255],[.5,roll,1.265],[1,roll,1.255]]);
     for(const [name,clip] of Object.entries(clips)){
       const action=mixer.clipAction(clip);if(['Roll','Jump_Start','Jump_Land','Hit_Chest','Death01'].includes(name)){action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;}
       actions[name]=action;
@@ -226,14 +226,11 @@ async function initialize() {
     diagnostics.outfit=id;diagnostics.clothingParts=avatar.parts;diagnostics.avatarBones=avatar.boneCount;
   }
   selectAvatar('classic');animate('Idle_Loop');
-  const board=new THREE.Group();
-  const deckShape=new THREE.Shape();deckShape.moveTo(-.22,-.73);deckShape.quadraticCurveTo(-.34,-1.06,0,-1.06);deckShape.quadraticCurveTo(.34,-1.06,.22,-.73);deckShape.lineTo(.23,.73);deckShape.quadraticCurveTo(.34,1.06,0,1.06);deckShape.quadraticCurveTo(-.34,1.06,-.22,.73);deckShape.closePath();
-  const deck=mesh(new THREE.ExtrudeGeometry(deckShape,{depth:.065,bevelEnabled:true,bevelSize:.035,bevelThickness:.02,bevelSegments:2,steps:1,curveSegments:9}),mat('#f2b84c',{roughness:.55,metalness:.15}));deck.rotation.x=-Math.PI/2;deck.position.y=.19;board.add(deck);
-  const grip=mesh(new THREE.ShapeGeometry(deckShape,12),mat('#18232b',{roughness:.98}));grip.rotation.x=-Math.PI/2;grip.scale.set(.88,.9,1);grip.position.y=.277;board.add(grip);
-  board.add(mesh(new THREE.BoxGeometry(.075,.008,1.5),mat('#17d8c9',{emissive:'#0a938a',emissiveIntensity:.6,roughness:.4}),0,.286,0));
-  const metal=mat('#b8c6cf',{metalness:.8,roughness:.28}),rubber=mat('#232f3d',{roughness:.65}),hub=mat('#f6b741',{metalness:.55,roughness:.35}),wheels=[];
-  for(const z of[-.64,.64]){board.add(mesh(new THREE.BoxGeometry(.55,.075,.13),metal,0,.13,z));for(const x of[-.29,.29]){const wheelGroup=new THREE.Group();wheelGroup.position.set(x,.12,z);const wheel=mesh(new THREE.CylinderGeometry(.115,.115,.095,16),rubber);wheel.rotation.z=Math.PI/2;const cap=mesh(new THREE.CylinderGeometry(.056,.056,.102,12),hub);cap.rotation.z=Math.PI/2;wheelGroup.add(wheel,cap);board.add(wheelGroup);wheels.push(wheelGroup);}}
+  const board=fit(lib.skateboard.scene,[.39,.245,1.30],{longitudinal:true});
+  const wheels=[];board.traverse(o=>{if(/skateboard_wheel_/i.test(o.name))wheels.push(o);});
+  if(wheels.length!==4)throw Error('Skateboard requires four original wheels');
   board.position.y=.025;board.visible=false;player.add(board);
+  const deckTop=.265;
   const aura=mesh(new THREE.SphereGeometry(1,20,12),new THREE.MeshBasicMaterial({color:'#77dcff',transparent:true,opacity:.13,depthWrite:false}));
   aura.scale.set(.8,1.1,.8);aura.position.y=.94;aura.visible=false;player.add(aura);
   const coinGeo=new THREE.CylinderGeometry(.29,.29,.09,20);
@@ -315,8 +312,8 @@ async function initialize() {
     player.position.set(run?.x||0,y,crash?Math.min(1.05,(1.35-crash)*1.1):0);player.visible=true;
     board.visible=!!run?.power.board&&!crash;board.rotation.y=board.visible?clamp((laneX(run.lane)-run.x)*-.12,-.22,.22):0;board.rotation.z=board.visible?clamp((laneX(run.lane)-run.x)*-.07,-.12,.12):0;
     for(const wheel of wheels)if(board.visible)wheel.rotation.x+=dt*run.speed/.115;
-    rigPivot.position.y=board.visible?.30:0;rigPivot.rotation.y=lobby?-.30+Math.sin(menuTime*.5)*.12:Math.PI+(board.visible?.95:0);rigPivot.rotation.z=board.visible?board.rotation.z:0;
-    aura.visible=!!run?.power.shield;diagnostics.boardVisible=board.visible;diagnostics.boardWheels=wheels.length;diagnostics.playerVisible=player.visible;
+    rigPivot.position.y=board.visible?deckTop:0;rigPivot.rotation.y=lobby?-.30+Math.sin(menuTime*.5)*.12:Math.PI+(board.visible?.95:0);rigPivot.rotation.z=board.visible?board.rotation.z:0;
+    aura.visible=!!run?.power.shield;diagnostics.boardVisible=board.visible;diagnostics.boardWheels=wheels.length;diagnostics.boardAsset='Tevy Street Skateboard';diagnostics.playerVisible=player.visible;
     if(skin!==lastSkin){lastSkin=skin;selectAvatar(skin);lastJump=false;}
     if(mode==='over'&&run?.crashStarted){/* preserve fall pose */}else if(!run||mode==='menu'||mode==='over'){animate('Idle_Loop');mixer.update(dt);lastJump=false;}
     else if(mode==='play'){
@@ -336,10 +333,10 @@ async function initialize() {
       player.updateMatrixWorld(true);let minY=Infinity;const feet=[{x:0,z:0,n:0},{x:0,z:0,n:0}];
       // Sample the actual skinned shoe geometry, not the unrigged bind-pose vertex.
       const visited=new Set();for(const sample of avatar.footSamples){const m=sample.mesh;if(!visited.has(m)){m.skeleton.update();visited.add(m);}m.getVertexPosition(sample.index,footV);m.localToWorld(footV);player.worldToLocal(footV);minY=Math.min(minY,footV.y);const f=feet[sample.side];f.x+=footV.x;f.z+=footV.z;f.n++;}
-      if(Number.isFinite(minY)&&feet.every(f=>f.n)){for(const f of feet){f.x/=f.n;f.z/=f.n;}const delta=clamp(.30-minY,-.70,.70);rigPivot.position.y+=delta;
+      if(Number.isFinite(minY)&&feet.every(f=>f.n)){for(const f of feet){f.x/=f.n;f.z/=f.n;}const delta=clamp(deckTop-minY,-.70,.70);rigPivot.position.y+=delta;
         board.position.x=(feet[0].x+feet[1].x)/2;board.position.z=(feet[0].z+feet[1].z)/2;
         let yaw=Math.atan2(feet[1].x-feet[0].x,feet[1].z-feet[0].z);while(yaw>Math.PI/2)yaw-=Math.PI;while(yaw< -Math.PI/2)yaw+=Math.PI;
-        board.rotation.y=yaw;board.rotation.z=0;diagnostics.footGap=Math.abs(.30-(minY+delta));diagnostics.footSpan=Math.hypot(feet[1].x-feet[0].x,feet[1].z-feet[0].z);
+        board.rotation.y=yaw;board.rotation.z=0;diagnostics.footGap=Math.abs(deckTop-(minY+delta));diagnostics.footSpan=Math.hypot(feet[1].x-feet[0].x,feet[1].z-feet[0].z);
       }
     }else{board.position.x=0;board.position.z=0;}
     updateObjects(run?run.objects:demo,menuTime);
