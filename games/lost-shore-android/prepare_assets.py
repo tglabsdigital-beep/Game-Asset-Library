@@ -164,5 +164,86 @@ for key,aid,patterns in [('impact','metal-wood-sfx',['wood','hit','impact']),('f
         manifest[key+'_audio']={'pack':aid,'license':pack['license'],'author':pack.get('author',''),'source':pack['source'],'archive_member':name}
 (out/'licenses'/'ASSET_ATTRIBUTION.txt').write_text('Poly Haven CC0: https://polyhaven.com/license\nKenney CC0: https://kenney.nl/assets\nMusic: Ragnar Random, CC0, https://opengameart.org/content/orchestral-and-world-music-pack\nFootsteps: Fantozzi, CC0, https://opengameart.org/content/fantozzis-footsteps-grasssand-stone\nNature sounds: Antoine Goumain (Antoinemax), CC BY 4.0, https://opengameart.org/content/nature-sounds-pack — selected and converted to Ogg Vorbis. https://creativecommons.org/licenses/by/4.0/\nMetal and wood SFX: CC0, https://opengameart.org/content/100-cc0-metal-and-wood-sfx\n',encoding='utf8')
 
+
+# V0.3 art gate: obtain the original, publicly licensed source files from
+# Poly Haven's documented API. Never silently accept the previous toy trees.
+import urllib.request, urllib.parse, time
+UA='TGLabs-Game-Studio/0.3 (+https://github.com/tglabsdigital-beep/Game-Asset-Library)'
+MAX_FILE=128*1024*1024
+def fetch_bytes(url, expected=None):
+    if urllib.parse.urlparse(url).scheme!='https':
+        raise ValueError('Only HTTPS asset sources are allowed')
+    if expected is not None and not 0<int(expected)<=MAX_FILE:
+        raise ValueError(f'File outside mobile source budget: {expected}')
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA}),timeout=90) as response:
+                data=response.read(MAX_FILE+1)
+            if not data or len(data)>MAX_FILE or (expected is not None and len(data)!=int(expected)):
+                raise ValueError(f'Download size mismatch: {len(data)} vs {expected}')
+            return data
+        except Exception:
+            if attempt==2: raise
+            time.sleep(2**attempt)
+def download_record(rec):
+    data=fetch_bytes(rec['url'],rec.get('size'))
+    digest=rec.get('md5')
+    if digest and hashlib.md5(data).hexdigest()!=digest:
+        raise ValueError('Provider MD5 verification failed')
+    return data
+def poly_info(aid):
+    return json.loads(fetch_bytes('https://api.polyhaven.com/files/'+aid))
+def import_poly_model(key, candidates, simplify=False):
+    errors=[]
+    for aid in candidates:
+        try:
+            info=poly_info(aid)
+            record=info['gltf']['1k']['gltf']
+            with tempfile.TemporaryDirectory() as tmp:
+                folder=pathlib.Path(tmp)
+                name=pathlib.PurePosixPath(urllib.parse.urlparse(record['url']).path).name
+                (folder/name).write_bytes(download_record(record))
+                doc=json.loads((folder/name).read_bytes())
+                dependencies=record.get('include',{})
+                for uri,dep in dependencies.items():
+                    target=(folder/urllib.parse.unquote(uri)).resolve()
+                    if not target.is_relative_to(folder.resolve()): raise ValueError('Unsafe dependency path')
+                    target.parent.mkdir(parents=True,exist_ok=True)
+                    target.write_bytes(download_record(dep))
+                data=pack_gltf(LocalFiles(folder),name)
+                raw=folder/'original.glb'
+                raw.write_bytes(data)
+                final=raw
+                if simplify:
+                    final=folder/'mobile.glb'
+                    subprocess.run(['npx','--yes','@gltf-transform/cli@4.5.1','simplify',str(raw),str(final),'--ratio','0.12','--error','0.025'],check=True,timeout=300)
+                    data=final.read_bytes()
+                n=struct.unpack_from('<I',data,12)[0]
+                packed=json.loads(data[20:20+n])
+                triangles=sum((packed['accessors'][p['indices']]['count'] if 'indices' in p else packed['accessors'][p['attributes']['POSITION']]['count'])//3 for m in packed['meshes'] for p in m['primitives'] if p.get('mode',4)==4)
+                if not triangles or not packed.get('images'): raise ValueError('Missing geometry or textures')
+                if simplify and triangles>150000: raise ValueError(f'Mobile triangle budget exceeded: {triangles}')
+                (out/(key+'.glb')).write_bytes(data)
+                manifest[key]={'pack':'Poly Haven/'+aid,'source':'https://polyhaven.com/a/'+aid,'license':'CC0-1.0','sha256':hashlib.sha256(data).hexdigest(),'triangles':triangles,'bytes':len(data),'optimized':simplify}
+                print('ART_GATE',key,aid,triangles,len(data),flush=True)
+                return
+        except Exception as e:
+            errors.append(f'{aid}: {e}')
+            print('Art candidate failed:',errors[-1],flush=True)
+    raise RuntimeError(f'No approved model for {key}: {errors}')
+import_poly_model('tree',['pine_sapling_medium','pine_sapling_small'],True)
+import_poly_model('palm',['fir_sapling_medium','pine_sapling_small'],True)
+import_poly_model('fruit',['food_apple_01'])
+import_poly_model('axe',['hatchet','wooden_axe_03'])
+sky_id='kloofendal_38d_partly_cloudy_puresky'
+sky_record=poly_info(sky_id)['hdri']['2k']['hdr']
+sky_bytes=download_record(sky_record)
+(out/'sky.hdr').write_bytes(sky_bytes)
+manifest['sky']={'pack':'Poly Haven/'+sky_id,'source':'https://polyhaven.com/a/'+sky_id,'license':'CC0-1.0','sha256':hashlib.sha256(sky_bytes).hexdigest()}
+for rec in byid(coastal,'mud_forest')['files']:
+    verified_copy(rec,out/'materials'/'soil'/pathlib.Path(rec['path']).name)
+manifest['material_soil']={'pack':'Poly Haven/mud_forest','license':'CC0-1.0'}
+print('ART_GATE_PASS: textured conifers, fruit, hatchet, HDRI and soil',flush=True)
+
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 print('Actual imported assets:',list(manifest))
