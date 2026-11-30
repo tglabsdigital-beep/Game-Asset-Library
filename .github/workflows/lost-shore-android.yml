@@ -47,7 +47,7 @@ jobs:
           unzip -q /tmp/godot.zip -d /tmp/godot
           sudo install -m 755 /tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
           godot --version
-          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}" != "true" ]; then exit 0; fi
+          if [ "${{ (github.event_name == 'push' || inputs.build_apk) }}" != "true" ]; then exit 0; fi
           curl -fL --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.zip
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           unzip -q /tmp/templates.zip 'templates/android_debug.apk' 'templates/android_release.apk' -d /tmp/godot-templates
@@ -88,11 +88,11 @@ jobs:
             ffmpeg -hide_banner -loglevel error -y -i "build/$shot.png" -vf scale=800:-1 -q:v 5 "build/preview-$shot.jpg"
           done
       - uses: android-actions/setup-android@v3
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
+        if: ${{ (github.event_name == 'push' || inputs.build_apk) }}
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Configure Android export
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
+        if: ${{ (github.event_name == 'push' || inputs.build_apk) }}
         run: |
           set -euo pipefail
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
@@ -105,7 +105,7 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
       - name: Export Android APK
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
+        if: ${{ (github.event_name == 'push' || inputs.build_apk) }}
         run: |
           set -o pipefail
           godot --headless --path "$GAME" --export-debug Android build/Kayip-Kiyi.apk 2>&1 | tee "$GAME/build/export.log"
