@@ -236,7 +236,7 @@ async function initialize() {
     const dt=lastTime?clamp(menuTime-lastTime,0,.06):0;lastTime=menuTime;
     moveSections(worldShift);
     const y=run?.y||0;
-    const portrait=H>W,crash=run?.crash||0,impact=crash?Math.max(0,1-(1.35-crash)*5):0;camera.position.set(cameraX*.7+Math.sin(menuTime*67)*impact*.11,(portrait?3.15:3.65)+y*.35,(portrait?5.65:7.2));camera.lookAt(cameraX*.8,1.85+y*.35,-5.6);
+    const portrait=H>W,crash=run?.crash||0,impact=crash?Math.max(0,1-(1.35-crash)*5):0;const follow=run?.x||0;camera.position.set(follow*(portrait?.76:.45)+Math.sin(menuTime*67)*impact*.11,(portrait?3.15:3.65)+y*.35,(portrait?5.95:7.2));camera.lookAt(follow*(portrait?.48:.25),1.85+y*.35,-5.6);camera.updateMatrixWorld(true);const screenPoint=new THREE.Vector3(follow,y+.95,0).project(camera);diagnostics.playerScreen={x:screenPoint.x,y:screenPoint.y};
     sky.position.copy(camera.position);
     player.position.set(run?.x||0,y,crash?Math.min(1.05,(1.35-crash)*1.1):0);player.visible=true;
     board.visible=!!run?.power.board&&!crash;board.rotation.y=.70;board.rotation.z=board.visible?clamp((laneX(run.lane)-run.x)*-.11,-.22,.22):0;
