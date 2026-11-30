@@ -1,0 +1,95 @@
+{
+  "success": true,
+  "checks": [
+    "WebGL and embedded asset import",
+    "All selected meshes, animations and PBR maps loaded",
+    "Run animation active",
+    "Touch swipe lane control",
+    "Jump animation",
+    "Roll animation actually rendered",
+    "Board activation",
+    "Pause",
+    "Resume",
+    "Coin pickup",
+    "Train collision / results",
+    "Shop",
+    "Missions",
+    "Landscape WebGL",
+    "No uncaught errors or broken animation targets"
+  ],
+  "errors": [],
+  "diagnostics": {
+    "status": "ready",
+    "loaded": [
+      "animations",
+      "building1",
+      "building3",
+      "building2",
+      "building5",
+      "train1",
+      "building4",
+      "building6",
+      "train2",
+      "barrier",
+      "lamp",
+      "bench",
+      "train3",
+      "rail",
+      "runner",
+      "gravel",
+      "gravelN",
+      "gravelR",
+      "concrete",
+      "concreteN",
+      "concreteR"
+    ],
+    "frames": 125,
+    "clip": "Idle_Loop",
+    "errors": [],
+    "bindings": {
+      "Crouch_Idle_Loop": {
+        "bound": 195,
+        "total": 195
+      },
+      "Idle_Loop": {
+        "bound": 195,
+        "total": 195
+      },
+      "Jog_Fwd_Loop": {
+        "bound": 195,
+        "total": 195
+      },
+      "Jump_Land": {
+        "bound": 195,
+        "total": 195
+      },
+      "Jump_Loop": {
+        "bound": 195,
+        "total": 195
+      },
+      "Jump_Start": {
+        "bound": 195,
+        "total": 195
+      },
+      "Roll": {
+        "bound": 195,
+        "total": 195
+      },
+      "Sprint_Loop": {
+        "bound": 195,
+        "total": 195
+      }
+    },
+    "seenClips": {
+      "Idle_Loop": 50,
+      "Jog_Fwd_Loop": 22,
+      "Jump_Start": 5,
+      "Jump_Loop": 10,
+      "Jump_Land": 2,
+      "Roll": 17,
+      "Crouch_Idle_Loop": 19
+    },
+    "calls": 296,
+    "triangles": 163759
+  }
+}
