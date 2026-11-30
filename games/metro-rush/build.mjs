@@ -8,8 +8,6 @@ const repo=path.resolve(root,'../..');
 const manifest=JSON.parse(await fs.readFile(path.join(root,'asset-manifest.json'),'utf8'));
 if(manifest.failures.length)throw Error('Asset import incomplete');
 const selection={
-  runner:['quaternius-character','night-striker.glb'],
-  animations:['quaternius-character','universal-animation-library.glb'],
   building1:['city-kit-commercial','building-e.glb'],
   building2:['city-kit-commercial','building-i.glb'],
   building3:['city-kit-commercial','building-j.glb'],
@@ -82,7 +80,7 @@ try{
   html=html.replace('<title>METRO RUSH • Gece Ekspresi</title>','<title>METRO RUSH • Street Edition V5</title>');
   const script=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
   const license=await fs.readFile(path.join(root,'node_modules/three/LICENSE'),'utf8');
-  const credits='Kenney (city, rail, props) CC0 1.0; Quaternius (character, animation) CC0 1.0; Poly Haven (PBR) CC0 1.0. See asset-manifest.json for exact sources and checksums. Three.js license:\n'+license;
+  const credits='Kenney (city, rail, props) CC0 1.0; Quaternius Ultimate Modular Men (actual clothed meshes and native animations), converted by LuanDucate/Ducz.CharacterCreator, CC0 1.0; Poly Haven (PBR) CC0 1.0. See asset-manifest.json for exact sources and checksums. Three.js license:\n'+license;
   html=html.replace('</body>',()=>'<script>'+script+'</script>\n<!-- '+credits.replace(/--/g,'—')+' -->\n</body>');
   const out=path.join(root,'dist');await fs.mkdir(out,{recursive:true});
   await fs.writeFile(path.join(out,'metro-rush.html'),html);
