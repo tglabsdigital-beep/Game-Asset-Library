@@ -1,0 +1,66 @@
+[
+  {
+    "id": "coast_sand_01",
+    "type": "texture",
+    "role": "sand",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/coast_sand_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "forrest_sand_01",
+    "type": "texture",
+    "role": "forest",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/forrest_sand_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "aerial_grass_rock",
+    "type": "texture",
+    "role": "rocky_ground",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "resolution": "1k"
+  },
+  {
+    "id": "tree_stump_01",
+    "type": "model",
+    "role": "stump",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/tree_stump_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "wooden_crate_01",
+    "type": "model",
+    "role": "crate",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/wooden_crate_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "boulder_01",
+    "type": "model",
+    "role": "boulder",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/boulder_01",
+    "resolution": "1k"
+  },
+  {
+    "id": "dead_tree_trunk",
+    "type": "model",
+    "role": "fallen_log",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/dead_tree_trunk",
+    "resolution": "1k"
+  },
+  {
+    "id": "secluded_beach",
+    "type": "hdri",
+    "role": "coastal_sky",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/secluded_beach",
+    "resolution": "1k"
+  }
+]
