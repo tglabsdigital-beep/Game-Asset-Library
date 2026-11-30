@@ -62,6 +62,37 @@ for(const [key,[name,hash]] of Object.entries(outfits)){
   used.push(details);console.log('OUTFIT',JSON.stringify(details));
 }
 await fs.writeFile(path.join(outfitDir,'LICENSE.txt'),'Ultimate Modular Men by Quaternius — CC0 1.0 Universal. Converted GLBs: LuanDucate/Ducz.CharacterCreator. https://quaternius.com/packs/ultimatemodularcharacters.html https://creativecommons.org/publicdomain/zero/1.0/\n');
+// Pinned CC0 skateboard with modelled trucks and four separate wheels.
+const boardURL='https://tevy.dev/models/street-skateboard/v1/lod1.glb';
+const boardPath=path.join(outfitDir,'street-skateboard-lod1.glb');
+let boardBytes;try{boardBytes=await fs.readFile(boardPath);}catch{const res=await fetch(boardURL,{signal:AbortSignal.timeout(60000)});if(!res.ok)throw Error('Skateboard download '+res.status);boardBytes=Buffer.from(await res.arrayBuffer());}
+if(boardBytes.subarray(0,4).toString()!=='glTF'||boardBytes.readUInt32LE(8)!==boardBytes.length)throw Error('Invalid skateboard GLB');
+const boardMeta=JSON.parse(boardBytes.subarray(20,20+boardBytes.readUInt32LE(12)).toString());
+if(boardMeta.images?.some(x=>x.uri&&!x.uri.startsWith('data:'))||boardMeta.buffers?.some(x=>x.uri&&!x.uri.startsWith('data:')))throw Error('External skateboard dependency');
+const wheelNames=boardMeta.nodes.filter(x=>/skateboard_wheel_/i.test(x.name||'')).map(x=>x.name);
+if(wheelNames.length!==4)throw Error('Missing four independent wheel nodes: '+wheelNames);
+await fs.writeFile(boardPath,boardBytes);assets.skateboard=boardBytes.toString('base64');used.push({key:'skateboard',source:boardURL,license:'CC0-1.0',bytes:boardBytes.length,sha256:createHash('sha256').update(boardBytes).digest('hex'),wheelNames});
+// Archive-verified original sound samples, bundled separately for Web Audio.
+const {execFileSync}=await import('node:child_process');
+const catalog=JSON.parse(await fs.readFile(path.join(repo,'catalog/studio-pack-sources.json'),'utf8'));
+const audioDir=path.join(outfitDir,'audio');await fs.mkdir(audioDir,{recursive:true});
+const samples={};
+const soundPacks={
+  'impact-sounds':{hit:['impactMetal_heavy_000.ogg'],hitSoft:['impactSoft_heavy_000.ogg'],land:['impactSoft_medium_000.ogg','impactSoft_000.ogg']},
+  'interface-sounds':{click:['click_001.ogg'],coin:['confirmation_001.ogg'],power:['confirmation_002.ogg'],reward:['confirmation_003.ogg'],board:['select_001.ogg','switch_001.ogg']},
+  'rpg-audio':{step0:['footstep00.ogg'],step1:['footstep01.ogg'],step2:['footstep02.ogg'],step3:['footstep03.ogg'],roll:['cloth1.ogg'],jump:['cloth2.ogg']}
+};
+for(const [pack,files] of Object.entries(soundPacks)){
+  const entry=catalog.find(x=>x.id===pack);if(!entry)throw Error('Missing sound catalog '+pack);
+  const archive=path.join(audioDir,pack+'.zip');let bytes;
+  try{bytes=await fs.readFile(archive);}catch{const response=await fetch(entry.mirror,{signal:AbortSignal.timeout(60000)});if(!response.ok)throw Error('Sound archive '+response.status);bytes=Buffer.from(await response.arrayBuffer());}
+  if(createHash('sha256').update(bytes).digest('hex')!==entry.expected_sha256)throw Error('Sound archive hash '+pack);
+  await fs.writeFile(archive,bytes);
+  const extracted=JSON.parse(execFileSync('python3',['-c','import json,sys,zipfile,base64,pathlib\nwith zipfile.ZipFile(sys.argv[1]) as z:\n names={pathlib.PurePosixPath(n).name.lower():n for n in z.namelist() if n.lower().endswith(".ogg")}\n out={}\n for key,choices in json.loads(sys.argv[2]).items():\n  match=next((names[n.lower()] for n in choices if n.lower() in names),None)\n  if match: out[key]={"name":match,"data":base64.b64encode(z.read(match)).decode("ascii")}\n print(json.dumps(out))',archive,JSON.stringify(files)],{encoding:'utf8',maxBuffer:4*1024*1024}));
+  for(const [key,info] of Object.entries(extracted)){samples[key]=info.data;used.push({key:'audio-'+key,source:entry.source,file:info.name,license:'CC0-1.0',archiveSHA256:entry.expected_sha256});}
+}
+for(const key of ['hit','click','coin','step0','step1','step2','step3'])if(!samples[key])throw Error('Required sound sample missing '+key);
+await fs.writeFile(path.join(audioDir,'LICENSE.txt'),'Kenney Impact Sounds, Interface Sounds and RPG Audio — CC0 1.0. https://kenney.nl/assets/impact-sounds https://kenney.nl/assets/interface-sounds https://kenney.nl/assets/rpg-audio\n');
 const textures={
   gravel:'gravel_road/diff.jpg',gravelN:'gravel_road/nor_gl.jpg',gravelR:'gravel_road/rough.jpg',
   concrete:'concrete_slab_wall_02/diff.jpg',concreteN:'concrete_slab_wall_02/nor_gl.jpg',concreteR:'concrete_slab_wall_02/rough.jpg'
@@ -80,8 +111,8 @@ try{
   html=html.replace('<title>METRO RUSH • Gece Ekspresi</title>','<title>METRO RUSH • Street Edition V5</title>');
   const script=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
   const license=await fs.readFile(path.join(root,'node_modules/three/LICENSE'),'utf8');
-  const credits='Kenney (city, rail, props) CC0 1.0; Quaternius Ultimate Modular Men (actual clothed meshes and native animations), converted by LuanDucate/Ducz.CharacterCreator, CC0 1.0; Poly Haven (PBR) CC0 1.0. See asset-manifest.json for exact sources and checksums. Three.js license:\n'+license;
-  html=html.replace('</body>',()=>'<script>'+script+'</script>\n<!-- '+credits.replace(/--/g,'—')+' -->\n</body>');
+  const credits='Kenney (city, rail, props) CC0 1.0; Tevy Street Skateboard CC0 1.0; Kenney sound samples CC0 1.0; Quaternius Ultimate Modular Men (actual clothed meshes and native animations), converted by LuanDucate/Ducz.CharacterCreator, CC0 1.0; Poly Haven (PBR) CC0 1.0. See asset-manifest.json for exact sources and checksums. Three.js license:\n'+license;
+  html=html.replace('</body>',()=>'<script>window.MetroSfx='+JSON.stringify(samples)+';</script><script>'+script+'</script>\n<!-- '+credits.replace(/--/g,'—')+' -->\n</body>');
   const out=path.join(root,'dist');await fs.mkdir(out,{recursive:true});
   await fs.writeFile(path.join(out,'metro-rush.html'),html);
   await fs.writeFile(path.join(out,'used-assets.json'),JSON.stringify(used,null,2));
