@@ -247,7 +247,7 @@ async function initialize() {
   const coinMaterial=mat('#ffbc30',{metalness:.8,roughness:.25,emissive:'#a66a07',emissiveIntensity:.24});
   const rimGeo=new THREE.TorusGeometry(.245,.025,6,20);
   const rimMat=mat('#ffed91',{metalness:.55,roughness:.35,emissive:'#815507',emissiveIntensity:.22});
-  const powerGeo=new THREE.IcosahedronGeometry(.36,1);
+  // Purpose-built collectible meshes: readable silhouette from the runner camera.
   const powerMats={magnet:mat('#eb536d',{emissive:'#e92d61',emissiveIntensity:.8}),shield:mat('#38cfff',{emissive:'#167ecc',emissiveIntensity:.8}),double:mat('#ffcf47',{emissive:'#b3770c',emissiveIntensity:.8})};
   const low=fit(lib.warningBarrier.scene,[2.1,1.02,.45]);
   const high=new THREE.Group();
@@ -259,7 +259,30 @@ async function initialize() {
   const rampMat=mat('#ca9b4d',{metalness:.32,roughness:.62});rampMat.side=THREE.DoubleSide;
   ramp.add(mesh(rg,rampMat));for(let n=1;n<7;n++){let z=-n*.7;ramp.add(mesh(new THREE.BoxGeometry(1.95,.055,.08),trimMat,0,.13+(-z/5)*2.87,z));}
   const templates={low,high,ramp};
-  for(const type of ['magnet','shield','double']){const g=new THREE.Group();g.add(mesh(powerGeo,powerMats[type]));templates[type]=g;}
+  const polishedRed=mat('#d31d35',{metalness:.38,roughness:.25,emissive:'#850719',emissiveIntensity:.32});
+  const chrome=mat('#dde8f4',{metalness:.82,roughness:.24});
+  const gold=mat('#ffb623',{metalness:.62,roughness:.28,emissive:'#a05b04',emissiveIntensity:.38});
+  const navy=mat('#142b4c',{metalness:.48,roughness:.30});
+  const cyan=mat('#4ef9ff',{emissive:'#12cfe9',emissiveIntensity:1.1,metalness:.25,roughness:.25});
+  const bevel=(shape,material,depth=.11)=>{const m=mesh(new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.027,bevelSize:.024,bevelSegments:3,curveSegments:18,steps:1}),material);m.position.z=-depth/2;return m;};
+  const magnet=new THREE.Group();
+  const u=new THREE.Shape();u.moveTo(-.43,.36);u.lineTo(-.43,-.03);u.absarc(0,-.03,.43,Math.PI,2*Math.PI,false);u.lineTo(.43,.36);u.lineTo(.20,.36);u.lineTo(.20,-.03);u.absarc(0,-.03,.20,0,-Math.PI,true);u.lineTo(-.20,.36);u.closePath();
+  magnet.add(bevel(u,polishedRed,.20));for(const x of[-.315,.315])magnet.add(mesh(new THREE.BoxGeometry(.245,.17,.265),chrome,x,.31,0));
+  const bolt=new THREE.Shape();bolt.moveTo(.05,.18);bolt.lineTo(-.09,-.03);bolt.lineTo(.01,-.03);bolt.lineTo(-.035,-.20);bolt.lineTo(.13,.045);bolt.lineTo(.025,.045);bolt.closePath();
+  for(const x of[-.31,.31]){const b=bevel(bolt,gold,.025);b.position.set(x,.63,0);b.scale.setScalar(.68);magnet.add(b);}
+  templates.magnet=magnet;
+  const shield=new THREE.Group();
+  const sh=new THREE.Shape();sh.moveTo(0,.48);sh.quadraticCurveTo(.15,.36,.42,.33);sh.lineTo(.39,-.05);sh.quadraticCurveTo(.32,-.34,0,-.49);sh.quadraticCurveTo(-.32,-.34,-.39,-.05);sh.lineTo(-.42,.33);sh.quadraticCurveTo(-.15,.36,0,.48);sh.closePath();
+  shield.add(bevel(sh,gold,.13));const inset=bevel(sh,navy,.10);inset.scale.set(.82,.82,1);inset.position.z=.06;shield.add(inset);
+  const trainIcon=new THREE.Shape();trainIcon.moveTo(-.18,-.17);trainIcon.lineTo(-.18,.14);trainIcon.quadraticCurveTo(-.18,.24,-.08,.24);trainIcon.lineTo(.08,.24);trainIcon.quadraticCurveTo(.18,.24,.18,.14);trainIcon.lineTo(.18,-.17);trainIcon.closePath();const icon=bevel(trainIcon,cyan,.022);icon.position.z=.155;shield.add(icon);shield.add(mesh(new THREE.BoxGeometry(.25,.12,.025),navy,0,.10,.183));for(const x of[-.10,.10])shield.add(mesh(new THREE.SphereGeometry(.035,10,8),gold,x,-.09,.19));
+  templates.shield=shield;
+  const double=new THREE.Group();
+  const plate=new THREE.Shape();plate.moveTo(-.48,-.30);plate.lineTo(.38,-.30);plate.lineTo(.52,-.16);plate.lineTo(.52,.28);plate.lineTo(-.37,.28);plate.lineTo(-.52,.13);plate.lineTo(-.52,-.20);plate.closePath();double.add(bevel(plate,navy,.12));
+  const c=document.createElement('canvas');c.width=512;c.height=256;const cx=c.getContext('2d');cx.clearRect(0,0,512,256);cx.textAlign='center';cx.textBaseline='middle';cx.font='italic 1000 190px system-ui';cx.strokeStyle='#3a2008';cx.lineWidth=15;cx.strokeText('×2',256,132);const grad=cx.createLinearGradient(0,40,0,230);grad.addColorStop(0,'#fff2a5');grad.addColorStop(.48,'#ffc44b');grad.addColorStop(1,'#e28b16');cx.fillStyle=grad;cx.fillText('×2',256,132);
+  const labelTex=new THREE.CanvasTexture(c);labelTex.colorSpace=THREE.SRGBColorSpace;const labelMat=new THREE.MeshBasicMaterial({map:labelTex,transparent:true,depthWrite:false});double.add(mesh(new THREE.PlaneGeometry(.99,.49),labelMat,0,0,.092));const back=mesh(new THREE.PlaneGeometry(.99,.49),labelMat,0,0,-.092);back.rotation.y=Math.PI;double.add(back);for(const x of[-.43,.43])double.add(mesh(new THREE.BoxGeometry(.045,.34,.05),cyan,x,0,.10));templates.double=double;
+  for(const type of ['magnet','shield','double']){const g=templates[type];g.userData.collectible=type;g.traverse(o=>{if(o.isMesh)o.castShadow=false;});}
+  diagnostics.pickupModels={magnet:'Beveled U magnet with chrome poles',shield:'Layered shield and metro crest',double:'Two-sided readable ×2 badge'};
+
   const coin=new THREE.Group();const disc=mesh(coinGeo,coinMaterial);disc.rotation.x=Math.PI/2;coin.add(disc,mesh(rimGeo,rimMat,0,0,.055),mesh(rimGeo,rimMat,0,0,-.055));templates.coin=coin;
   const carModels=[lib.train1.scene,lib.train2.scene,lib.train3.scene];
   const cars=carModels.map((m,i)=>{
@@ -301,7 +324,7 @@ async function initialize() {
           c.position.z=(i-(count-1)/2)*unit;
           c.scale.z=(unit-.12)/4.3;
         }
-      }else if(o.type==='coin'||o.type in powerMats){g.rotation.y=time*3+o.z*.04;g.position.y+=(o.type==='coin'?0:.09*Math.sin(time*4));}
+      }else if(o.type==='coin'||o.type in powerMats){g.rotation.y=o.type==='coin'?time*3+o.z*.04:Math.sin(time*2.4+o.z*.04)*.57;g.position.y+=(o.type==='coin'?0:.12*Math.sin(time*4));if(o.type!=='coin')g.scale.setScalar(1+.045*Math.sin(time*5));}
     }
     for(const [o,g] of nodesByObject)if(!visible.has(o)){scene.remove(g);nodesByObject.delete(o);(pool[o.type]??=[]).push(g);}
   }
