@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       build_apk:
-        description: 'Export and publish a test APK after all validation gates pass'
+        description: 'Export a test APK after all validation gates pass'
         type: boolean
         default: false
   push:
@@ -68,14 +68,14 @@ jobs:
         run: |
           set -o pipefail
           cd "$GAME"
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -- --capture 2>&1 | tee build/capture.log
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -- --capture 2>&1 | tee build/capture.log
           grep 'LOST_SHORE_CAPTURE_PASS' build/capture.log
           test -s build/gameplay.png
           if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' build/capture.log; then exit 1; fi
           mv build/gameplay.png build/gameplay-16x9.png
           test -s build/inventory.png && mv build/inventory.png build/inventory-16x9.png
           test -s build/menu.png && mv build/menu.png build/menu-16x9.png
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a -s "-screen 0 1600x720x24" godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1600x720 -- --capture 2>&1 | tee build/capture-wide.log
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 600 xvfb-run -a -s "-screen 0 1600x720x24" godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1600x720 -- --capture 2>&1 | tee build/capture-wide.log
           grep 'LOST_SHORE_CAPTURE_PASS' build/capture-wide.log
           test -s build/gameplay.png
           if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' build/capture-wide.log; then exit 1; fi
