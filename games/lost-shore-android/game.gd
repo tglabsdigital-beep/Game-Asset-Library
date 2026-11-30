@@ -54,6 +54,8 @@ var action_stream: AudioStreamWAV
 var active_panel = ""
 var hits = 0
 var smoke = false
+var sprint_finger = -1
+var action_buttons: Dictionary = {}
 var graphics_quality = 1
 var look_sensitivity = 0.0045
 var audio_enabled = true
@@ -421,13 +423,20 @@ func create_ui() -> void:
 	var actions=VBoxContainer.new()
 	hud.add_child(actions)
 	place(actions,1,1,1,1,Vector4(-194,-280,-24,-24))
-	actions.add_child(button("ETKİLEŞİM",func(): interact(),Vector2(162,55)))
-	actions.add_child(button("VURUŞ",func(): interact(true),Vector2(162,55)))
+	var interact_button=button("ETKİLEŞİM",func(): interact(),Vector2(162,55))
+	actions.add_child(interact_button)
+	action_buttons[interact_button]="interact"
+	var attack_button=button("VURUŞ",func(): interact(true),Vector2(162,55))
+	actions.add_child(attack_button)
+	action_buttons[attack_button]="attack"
 	var run=button("KOŞ / YÜZ",func(): pass,Vector2(162,55))
 	run.button_down.connect(func(): sprinting=true)
 	run.button_up.connect(func(): sprinting=false)
 	actions.add_child(run)
-	actions.add_child(button("DAL / ÇIK",toggle_dive,Vector2(162,50)))
+	action_buttons[run]="sprint"
+	var dive_button=button("DAL / ÇIK",toggle_dive,Vector2(162,50))
+	actions.add_child(dive_button)
+	action_buttons[dive_button]="dive"
 	touch_draw=Control.new()
 	touch_draw.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	hud.add_child(touch_draw)
@@ -517,6 +526,9 @@ func open_panel(id: String, title: String) -> VBoxContainer:
 	move_finger=-1
 	look_finger=-1
 	sprinting=false
+	sprint_finger=-1
+	velocity=Vector2.ZERO
+	if touch_draw: touch_draw.queue_redraw()
 	panel.show()
 	var box=clear_container(panel)
 	box.add_child(label(title,29,Color("#f0e1bc")))
@@ -783,6 +795,30 @@ func _physics_process(delta: float) -> void:
 	player.rotation.y=yaw
 	camera.rotation.x=pitch
 
+# Independent touch IDs allow movement, camera and action buttons simultaneously.
+func _input(event: InputEvent) -> void:
+	if not started or paused_game or ended: return
+	if event is InputEventScreenTouch:
+		if not event.pressed and event.index==sprint_finger:
+			sprint_finger=-1
+			sprinting=false
+			get_viewport().set_input_as_handled()
+			return
+		if not event.pressed or event.index==move_finger or event.index==look_finger: return
+		for control in action_buttons:
+			if not control.is_visible_in_tree() or not control.get_global_rect().has_point(event.position): continue
+			match action_buttons[control]:
+				"interact": interact()
+				"attack": interact(true)
+				"sprint":
+					sprint_finger=event.index
+					sprinting=true
+				"dive": toggle_dive()
+			get_viewport().set_input_as_handled()
+			return
+	elif event is InputEventScreenDrag and event.index==sprint_finger:
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not started or ended: return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -1019,10 +1055,22 @@ func capture_test() -> void:
 	await get_tree().create_timer(2.0).timeout
 	await RenderingServer.frame_post_draw
 	var image=get_viewport().get_texture().get_image()
-	if image and not image.is_empty():
-		image.save_png("res://build/gameplay.png")
-		print("LOST_SHORE_CAPTURE_PASS ",image.get_size())
-	get_tree().quit()
+	if not image or image.is_empty():
+		get_tree().quit(1)
+		return
+	image.save_png("res://build/gameplay.png")
+	print("LOST_SHORE_CAPTURE_PASS ",image.get_size())
+	show_inventory()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("res://build/inventory.png")
+	close_panel()
+	show_main()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("res://build/menu.png")
+	await get_tree().process_frame
+	get_tree().quit(0)
 
 func smoke_test() -> void:
 	new_game()
@@ -1044,10 +1092,68 @@ func smoke_test() -> void:
 	load_game()
 	if inventory.get("wood",0)<=0: failures.append("save load")
 	if not built.any(func(b):return b.kind=="boat"): failures.append("building persistence")
+	# Check resource interaction with an actual world entry.
+	var rock_entry={}
+	for entry in resources:
+		if entry.kind=="stone" and entry.left>0:
+			rock_entry=entry
+			break
+	if rock_entry.is_empty(): failures.append("stone resource")
+	else:
+		player.position=rock_entry.node.position+Vector3(0,1.7,1)
+		player.rotation.y=0
+		yaw=0
+		var before_stone=int(inventory.get("stone",0))
+		interact()
+		if inventory.get("stone",0)<=before_stone: failures.append("resource collection")
+	inventory["fruit"]=2
+	stats.y=50
+	consume("fruit",18,4)
+	if inventory.fruit!=1 or stats.y!=68: failures.append("food consumption")
+	show_inventory()
+	if not paused_game or not panel.visible: failures.append("inventory modal")
+	close_panel()
+	show_settings("pause")
+	if active_panel!="settings": failures.append("settings modal")
+	close_settings()
+	close_panel()
+	# Synthetic touch inputs validate independent movement and camera IDs.
+	var touch=InputEventScreenTouch.new()
+	touch.index=1
+	touch.pressed=true
+	touch.position=Vector2(100,350)
+	_unhandled_input(touch)
+	var drag=InputEventScreenDrag.new()
+	drag.index=1
+	drag.position=Vector2(160,350)
+	drag.relative=Vector2(60,0)
+	_unhandled_input(drag)
+	if joystick.x<.5: failures.append("movement touch")
+	var look=InputEventScreenTouch.new()
+	look.index=2
+	look.pressed=true
+	look.position=Vector2(900,350)
+	_unhandled_input(look)
+	var look_drag=InputEventScreenDrag.new()
+	look_drag.index=2
+	look_drag.position=Vector2(940,350)
+	look_drag.relative=Vector2(40,0)
+	var initial_yaw=yaw
+	_unhandled_input(look_drag)
+	if is_equal_approx(initial_yaw,yaw) or joystick.x<.5: failures.append("multitouch look")
+	touch.pressed=false
+	_unhandled_input(touch)
+	look.pressed=false
+	_unhandled_input(look)
+	if joystick!=Vector2.ZERO or move_finger!=-1 or look_finger!=-1: failures.append("touch release")
 	if not pbr_terrain or not music.stream or not ambience.stream or not footstep.stream or not sound.stream: failures.append("production assets")
 	for q in range(3):
 		graphics_quality=q
 		apply_quality()
+	win()
+	if not ended or active_panel!="end": failures.append("escape ending")
+	new_game()
+	if ended or not started: failures.append("restart")
 	await get_tree().process_frame
 	if failures.is_empty():
 		print("LOST_SHORE_SMOKE_PASS models=",models.size()," resources=",resources.size())
