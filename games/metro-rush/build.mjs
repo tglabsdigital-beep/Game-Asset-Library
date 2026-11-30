@@ -100,6 +100,7 @@ const textures={
 for(const [key,name] of Object.entries(textures)){
   const bytes=await fs.readFile(path.join(repo,'PBR-Textures/PolyHaven',name));assets[key]=bytes.toString('base64');used.push({key,source:'Poly Haven',path:name,bytes:bytes.length,license:'CC0-1.0'});
 }
+for(const [key,file] of [['basisJs','basis_transcoder.js'],['basisWasm','basis_transcoder.wasm']]){assets[key]=(await fs.readFile(path.join(root,'node_modules/three/examples/jsm/libs/basis',file))).toString('base64');}
 await fs.writeFile(path.join(root,'embedded-assets.mjs'),'export const assets='+JSON.stringify(assets)+';\n');
 try{
   const bundle=await build({entryPoints:[path.join(root,'renderer.mjs')],bundle:true,minify:true,format:'iife',target:['es2020'],write:false,legalComments:'inline'});
