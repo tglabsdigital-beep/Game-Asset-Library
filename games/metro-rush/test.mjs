@@ -16,12 +16,13 @@ try {
   const diag=await page.evaluate(()=>window.metroAssetDiagnostics);
   console.log('Asset diagnostics',JSON.stringify(diag));
   assert(diag.status==='ready','WebGL and embedded asset import');
-  assert(diag.loaded.length===21,'All selected meshes, animations and PBR maps loaded');
+  assert(diag.loaded.length===31,'All selected meshes, animations and PBR maps loaded');
   await page.waitForFunction(()=>window.metroAssetDiagnostics.frames>5);
   await page.screenshot({path:path.join(root,'dist/menu-mobile.png')});
   await page.locator('#start').click();
   await page.waitForFunction(()=>mode==='play'&&run.time>.15&&['Jog_Fwd_Loop','Sprint_Loop'].includes(window.metroAssetDiagnostics.clip));
   await page.screenshot({path:path.join(root,'dist/game-running.png')});
+  await page.evaluate(()=>{window.sectionSamples=[];const sample=()=>{const d=window.metroAssetDiagnostics;if(d.sectionPositions)window.sectionSamples.push(d.sectionPositions.slice());if(window.sectionSamples.length<100)requestAnimationFrame(sample);};sample();});
   assert(await page.evaluate(()=>['Jog_Fwd_Loop','Sprint_Loop'].includes(window.metroAssetDiagnostics.clip)),'Run animation active');
   await page.evaluate(()=>{run.objects=run.objects.filter(o=>o.z>35);});
   await page.evaluate(()=>{const c=document.getElementById('game');const init={pointerId:21,pointerType:'touch',isPrimary:true,bubbles:true,clientX:150,clientY:400};c.dispatchEvent(new PointerEvent('pointerdown',init));c.dispatchEvent(new PointerEvent('pointermove',{...init,clientX:230}));c.dispatchEvent(new PointerEvent('pointerup',{...init,clientX:230}));});
@@ -38,7 +39,8 @@ try {
   await page.waitForFunction(()=>run.roll<.05);
   await page.evaluate(()=>{run.objects=run.objects.filter(o=>o.z>28);});
   await page.locator('#boardBtn').click();
-  assert(await page.evaluate(()=>run.power.board>0),'Board activation');
+  await page.waitForFunction(()=>window.metroAssetDiagnostics.boardVisible&&window.metroAssetDiagnostics.boardWheels===4);
+  assert(await page.evaluate(()=>run.power.board>0),'Visible skateboard with four wheels');
   await page.screenshot({path:path.join(root,'dist/game-mobile.png')});
   await page.locator('#pauseBtn').click();
   assert(await page.evaluate(()=>mode==='pause'),'Pause');
@@ -48,7 +50,15 @@ try {
   await page.waitForFunction(n=>run.coins>n,before,{timeout:10000});
   assert(await page.evaluate(n=>run.coins>n,before),'Coin pickup');
   await page.evaluate(()=>{run.objects=[{type:'train',lane:0,z:0,length:8,done:false}];});
+  await page.waitForFunction(()=>window.metroAssetDiagnostics.seenClips?.Hit_Chest>0);
+  await page.screenshot({path:path.join(root,'dist/impact.png')});
+  await page.waitForFunction(()=>window.metroAssetDiagnostics.seenClips?.Death01>0);
+  assert(await page.evaluate(()=>window.metroAssetDiagnostics.playerVisible),'Impact and fall keep character visible');
   await page.waitForFunction(()=>mode==='over');
+  await page.screenshot({path:path.join(root,'dist/results.png')});
+  const samples=await page.evaluate(()=>window.sectionSamples||[]);
+  let bad=0;for(let j=1;j<samples.length;j++)for(let i=0;i<samples[j].length;i++){const delta=samples[j][i]-samples[j-1][i];if(delta < -.1 && delta > -150)bad++;}
+  assert(samples.length>4&&bad===0,'Continuous world movement without global reset');
   assert(await page.evaluate(()=>mode==='over'),'Train collision / results');
   await page.locator('#overHome').click();
   await page.locator('#shopBtn').click();
