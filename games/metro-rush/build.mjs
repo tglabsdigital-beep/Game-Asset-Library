@@ -44,7 +44,10 @@ try{
   const bundle=await build({entryPoints:[path.join(root,'renderer.mjs')],bundle:true,minify:true,format:'iife',target:['es2020'],write:false,legalComments:'inline'});
   let html=await fs.readFile(path.join(root,'source.html'),'utf8');
   if(!html.includes('function render(){')||!html.includes('</body>'))throw Error('Original source changed');
-  html=html.replace('function render(){','function render(){if(window.MetroAssets?.draw({run,mode,menuTime,worldShift,cameraX,W,H,particles,skin:save.skin}))return;');
+  html=html.replace('function render(){','function render(){window.MetroAssets?.draw({run,mode,menuTime,worldShift,cameraX,W,H,particles,skin:save.skin});return;');
+  html=html.replace('function start(){','function start(){if(window.metroAssetDiagnostics?.status!=="ready"){toast("3B motor henüz hazır değil");return;}');
+  html=html.replace('</head>','<style>#game{opacity:0}#start:disabled{opacity:.45;cursor:wait}#asset-status{pointer-events:auto!important}#ui{z-index:2}#asset-webgl{z-index:1}</style></head>');
+  html=html.replace('<title>METRO RUSH • Gece Ekspresi</title>','<title>METRO RUSH • WebGL Edition</title>');
   const script=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
   const license=await fs.readFile(path.join(root,'node_modules/three/LICENSE'),'utf8');
   const credits='Kenney (city, rail, props) CC0 1.0; Quaternius (character, animation) CC0 1.0; Poly Haven (PBR) CC0 1.0. See asset-manifest.json for exact sources and checksums. Three.js license:\n'+license;
