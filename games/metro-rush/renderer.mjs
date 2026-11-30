@@ -287,7 +287,7 @@ async function initialize() {
     const dt=lastTime?clamp(menuTime-lastTime,0,.06):0;lastTime=menuTime;
     moveSections(worldShift);
     const lobby=!run&&(mode==='menu'||mode==='shop');const y=run?.y||0;
-    const portrait=H>W,crash=run?.crash||0,impact=crash?Math.max(0,1-(1.35-crash)*5):0;const follow=run?.x||0;camera.position.set(follow*(portrait?.76:.45)+Math.sin(menuTime*67)*impact*.11,(portrait?3.15:3.65)+y*.35,(portrait?5.95:7.2));camera.lookAt(follow*(portrait?.48:.25),1.85+y*.35,-5.6);if(lobby){camera.position.set(portrait?1.5:3.1,portrait?1.65:2.1,portrait?3.9:5.8);camera.lookAt(0,1.25,-.3);}camera.updateMatrixWorld(true);const screenPoint=new THREE.Vector3(follow,y+.95,0).project(camera);diagnostics.playerScreen={x:screenPoint.x,y:screenPoint.y};
+    const portrait=H>W,crash=run?.crash||0,impact=crash?Math.max(0,1-(1.35-crash)*5):0;const follow=run?.x||0;camera.position.set(follow*(portrait?.76:.45)+Math.sin(menuTime*67)*impact*.11,(portrait?3.15:3.65)+y*.35,(portrait?5.95:7.2));camera.lookAt(follow*(portrait?.48:.25),1.85+y*.35,-5.6);if(lobby){if(mode==='shop'){camera.position.set(portrait?1.3:2.6,portrait?1.3:1.8,portrait?5.3:5.8);camera.lookAt(portrait?0:1.25,portrait?-.82:1.05,-.2);}else{camera.position.set(portrait?1.5:3.1,portrait?1.65:2.1,portrait?3.9:5.8);camera.lookAt(0,1.25,-.3);}}camera.updateMatrixWorld(true);const screenPoint=new THREE.Vector3(follow,y+.95,0).project(camera);diagnostics.playerScreen={x:screenPoint.x,y:screenPoint.y};if(mode==='shop'){const foot=new THREE.Vector3(0,0,0).project(camera),head=new THREE.Vector3(0,2.08,0).project(camera);diagnostics.previewBounds={head:head.y,foot:foot.y};}
     sky.position.copy(camera.position);
     player.position.set(run?.x||0,y,crash?Math.min(1.05,(1.35-crash)*1.1):0);player.visible=true;
     board.visible=!!run?.power.board&&!crash;board.rotation.y=board.visible?clamp((laneX(run.lane)-run.x)*-.12,-.22,.22):0;board.rotation.z=board.visible?clamp((laneX(run.lane)-run.x)*-.07,-.12,.12):0;
@@ -310,9 +310,13 @@ async function initialize() {
       mixer.update(dt);lastJump=jumping;
     }
     if(board.visible&&footSamples.length){
-      player.updateMatrixWorld(true);let minY=Infinity,sx=0,sz=0,count=0;
-      for(const idx of footSamples){bodyMesh.getVertexPosition(idx,footV);bodyMesh.localToWorld(footV);player.worldToLocal(footV);minY=Math.min(minY,footV.y);sx+=footV.x;sz+=footV.z;count++;}
-      if(Number.isFinite(minY)){rigPivot.position.y+=clamp(.30-minY,-.32,.32);board.position.x=clamp(sx/count,-.24,.24);board.position.z=clamp(sz/count,-.30,.30);diagnostics.footGap=Math.abs(.30-(minY+clamp(.30-minY,-.32,.32)));}
+      player.updateMatrixWorld(true);let minY=Infinity;const feet=[{x:0,z:0,n:0},{x:0,z:0,n:0}];
+      for(const idx of footSamples){bodyMesh.getVertexPosition(idx,footV);bodyMesh.localToWorld(footV);player.worldToLocal(footV);minY=Math.min(minY,footV.y);const f=feet[pos.getX(idx)<0?0:1];f.x+=footV.x;f.z+=footV.z;f.n++;}
+      if(Number.isFinite(minY)&&feet.every(f=>f.n)){for(const f of feet){f.x/=f.n;f.z/=f.n;}const delta=clamp(.30-minY,-.32,.32);rigPivot.position.y+=delta;
+        const cx=(feet[0].x+feet[1].x)/2,cz=(feet[0].z+feet[1].z)/2;board.position.x=cx;board.position.z=cz;
+        let yaw=Math.atan2(feet[1].x-feet[0].x,feet[1].z-feet[0].z);while(yaw>Math.PI/2)yaw-=Math.PI;while(yaw< -Math.PI/2)yaw+=Math.PI;
+        board.rotation.y=yaw;board.rotation.z=0;diagnostics.footGap=Math.abs(.30-(minY+delta));diagnostics.footSpan=Math.hypot(feet[1].x-feet[0].x,feet[1].z-feet[0].z);
+      }
     }else{board.position.x=0;board.position.z=0;}
     updateObjects(run?run.objects:demo,menuTime);
     const ps=particles.slice(0,128);pmesh.count=ps.length;
