@@ -23,7 +23,7 @@
         ".html": 1,
         ".url": 3
       },
-      "downloaded_from": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/main/kenney/city-kit-commercial.zip"
+      "downloaded_from": "existing verified archive"
     },
     {
       "id": "city-kit-industrial",
@@ -48,7 +48,7 @@
         ".html": 1,
         ".url": 3
       },
-      "downloaded_from": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/main/kenney/city-kit-industrial.zip"
+      "downloaded_from": "existing verified archive"
     },
     {
       "id": "retro-urban-kit",
@@ -73,7 +73,7 @@
         ".html": 1,
         ".url": 3
       },
-      "downloaded_from": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/main/kenney/retro-urban-kit.zip"
+      "downloaded_from": "existing verified archive"
     },
     {
       "id": "toon-characters",
@@ -95,7 +95,7 @@
         ".url": 2,
         ".txt": 1
       },
-      "downloaded_from": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/main/kenney/toon-characters.zip"
+      "downloaded_from": "existing verified archive"
     },
     {
       "id": "train-kit",
@@ -120,7 +120,7 @@
         ".html": 1,
         ".url": 3
       },
-      "downloaded_from": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/main/kenney/train-kit.zip"
+      "downloaded_from": "existing verified archive"
     },
     {
       "id": "Quaternius-Universal-Animation-Library-Standard",
@@ -141,7 +141,7 @@
         ".fbx": 2,
         ".glb": 2
       },
-      "downloaded_from": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/main/animations/Quaternius-Universal-Animation-Library-Standard.zip"
+      "downloaded_from": "existing verified archive"
     }
   ],
   "failures": [],
@@ -251,6 +251,74 @@
         "Walk_Loop"
       ],
       "external": []
+    },
+    {
+      "package": "quaternius-character",
+      "path": "assets/quaternius-character/night-striker.glb",
+      "bytes": 6465208,
+      "meshes": 3,
+      "skins": 1,
+      "animations": [],
+      "external": [],
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/Seyamalam/blood-league-kickoff/main/public/assets/vendor/quaternius/night-striker.glb",
+      "sha256": "a466828c67a4acc9b2413212ce6d9cde235e3aed9b675680c14fd9673858f118"
+    },
+    {
+      "package": "quaternius-character",
+      "path": "assets/quaternius-character/universal-animation-library.glb",
+      "bytes": 2714756,
+      "meshes": 1,
+      "skins": 1,
+      "animations": [
+        "A_TPose",
+        "Crouch_Fwd_Loop",
+        "Crouch_Idle_Loop",
+        "Dance_Loop",
+        "Death01",
+        "Driving_Loop",
+        "Fixing_Kneeling",
+        "Hit_Chest",
+        "Hit_Head",
+        "Idle_Loop",
+        "Idle_Talking_Loop",
+        "Idle_Torch_Loop",
+        "Interact",
+        "Jog_Fwd_Loop",
+        "Jump_Land",
+        "Jump_Loop",
+        "Jump_Start",
+        "PickUp_Table",
+        "Pistol_Aim_Down",
+        "Pistol_Aim_Neutral",
+        "Pistol_Aim_Up",
+        "Pistol_Idle_Loop",
+        "Pistol_Reload",
+        "Pistol_Shoot",
+        "Punch_Cross",
+        "Punch_Jab",
+        "Push_Loop",
+        "Roll",
+        "Sitting_Enter",
+        "Sitting_Exit",
+        "Sitting_Idle_Loop",
+        "Sitting_Talking_Loop",
+        "Spell_Simple_Enter",
+        "Spell_Simple_Exit",
+        "Spell_Simple_Idle_Loop",
+        "Spell_Simple_Shoot",
+        "Sprint_Loop",
+        "Swim_Fwd_Loop",
+        "Swim_Idle_Loop",
+        "Sword_Attack",
+        "Sword_Idle",
+        "Walk_Formal_Loop",
+        "Walk_Loop"
+      ],
+      "external": [],
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/Seyamalam/blood-league-kickoff/main/public/assets/vendor/quaternius/universal-animation-library.glb",
+      "sha256": "4c748767741a3e495d89667b9a218b690ba9810b9517a12e960780e3ca72c4e9"
     }
   ],
   "note": "Archive and GLB header checks only. Rig compatibility, animation retargeting and rendering are not yet validated."
