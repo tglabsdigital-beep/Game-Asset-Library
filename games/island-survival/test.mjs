@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import {chromium,devices} from 'playwright';
+const html=await readFile(new URL('./index.html',import.meta.url));
+const server=createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html)});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+let browser;
+try{
+ browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const context=await browser.newContext({...devices['Pixel 7'],viewport:{width:915,height:412},deviceScaleFactor:1});
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await page.goto('http://127.0.0.1:'+server.address().port);
+ await page.waitForFunction(()=>window.gameReady===true,{},{timeout:180000});
+ await page.locator('#start').click();
+ await page.waitForTimeout(1500);
+ assert.equal(await page.locator('#hud').isVisible(),true);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight),false);
+ await page.locator('#craft').click();
+ assert.equal(await page.locator('#recipes .recipe').count(),3);
+ await page.locator('#close').click();
+ await page.screenshot({path:'island-gameplay.png'});
+ await page.locator('#pause').click();
+ await page.locator('#close').click();
+ const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('lost-shore-web-v2')));
+ assert.equal(save.day,1);
+ await page.reload();
+ await page.waitForFunction(()=>window.gameReady===true,{},{timeout:180000});
+ await page.locator('#resume').click();
+ assert.equal(await page.locator('#hud').isVisible(),true);
+ assert.deepEqual(errors,[]);
+ console.log('Mobile startup, asset download, HUD, crafting, pause, save and resume passed');
+}finally{await browser?.close();server.close()}
