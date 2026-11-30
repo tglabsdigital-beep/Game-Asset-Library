@@ -64,10 +64,10 @@ async function initialize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.12;
+  renderer.toneMappingExposure=1.15;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const scene=new THREE.Scene();
-  scene.fog=new THREE.Fog('#a0a8ae',42,125);
+  scene.fog=new THREE.Fog('#899dad',35,125);
   const camera=new THREE.PerspectiveCamera(56,1,.08,180);
   const sky=new THREE.Mesh(new THREE.SphereGeometry(160,24,12),new THREE.ShaderMaterial({
     side:THREE.BackSide,depthWrite:false, uniforms:{}, vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 d;void main(){vec3 p=normalize(d);float h=max(p.y,0.);vec3 c=mix(vec3(0.70,0.64,0.57),vec3(0.12,0.29,0.49),smoothstep(0.,.85,h));float s=dot(p,normalize(vec3(.55,.23,-.85)));c+=vec3(.7,.39,.13)*pow(max(s,0.),32.);c+=vec3(1.,.72,.38)*smoothstep(.998,.999,s);gl_FragColor=vec4(c,1.);}'
@@ -79,7 +79,7 @@ async function initialize() {
   sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;sun.target.position.set(0,0,-12);
   scene.add(sun,sun.target);
   const fill=new THREE.DirectionalLight('#98cfff',1.05);fill.position.set(8,9,-20);scene.add(fill);
-  const keys=['runner','animations','building1','building2','building3','building4','building5','building6','building7','building8','building9','building10','train1','train2','train3','rail','barrier','lamp','bench','tree','dumpster','awning','fence','stationRoof','warningBarrier'];
+  const keys=['hoodie','casual','punk','worker','building1','building2','building3','building4','building5','building6','building7','building8','building9','building10','train1','train2','train3','rail','barrier','lamp','bench','tree','dumpster','awning','fence','stationRoof','warningBarrier'];
   const results=await Promise.all(keys.map(model));
   const lib=Object.fromEntries(keys.map((k,i)=>[k,results[i]]));
   const [gravel,gravelN,gravelR,concrete,concreteN,concreteR]=await Promise.all([
@@ -140,84 +140,79 @@ async function initialize() {
     }for(const part of railParts){part.instance.count=instanceIndex;part.instance.instanceMatrix.needsUpdate=true;}diagnostics.sectionPositions=positions;
   }
   const player=new THREE.Group();scene.add(player);
-  const rig=lib.runner.scene;
-  rig.updateMatrixWorld(true);
-  const bounds=new THREE.Box3().setFromObject(rig), size=bounds.getSize(v), height=size.y;
-  const center=bounds.getCenter(new THREE.Vector3());
-  if(height<.1||height>1000) throw Error('Invalid character bounds');
-  const rigPivot=new THREE.Group();
-  rigPivot.add(rig);rig.position.set(-center.x,-bounds.min.y,-center.z);
-  rigPivot.scale.setScalar(2.08/height);rigPivot.rotation.y=Math.PI;player.add(rigPivot);
-  // Paint a fitted sports outfit on the actual UV atlas; preserve the rig and head/hands.
-  let bodyMesh=null,baseImage=null;const outfitCache=new Map();
-  rig.traverse(o=>{if(o.isSkinnedMesh&&o.material?.name==='MI_Superhero_Male'){bodyMesh=o;baseImage=o.material.map?.image;}});
-  if(!bodyMesh||!baseImage)throw Error('Runner outfit UV source missing');
-  const geometry=bodyMesh.geometry,pos=geometry.attributes.position,uv=geometry.attributes.uv,indices=geometry.index;
-  const maskCanvas=document.createElement('canvas');maskCanvas.width=maskCanvas.height=1024;
-  const maskCtx=maskCanvas.getContext('2d',{willReadFrequently:true});maskCtx.imageSmoothingEnabled=false;
-  const paletteIndex=(x,y,z)=>{
-    const ax=Math.abs(x);
-    if(y>1.56||ax>.57)return 0;
-    if(y<.15)return 5;
-    if(y<.96)return 3;
-    if(y<1.025)return 4;
-    if(ax>.34|| (y>1.43&&ax>.22))return 2;
-    if(z<-.055&&y>1.18&&y<1.39&&ax<.13)return 6;
-    return 1;
-  };
-  for(let i=0;i<indices.count;i+=3){
-    const ids=[indices.getX(i),indices.getX(i+1),indices.getX(i+2)];
-    const x=ids.reduce((n,j)=>n+pos.getX(j),0)/3,y=ids.reduce((n,j)=>n+pos.getY(j),0)/3,z=ids.reduce((n,j)=>n+pos.getZ(j),0)/3;
-    const id=paletteIndex(x,y,z);if(!id)continue;
-    maskCtx.fillStyle=maskCtx.strokeStyle='rgb('+id*32+',0,0)';maskCtx.lineWidth=1.5;maskCtx.beginPath();
-    ids.forEach((j,k)=>{const u=uv.getX(j)*1024,v=uv.getY(j)*1024;k?maskCtx.lineTo(u,v):maskCtx.moveTo(u,v);});maskCtx.closePath();maskCtx.fill();maskCtx.stroke();
-  }
-  const maskData=maskCtx.getImageData(0,0,1024,1024).data;
-  const sourceCanvas=document.createElement('canvas');sourceCanvas.width=sourceCanvas.height=1024;const sourceCtx=sourceCanvas.getContext('2d',{willReadFrequently:true});sourceCtx.drawImage(baseImage,0,0,1024,1024);const original=sourceCtx.getImageData(0,0,1024,1024);
-  function outfit(skin){
-    if(outfitCache.has(skin))return outfitCache.get(skin);
-    const colors={classic:['#e5a63b','#273746','#25374c','#1c2631','#e7e5da','#e9f4f1'],neon:['#1ba899','#172e40','#243a4e','#152e35','#f0f8f6','#ebffae'],ember:['#ad3c40','#402b39','#313344','#241b2d','#f4cfaa','#ffcf62'],ice:['#a5d1e4','#355c78','#263d57','#1c3045','#eef7fd','#ffdf85']}[skin]||['#e5a63b','#273746','#25374c','#1c2631','#e7e5da','#e9f4f1'];
-    const rgb=colors.map(c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
-    const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;const ctx=canvas.getContext('2d');const data=ctx.createImageData(1024,1024);data.data.set(original.data);
-    for(let i=0;i<data.data.length;i+=4){if(maskData[i+3]<128)continue;const id=Math.round(maskData[i]/32);if(id<1||id>6)continue;const c=rgb[id-1],shade=.74+.40*(original.data[i]+original.data[i+1]+original.data[i+2])/765,grain=((i*17%29)/29-.5)*6;for(let j=0;j<3;j++)data.data[i+j]=clamp(c[j]*shade+grain,0,255);}
-    ctx.putImageData(data,0,0);const tex=new THREE.CanvasTexture(canvas);tex.flipY=false;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;outfitCache.set(skin,tex);return tex;
-  }
-  bodyMesh.material.normalScale.set(.35,.35);bodyMesh.material.roughness=.88;
-  const footSamples=[];for(let i=0;i<pos.count;i++)if(pos.getY(i)<.10&&i%3===0)footSamples.push(i);
-  const footV=new THREE.Vector3();
-  const materials=new Set();
-  rig.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const list=Array.isArray(o.material)?o.material:[o.material];for(const m of list) if(m?.color){materials.add(m);m.userData.originalColor=m.color.clone();}}});
-  const nodes=new Map(),canonical=new Map();
-  const normalize=n=>n.toLowerCase().replace(/[^a-z0-9]/g,'');
-  rig.traverse(o=>{if(o.name){nodes.set(o.name,o);canonical.set(normalize(o.name),o.name);}});
-  const mixer=new THREE.AnimationMixer(rig);
-  const wanted=['Idle_Loop','Jog_Fwd_Loop','Sprint_Loop','Jump_Start','Jump_Loop','Jump_Land','Roll','Crouch_Idle_Loop','Hit_Chest','Death01'];
-  const actions={};
-  for(const source of lib.animations.animations.filter(a=>wanted.includes(a.name))){
+  const rigPivot=new THREE.Group();player.add(rigPivot);
+  // Four complete licensed clothing meshes, each using its own original rig.
+  const avatarKeys={classic:'hoodie',neon:'casual',ember:'punk',ice:'worker'};
+  const avatars={};
+  const aliases={Idle_Loop:'Idle_Neutral',Jog_Fwd_Loop:'Run',Sprint_Loop:'Run',Roll:'Roll',Hit_Chest:'HitRecieve',Death01:'Death'};
+  // Build short transition clips from baked poses on the SAME skeleton.
+  // No foreign-rig quaternion copying; native roll and running motion supply the key poses.
+  function poseClip(name,clips,poses){
+    const trackByName=new Map();
+    for(const clip of clips)for(const track of clip.tracks)if(!trackByName.has(track.name))trackByName.set(track.name,track);
     const tracks=[];
-    for(const track of source.tracks){
-      const parsed=THREE.PropertyBinding.parseTrackName(track.name);
-      const name=parsed.nodeName;
-      const target=nodes.has(name)?name:canonical.get(normalize(name||''));
-      if(!target)continue;
-      const next=track.clone();next.name=target+'.'+parsed.propertyName+(parsed.propertyIndex!==undefined?'['+parsed.propertyIndex+']':'');tracks.push(next);
+    for(const [key,template] of trackByName){
+      const size=template.getValueSize(),values=[],times=[];
+      for(const [time,clip,at] of poses){
+        const source=clip.tracks.find(t=>t.name===key)||template;
+        const sample=source.createInterpolant().evaluate(clamp(at,source.times[0],source.times[source.times.length-1]));
+        times.push(time);values.push(...Array.from(sample).slice(0,size));
+      }
+      const track=template.clone();track.times=new Float32Array(times);track.values=new Float32Array(values);tracks.push(track);
     }
-    diagnostics.bindings[source.name]={bound:tracks.length,total:source.tracks.length};
-    if(tracks.length<source.tracks.length*.65)throw Error('Incompatible animation rig: '+source.name+' '+tracks.length+'/'+source.tracks.length);
-    const clip=new THREE.AnimationClip(source.name,source.duration,tracks);
-    const action=mixer.clipAction(clip);
-    if(['Roll','Jump_Start','Jump_Land','Hit_Chest','Death01'].includes(source.name)){action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;}
-    actions[source.name]=action;
+    return new THREE.AnimationClip(name,poses.at(-1)[0],tracks);
   }
-  for(const name of wanted)if(!actions[name])throw Error('Missing animation '+name);
-  let current=null;
+  for(const [id,key] of Object.entries(avatarKeys)){
+    const gltf=lib[key],rig=gltf.scene;rig.updateMatrixWorld(true);
+    const bounds=new THREE.Box3().setFromObject(rig,true),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+    if(size.y<.1||size.y>100)throw Error('Invalid clothed character dimensions '+id);
+    const holder=new THREE.Group();holder.add(rig);rig.position.set(-center.x,-bounds.min.y,-center.z);
+    holder.scale.setScalar(2.04/size.y);holder.visible=false;rigPivot.add(holder);
+    const footSamples=[],parts=new Set(),boneNames=new Set();
+    rig.traverse(o=>{
+      if(o.isBone)boneNames.add(o.name);
+      if(!o.isMesh)return;
+      o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
+      let part=o;while(part&&part!==rig&&!/(?:_Head|_Body|_Legs|_Pants|_Feet)$/.test(part.name))part=part.parent;
+      if(part&&part!==rig)parts.add(part.name);
+      if(o.isSkinnedMesh&&part&&/_Feet$/.test(part.name)){
+        const pos=o.geometry.attributes.position;
+        const box=o.geometry.boundingBox|| (o.geometry.computeBoundingBox(),o.geometry.boundingBox);
+        for(let i=0;i<pos.count;i++)if(pos.getY(i)<box.min.y+(box.max.y-box.min.y)*.40)footSamples.push({mesh:o,index:i,side:pos.getX(i)<0?0:1});
+      }
+    });
+    if(parts.size!==4||!footSamples.length)throw Error('Missing real clothing parts '+id+' '+[...parts]);
+    const native=Object.fromEntries(gltf.animations.map(clip=>[clip.name,clip]));
+    const mixer=new THREE.AnimationMixer(rig),actions={};
+    const clips={};
+    for(const [name,nativeName] of Object.entries(aliases)){if(!native[nativeName])throw Error('Missing native animation '+nativeName);clips[name]=native[nativeName].clone();clips[name].name=name;}
+    const run=native.Run,roll=native.Roll,idle=native.Idle_Neutral;
+    clips.Jump_Start=poseClip('Jump_Start',[run,roll],[[0,run,.10],[.10,run,.20],[.23,run,.25]]);
+    clips.Jump_Loop=poseClip('Jump_Loop',[run],[[0,run,.25],[.18,run,.22],[.36,run,.25]]);
+    clips.Jump_Land=poseClip('Jump_Land',[run,roll],[[0,run,.25],[.10,roll,1.20],[.24,run,.04]]);
+    clips.Crouch_Idle_Loop=poseClip('Crouch_Idle_Loop',[roll],[[0,roll,1.225],[.5,roll,1.24],[1,roll,1.225]]);
+    for(const [name,clip] of Object.entries(clips)){
+      const action=mixer.clipAction(clip);if(['Roll','Jump_Start','Jump_Land','Hit_Chest','Death01'].includes(name)){action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;}
+      actions[name]=action;
+    }
+    avatars[id]={holder,rig,mixer,actions,footSamples,parts:[...parts],boneCount:boneNames.size};
+  }
+  let avatar=avatars.classic,actions=avatar.actions,mixer=avatar.mixer,current=null;
+  avatar.holder.visible=true;
+  const footV=new THREE.Vector3();
   function animate(name,duration=0){
     if(current===name)return;
-    if(current)actions[current].fadeOut(.12);
-    const a=actions[name];a.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
-    if(duration)a.setDuration(duration);a.fadeIn(.12).play();current=name;diagnostics.clip=name;
+    if(current)actions[current].fadeOut(.10);
+    const action=actions[name];if(!action)throw Error('Unknown animation '+name);
+    action.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
+    if(duration)action.setDuration(duration);action.fadeIn(.10).play();current=name;diagnostics.clip=name;diagnostics.nativeClip=aliases[name]||'Authored pose blend: '+name;
   }
-  animate('Idle_Loop');
+  function selectAvatar(id){
+    const next=avatars[id]||avatars.classic;
+    if(next!==avatar){mixer.stopAllAction();avatar.holder.visible=false;avatar=next;avatar.holder.visible=true;actions=avatar.actions;mixer=avatar.mixer;current=null;}
+    diagnostics.outfit=id;diagnostics.clothingParts=avatar.parts;diagnostics.avatarBones=avatar.boneCount;
+  }
+  selectAvatar('classic');animate('Idle_Loop');
   const board=new THREE.Group();
   const deckShape=new THREE.Shape();deckShape.moveTo(-.22,-.73);deckShape.quadraticCurveTo(-.34,-1.06,0,-1.06);deckShape.quadraticCurveTo(.34,-1.06,.22,-.73);deckShape.lineTo(.23,.73);deckShape.quadraticCurveTo(.34,1.06,0,1.06);deckShape.quadraticCurveTo(-.34,1.06,-.22,.73);deckShape.closePath();
   const deck=mesh(new THREE.ExtrudeGeometry(deckShape,{depth:.065,bevelEnabled:true,bevelSize:.035,bevelThickness:.02,bevelSegments:2,steps:1,curveSegments:9}),mat('#f2b84c',{roughness:.55,metalness:.15}));deck.rotation.x=-Math.PI/2;deck.position.y=.19;board.add(deck);
@@ -287,20 +282,20 @@ async function initialize() {
     const dt=lastTime?clamp(menuTime-lastTime,0,.06):0;lastTime=menuTime;
     moveSections(worldShift);
     const lobby=!run&&(mode==='menu'||mode==='shop');const y=run?.y||0;
-    const portrait=H>W,crash=run?.crash||0,impact=crash?Math.max(0,1-(1.35-crash)*5):0;const follow=run?.x||0;camera.position.set(follow*(portrait?.76:.45)+Math.sin(menuTime*67)*impact*.11,(portrait?3.15:3.65)+y*.35,(portrait?5.95:7.2));camera.lookAt(follow*(portrait?.48:.25),1.85+y*.35,-5.6);if(lobby){if(mode==='shop'){camera.position.set(portrait?1.3:2.6,portrait?1.3:1.8,portrait?5.3:5.8);camera.lookAt(portrait?0:1.25,portrait?-.82:1.05,-.2);}else{camera.position.set(portrait?1.5:3.1,portrait?1.65:2.1,portrait?3.9:5.8);camera.lookAt(0,1.25,-.3);}}camera.updateMatrixWorld(true);const screenPoint=new THREE.Vector3(follow,y+.95,0).project(camera);diagnostics.playerScreen={x:screenPoint.x,y:screenPoint.y};if(mode==='shop'){const foot=new THREE.Vector3(0,0,0).project(camera),head=new THREE.Vector3(0,2.08,0).project(camera);diagnostics.previewBounds={head:head.y,foot:foot.y};}
+    const portrait=H>W,crash=run?.crash||0,impact=crash?Math.max(0,1-(1.35-crash)*5):0;const follow=run?.x||0;camera.position.set(follow*(portrait?.82:.55)+Math.sin(menuTime*67)*impact*.11,(portrait?3.35:3.85)+y*.44,(portrait?5.55:7.0));camera.lookAt(follow*(portrait?.58:.32),1.85+y*.44,-5.6);if(lobby){if(mode==='shop'){camera.position.set(portrait?1.3:2.6,portrait?1.3:1.8,portrait?5.3:5.8);camera.lookAt(portrait?0:1.25,portrait?-.82:1.05,-.2);}else{camera.position.set(portrait?1.5:3.1,portrait?1.65:2.1,portrait?3.9:5.8);camera.lookAt(0,1.25,-.3);}}camera.updateMatrixWorld(true);const screenPoint=new THREE.Vector3(follow,y+.95,0).project(camera);diagnostics.playerScreen={x:screenPoint.x,y:screenPoint.y};if(mode==='shop'){const foot=new THREE.Vector3(0,0,0).project(camera),head=new THREE.Vector3(0,2.08,0).project(camera);diagnostics.previewBounds={head:head.y,foot:foot.y};}
     sky.position.copy(camera.position);
     player.position.set(run?.x||0,y,crash?Math.min(1.05,(1.35-crash)*1.1):0);player.visible=true;
     board.visible=!!run?.power.board&&!crash;board.rotation.y=board.visible?clamp((laneX(run.lane)-run.x)*-.12,-.22,.22):0;board.rotation.z=board.visible?clamp((laneX(run.lane)-run.x)*-.07,-.12,.12):0;
     for(const wheel of wheels)if(board.visible)wheel.rotation.x+=dt*run.speed/.115;
-    rigPivot.position.y=board.visible?.30:0;rigPivot.rotation.y=lobby?-.30+Math.sin(menuTime*.5)*.12:Math.PI+(board.visible?.90:0);rigPivot.rotation.z=board.visible?board.rotation.z:0;
+    rigPivot.position.y=board.visible?.30:0;rigPivot.rotation.y=lobby?-.30+Math.sin(menuTime*.5)*.12:Math.PI+(board.visible?.95:0);rigPivot.rotation.z=board.visible?board.rotation.z:0;
     aura.visible=!!run?.power.shield;diagnostics.boardVisible=board.visible;diagnostics.boardWheels=wheels.length;diagnostics.playerVisible=player.visible;
-    if(skin!==lastSkin){lastSkin=skin;bodyMesh.material.map=outfit(skin);bodyMesh.material.needsUpdate=true;diagnostics.outfit=skin;}
+    if(skin!==lastSkin){lastSkin=skin;selectAvatar(skin);lastJump=false;}
     if(mode==='over'&&run?.crashStarted){/* preserve fall pose */}else if(!run||mode==='menu'||mode==='over'){animate('Idle_Loop');mixer.update(dt);lastJump=false;}
     else if(mode==='play'){
       const jumping=run.y>run.roof+.13;
       if(run.crash>0){animate(run.crash>1.02?'Hit_Chest':'Death01',run.crash>1.02?.33:1.02);}
-      else if(board.visible)animate('Crouch_Idle_Loop');
-      else if(run.roll>0)animate('Roll',.78);
+      else if(run.recover>0)animate('Hit_Chest',.42);
+      else if(run.roll>0&&!board.visible)animate('Roll',.78);
       else if(jumping){if(!lastJump)animate('Jump_Start',.23);else if(current==='Jump_Start'&&actions.Jump_Start.time>=actions.Jump_Start.getClip().duration*.85)animate('Jump_Loop');}
       else if(lastJump)animate('Jump_Land',.2);
       else if(current==='Jump_Land'&&actions.Jump_Land.time<actions.Jump_Land.getClip().duration*.8){}
@@ -309,11 +304,12 @@ async function initialize() {
       if(current==='Jog_Fwd_Loop'||current==='Sprint_Loop')actions[current].setEffectiveTimeScale(clamp(run.speed/20,.85,1.65));
       mixer.update(dt);lastJump=jumping;
     }
-    if(board.visible&&footSamples.length){
+    if(board.visible&&avatar.footSamples.length){
       player.updateMatrixWorld(true);let minY=Infinity;const feet=[{x:0,z:0,n:0},{x:0,z:0,n:0}];
-      for(const idx of footSamples){bodyMesh.getVertexPosition(idx,footV);bodyMesh.localToWorld(footV);player.worldToLocal(footV);minY=Math.min(minY,footV.y);const f=feet[pos.getX(idx)<0?0:1];f.x+=footV.x;f.z+=footV.z;f.n++;}
-      if(Number.isFinite(minY)&&feet.every(f=>f.n)){for(const f of feet){f.x/=f.n;f.z/=f.n;}const delta=clamp(.30-minY,-.32,.32);rigPivot.position.y+=delta;
-        const cx=(feet[0].x+feet[1].x)/2,cz=(feet[0].z+feet[1].z)/2;board.position.x=cx;board.position.z=cz;
+      // Sample the actual skinned shoe geometry, not the unrigged bind-pose vertex.
+      const visited=new Set();for(const sample of avatar.footSamples){const m=sample.mesh;if(!visited.has(m)){m.skeleton.update();visited.add(m);}m.getVertexPosition(sample.index,footV);m.localToWorld(footV);player.worldToLocal(footV);minY=Math.min(minY,footV.y);const f=feet[sample.side];f.x+=footV.x;f.z+=footV.z;f.n++;}
+      if(Number.isFinite(minY)&&feet.every(f=>f.n)){for(const f of feet){f.x/=f.n;f.z/=f.n;}const delta=clamp(.30-minY,-.70,.70);rigPivot.position.y+=delta;
+        board.position.x=(feet[0].x+feet[1].x)/2;board.position.z=(feet[0].z+feet[1].z)/2;
         let yaw=Math.atan2(feet[1].x-feet[0].x,feet[1].z-feet[0].z);while(yaw>Math.PI/2)yaw-=Math.PI;while(yaw< -Math.PI/2)yaw+=Math.PI;
         board.rotation.y=yaw;board.rotation.z=0;diagnostics.footGap=Math.abs(.30-(minY+delta));diagnostics.footSpan=Math.hypot(feet[1].x-feet[0].x,feet[1].z-feet[0].z);
       }
