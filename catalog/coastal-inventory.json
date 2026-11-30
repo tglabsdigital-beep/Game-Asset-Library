@@ -1,6 +1,123 @@
 {
   "verified": [
     {
+      "id": "coast_sand_01",
+      "type": "texture",
+      "role": "sand",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/coast_sand_01",
+      "resolution": "1k",
+      "files": [
+        {
+          "file": "diff.jpg",
+          "bytes": 960614,
+          "sha256": "58af2e40100f7f405703a86d593af64379f822c4786850def23ecfc921450d54",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_diff_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/coast_sand_01/diff.jpg"
+        },
+        {
+          "file": "nor_gl.jpg",
+          "bytes": 1146826,
+          "sha256": "fe4d045aec99e71e80f682fcf0ad958d2dff1fe614b73178b304d1bac047b54a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_nor_gl_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/coast_sand_01/nor_gl.jpg"
+        },
+        {
+          "file": "rough.jpg",
+          "bytes": 383892,
+          "sha256": "cbc3e0bf2214e04318a643c9dc81f50f33cc5f7b935a20016c5d9efd9a6d1696",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_rough_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/coast_sand_01/rough.jpg"
+        },
+        {
+          "file": "arm.jpg",
+          "bytes": 662421,
+          "sha256": "eeb552fb26de45ae5c52d3db6f96f8f0414fdbfa335c1d27ef5f59b6ef01a5c8",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_arm_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/coast_sand_01/arm.jpg"
+        }
+      ],
+      "bytes": 3153753
+    },
+    {
+      "id": "forrest_sand_01",
+      "type": "texture",
+      "role": "forest",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/forrest_sand_01",
+      "resolution": "1k",
+      "files": [
+        {
+          "file": "diff.jpg",
+          "bytes": 890494,
+          "sha256": "88948b0a5d929b418dc12258e13f56279d52fe193bb65db87c610044013f18b1",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_sand_01/forrest_sand_01_diff_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/forrest_sand_01/diff.jpg"
+        },
+        {
+          "file": "nor_gl.jpg",
+          "bytes": 1231074,
+          "sha256": "3ca4edc85caebcf8598483b32f2e654228fe3cba8863f83060ec6e259e743e30",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_sand_01/forrest_sand_01_nor_gl_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/forrest_sand_01/nor_gl.jpg"
+        },
+        {
+          "file": "rough.jpg",
+          "bytes": 278520,
+          "sha256": "c776ce1104ed760650991ef417b21806dc617d5e46fa116e700010f090e30075",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_sand_01/forrest_sand_01_rough_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/forrest_sand_01/rough.jpg"
+        },
+        {
+          "file": "arm.jpg",
+          "bytes": 196264,
+          "sha256": "a6994f50606ed3876b036a475bfedbafa9c33b17362cb22956501645b795664d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_sand_01/forrest_sand_01_arm_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/forrest_sand_01/arm.jpg"
+        }
+      ],
+      "bytes": 2596352
+    },
+    {
+      "id": "aerial_grass_rock",
+      "type": "texture",
+      "role": "rocky_ground",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/aerial_grass_rock",
+      "resolution": "1k",
+      "files": [
+        {
+          "file": "diff.jpg",
+          "bytes": 666655,
+          "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/aerial_grass_rock/diff.jpg"
+        },
+        {
+          "file": "nor_gl.jpg",
+          "bytes": 904956,
+          "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/aerial_grass_rock/nor_gl.jpg"
+        },
+        {
+          "file": "rough.jpg",
+          "bytes": 362214,
+          "sha256": "b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/aerial_grass_rock/rough.jpg"
+        },
+        {
+          "file": "arm.jpg",
+          "bytes": 216829,
+          "sha256": "95d8f5180bafaab3f76c394cee3dca9b4f8ca6531281c00c4a06e4485d0ab956",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_arm_1k.jpg",
+          "path": "PBR-Textures/PolyHaven/aerial_grass_rock/arm.jpg"
+        }
+      ],
+      "bytes": 2150654
+    },
+    {
       "id": "tree_stump_01",
       "type": "model",
       "role": "stump",
@@ -183,24 +300,25 @@
         }
       ],
       "bytes": 4787539
-    }
-  ],
-  "failures": [
-    {
-      "id": "coast_sand_01",
-      "error": "Missing texture map diff"
-    },
-    {
-      "id": "forrest_sand_01",
-      "error": "Missing texture map diff"
-    },
-    {
-      "id": "aerial_grass_rock",
-      "error": "Missing texture map diff"
     },
     {
       "id": "secluded_beach",
-      "error": "Missing 1k HDRI"
+      "type": "hdri",
+      "role": "coastal_sky",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/secluded_beach",
+      "resolution": "1k",
+      "files": [
+        {
+          "file": "sky.hdr",
+          "bytes": 1582472,
+          "sha256": "6dabc57dc42770ac20f87402d11246098caacc3de9a5fefd8444a229dbb70425",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/secluded_beach_1k.hdr",
+          "path": "HDRI-Lighting/PolyHaven/secluded_beach/sky.hdr"
+        }
+      ],
+      "bytes": 1582472
     }
-  ]
+  ],
+  "failures": []
 }
