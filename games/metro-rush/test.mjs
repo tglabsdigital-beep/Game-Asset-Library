@@ -16,9 +16,9 @@ try {
   const diag=await page.evaluate(()=>window.metroAssetDiagnostics);
   console.log('Asset diagnostics',JSON.stringify(diag));
   assert(diag.status==='ready','WebGL and embedded asset import');
-  assert(diag.loaded.length===31,'All selected meshes, animations and PBR maps loaded');
+  assert(diag.loaded.length===33,'All selected meshes, animations and PBR maps loaded');
   await page.waitForFunction(()=>window.metroAssetDiagnostics.frames>5&&window.metroAssetDiagnostics.outfit==='classic');
-  assert(await page.evaluate(()=>window.metroAssetDiagnostics.outfit==='classic'),'UV outfit loaded');
+  assert(await page.evaluate(()=>window.metroAssetDiagnostics.outfit==='classic'&&window.metroAssetDiagnostics.clothingParts.length===4&&window.metroAssetDiagnostics.avatarBones>=50),'Real four-part clothed model loaded');
   await page.screenshot({path:path.join(root,'dist/menu-mobile.png')});
   await page.locator('#start').click();
   await page.waitForFunction(()=>mode==='play'&&run.time>.15&&['Jog_Fwd_Loop','Sprint_Loop'].includes(window.metroAssetDiagnostics.clip));
@@ -46,10 +46,15 @@ try {
   await page.waitForFunction(()=>Number.isFinite(window.metroAssetDiagnostics.footGap)&&window.metroAssetDiagnostics.footGap<.20);
   assert(await page.evaluate(()=>window.metroAssetDiagnostics.footGap<.20&&window.metroAssetDiagnostics.footSpan>0&&window.metroAssetDiagnostics.footSpan<1.9),'Skateboard foot contact and stance span');
   await page.screenshot({path:path.join(root,'dist/game-mobile.png')});
+  await page.keyboard.press('ArrowUp');await page.waitForFunction(()=>run.y>.15&&window.metroAssetDiagnostics.boardVisible);assert(await page.evaluate(()=>run.power.board>0),'Board jump preserves board');
+  await page.waitForFunction(()=>run.y<.04&&run.vy<=0);
   await page.locator('#pauseBtn').click();
   assert(await page.evaluate(()=>mode==='pause'),'Pause');
   await page.locator('#resume').click();
   assert(await page.evaluate(()=>mode==='play'),'Resume');
+  await page.evaluate(()=>{run.objects=[];run.lane=0;run.x=0;run.y=0;run.vy=0;run.roof=0;run.power.board=10;run.inv=0;run.objects.push({type:'train',lane:0,z:4.2,length:8,done:false});});
+  await page.waitForFunction(()=>run.power.board===0&&run.inv>0);
+  assert(await page.evaluate(()=>mode==='play'&&run.objects.some(o=>o.type==='train'&&o.hit&&!o.done)),'Protected collision does not erase train');
   const before=await page.evaluate(()=>{run.objects=[];run.power.board=0;run.power.shield=0;run.inv=0;run.lane=0;run.x=0;run.y=0;run.roof=0;run.vy=0;run.roll=0;run.objects.push({type:'coin',lane:0,z:.15,height:.85,done:false});return run.coins;});
   await page.waitForFunction(n=>run.coins>n,before,{timeout:10000});
   assert(await page.evaluate(n=>run.coins>n,before),'Coin pickup');
@@ -71,9 +76,11 @@ try {
   assert(await page.evaluate(()=>mode==='shop'),'Shop');
   await page.locator('[data-preview="neon"]').click();
   await page.waitForFunction(()=>window.metroAssetDiagnostics.outfit==='neon');
-  assert(await page.evaluate(()=>previewSkin==='neon'&&save.skin!=='neon'),'Live outfit preview without purchase');
+  assert(await page.evaluate(()=>previewSkin==='neon'&&save.skin!=='neon'&&window.metroAssetDiagnostics.clothingParts.every(n=>n.startsWith('Casual2_'))),'Actual geometry swap without purchase');
   assert(await page.evaluate(()=>{const b=window.metroAssetDiagnostics.previewBounds;return b&&b.foot>.09&&b.head<.98;}),'Fitting-room full-body framing');
   await page.screenshot({path:path.join(root,'dist/collection.png')});
+  for(const id of ['ember','ice','classic']){await page.locator('[data-preview="'+id+'"]').click();await page.waitForFunction(id=>window.metroAssetDiagnostics.outfit===id&&window.metroAssetDiagnostics.clothingParts.length===4,id);await page.screenshot({path:path.join(root,'dist/collection-'+id+'.png')});}
+  assert(await page.evaluate(()=>save.skin==='classic'),'All four actual models previewed without spending');
   await page.locator('#shop .close').click();
   await page.locator('#missionsBtn').click();
   assert(await page.evaluate(()=>mode==='missions'),'Missions');
