@@ -130,6 +130,106 @@
     "external": []
   },
   {
+    "key": "building7",
+    "package": "city-kit-commercial",
+    "path": "assets/city-kit-commercial/Models/GLB format/building-a.glb",
+    "bytes": 123604,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "building8",
+    "package": "city-kit-commercial",
+    "path": "assets/city-kit-commercial/Models/GLB format/building-skyscraper-c.glb",
+    "bytes": 164188,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "building9",
+    "package": "city-kit-industrial",
+    "path": "assets/city-kit-industrial/Models/GLB format/building-h.glb",
+    "bytes": 78020,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "building10",
+    "package": "city-kit-industrial",
+    "path": "assets/city-kit-industrial/Models/GLB format/building-p.glb",
+    "bytes": 118132,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "tree",
+    "package": "retro-urban-kit",
+    "path": "assets/retro-urban-kit/Models/GLB format/tree-park-large.glb",
+    "bytes": 25648,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "dumpster",
+    "package": "retro-urban-kit",
+    "path": "assets/retro-urban-kit/Models/GLB format/detail-dumpster-closed.glb",
+    "bytes": 23896,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "awning",
+    "package": "retro-urban-kit",
+    "path": "assets/retro-urban-kit/Models/GLB format/detail-awning-wide.glb",
+    "bytes": 10468,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "fence",
+    "package": "retro-urban-kit",
+    "path": "assets/retro-urban-kit/Models/GLB format/wall-fence.glb",
+    "bytes": 21800,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "stationRoof",
+    "package": "retro-urban-kit",
+    "path": "assets/retro-urban-kit/Models/GLB format/roof-metal-type-a.glb",
+    "bytes": 18820,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
+    "key": "warningBarrier",
+    "package": "retro-urban-kit",
+    "path": "assets/retro-urban-kit/Models/GLB format/detail-barrier-type-a.glb",
+    "bytes": 14800,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "external": []
+  },
+  {
     "key": "train1",
     "package": "train-kit",
     "path": "assets/train-kit/Models/GLB format/train-electric-subway-a.glb",

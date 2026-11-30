@@ -7,10 +7,12 @@
     "Touch swipe lane control",
     "Jump animation",
     "Roll animation actually rendered",
-    "Board activation",
+    "Visible skateboard with four wheels",
     "Pause",
     "Resume",
     "Coin pickup",
+    "Impact and fall keep character visible",
+    "Continuous world movement without global reset",
     "Train collision / results",
     "Shop",
     "Missions",
@@ -26,15 +28,25 @@
       "building3",
       "building2",
       "building5",
-      "train1",
-      "building4",
       "building6",
+      "building4",
+      "building7",
+      "building8",
+      "building10",
+      "building9",
+      "train1",
       "train2",
+      "train3",
       "barrier",
       "lamp",
       "bench",
-      "train3",
+      "tree",
+      "dumpster",
+      "awning",
       "rail",
+      "fence",
+      "stationRoof",
+      "warningBarrier",
       "runner",
       "gravel",
       "gravelN",
@@ -43,11 +55,19 @@
       "concreteN",
       "concreteR"
     ],
-    "frames": 125,
+    "frames": 183,
     "clip": "Idle_Loop",
     "errors": [],
     "bindings": {
       "Crouch_Idle_Loop": {
+        "bound": 195,
+        "total": 195
+      },
+      "Death01": {
+        "bound": 195,
+        "total": 195
+      },
+      "Hit_Chest": {
         "bound": 195,
         "total": 195
       },
@@ -80,16 +100,43 @@
         "total": 195
       }
     },
+    "sectionPositions": [
+      -97.04582003042137,
+      -105.04582003042137,
+      -113.04582003042137,
+      -121.04582003042137,
+      -129.04582003042137,
+      -137.04582003042137,
+      14.954179969578604,
+      6.954179969578604,
+      -1.045820030421396,
+      -9.045820030421396,
+      -17.045820030421396,
+      -25.045820030421396,
+      -33.045820030421396,
+      -41.045820030421396,
+      -49.04582003042137,
+      -57.04582003042137,
+      -65.04582003042137,
+      -73.04582003042137,
+      -81.04582003042137,
+      -89.04582003042137
+    ],
+    "boardVisible": false,
+    "boardWheels": 4,
+    "playerVisible": true,
     "seenClips": {
-      "Idle_Loop": 50,
+      "Idle_Loop": 48,
       "Jog_Fwd_Loop": 22,
-      "Jump_Start": 5,
-      "Jump_Loop": 10,
+      "Jump_Start": 7,
+      "Jump_Loop": 11,
       "Jump_Land": 2,
-      "Roll": 17,
-      "Crouch_Idle_Loop": 19
+      "Roll": 22,
+      "Crouch_Idle_Loop": 21,
+      "Hit_Chest": 9,
+      "Death01": 41
     },
-    "calls": 296,
-    "triangles": 163759
+    "calls": 377,
+    "triangles": 178181
   }
 }
