@@ -227,7 +227,7 @@ async function initialize() {
   }
   selectAvatar('classic');animate('Idle_Loop');
   const board=fit(lib.skateboard.scene,[.39,.245,1.30],{longitudinal:true});
-  const wheels=[];board.traverse(o=>{if(/skateboard_wheel_/i.test(o.name))wheels.push(o);});
+  const wheels=[];board.traverse(o=>{if(/^skateboard_wheel_(FL|FR|RL|RR)$/i.test(o.name))wheels.push(o);});
   if(wheels.length!==4)throw Error('Skateboard requires four original wheels');
   board.position.y=.025;board.visible=false;player.add(board);
   const deckTop=.265;
