@@ -149,10 +149,11 @@ func create_world() -> void:
 	sky.sky_material = panorama
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#b3cad0")
+	environment.ambient_light_color = Color("#c4d1dc")
 	environment.ambient_light_energy = 0.53
 	environment.fog_enabled = true
-	environment.fog_light_color = Color("#b2d3ce")
+	environment.fog_light_color = Color("#92b5cd")
+	environment.fog_sky_affect = 0.0
 	environment.fog_density = 0.003
 	var env_node = WorldEnvironment.new()
 	env_node.environment = environment
@@ -181,8 +182,8 @@ func create_world() -> void:
 		var x = cos(angle)*radius
 		var z = sin(angle)*radius
 		if Vector2(x,z-55).length() < 6: continue
-		var kind = "palm" if radius > 45 else "tree"
-		add_resource(kind, "wood", Vector3(x,height_at(x,z),z),rng.randf_range(3.5,6.5),4)
+		var kind = "palm" if i%3==0 else "tree"
+		add_resource(kind, "wood", Vector3(x,height_at(x,z),z),rng.randf_range(4.5,8.0),4)
 	for i in range(95):
 		var angle = rng.randf_range(0,TAU)
 		var radius = rng.randf_range(5,70)
@@ -194,7 +195,7 @@ func create_world() -> void:
 		elif i%3 == 1:
 			add_resource("bush" if models.has("bush") else "fruit","fiber",Vector3(x,height_at(x,z),z),1.25,3)
 		else:
-			add_resource("fruit","fruit",Vector3(x,height_at(x,z)+0.1,z),0.65,2)
+			add_resource("fruit","fruit",Vector3(x,height_at(x,z)+0.02,z),0.18,2)
 	for i in range(8):
 		var a = float(i)*TAU/8.0
 		var x = cos(a)*66
@@ -210,19 +211,22 @@ func create_world() -> void:
 			var x = cos(a)*23
 			var z = sin(a)*23
 			add_resource("animal","animal",Vector3(x,height_at(x,z),z),1.1,2)
-	for i in range(48):
+	for i in range(112):
 		var a = rng.randf_range(0,TAU)
 		var r = rng.randf_range(10,63)
 		var x = cos(a)*r
 		var z = sin(a)*r
 		if height_at(x,z)<0.6: continue
-		var kind = ["fern","grass","stump","log"][i%4]
-		var detail = model_at(kind,Vector3(x,height_at(x,z),z),rng.randf_range(.7,1.8),a)
-		if detail != null: decorative.append(detail)
+		var kind = ["grass","grass","fern","stump","log"][i%5]
+		var detail = model_at(kind,Vector3(x,height_at(x,z),z),rng.randf_range(.45,1.25) if kind=="grass" else rng.randf_range(.65,1.7),a)
+		if detail != null:
+			decorative.append(detail)
+			for mesh in detail.find_children("*","MeshInstance3D",true,false):
+				mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Nearby guaranteed starter resources.
 	add_resource("rock","stone",Vector3(3,height_at(3,50),50),1.2,3)
 	add_resource("tree","wood",Vector3(-4,height_at(-4,49),49),4.5,4)
-	add_resource("fruit","fruit",Vector3(2,height_at(2,48),48),0.65,2)
+	add_resource("fruit","fruit",Vector3(2,height_at(2,48),48),0.18,2)
 
 func create_terrain() -> void:
 	var st = SurfaceTool.new()
@@ -249,7 +253,7 @@ func create_terrain() -> void:
 	terrain.mesh = st.commit()
 	pbr_terrain=ShaderMaterial.new()
 	pbr_terrain.shader=load("res://terrain.gdshader")
-	for pair in [["sand","sand"],["forest","forest"],["rock","rockground"]]:
+	for pair in [["sand","sand"],["forest","forest"],["rock","rockground"],["soil","soil"]]:
 		for channel in [["color","diff"],["normal","nor_gl"],["rough","rough"]]:
 			pbr_terrain.set_shader_parameter(pair[0]+"_"+channel[0],load("res://assets/materials/"+pair[1]+"/"+channel[1]+".jpg"))
 	terrain.material_override=pbr_terrain
@@ -336,10 +340,16 @@ func label(text: String, size: int = 20, color: Color = Color("#f3f1e4")) -> Lab
 func button(text: String, callback: Callable, size: Vector2 = Vector2(150,53)) -> Button:
 	var b = Button.new()
 	b.text = text
+	var glyphs={"ÇANTA":"backpack","ÜRETİM":"hammer","DURAKLAT":"pause","ETKİLEŞİM":"hand","VURUŞ":"axe","KOŞ / YÜZ":"footprints","DAL / ÇIK":"droplet","Balta":"axe","Mızrak":"pickaxe","Meyve":"apple","Pişmiş balık":"fish","AYARLAR":"compass"}
+	if glyphs.has(text):
+		var icon_path="res://assets/icons/"+str(glyphs[text])+".svg"
+		if ResourceLoader.exists(icon_path):
+			b.icon=load(icon_path)
+			b.add_theme_constant_override("icon_max_width",26)
 	b.custom_minimum_size = size
 	b.add_theme_font_override("font",display_font)
 	b.add_theme_font_size_override("font_size",23)
-	b.add_theme_stylebox_override("normal",style(Color("#202a2bd9"),Color("#6b7569")))
+	b.add_theme_stylebox_override("normal",style(Color("#17221fbd"),Color("#777f6a"),8))
 	b.add_theme_stylebox_override("pressed",style(Color("#795031e8"),Color("#f1cb83")))
 	b.add_theme_stylebox_override("hover",style(Color("#35413de8"),Color("#a6aa92")))
 	b.add_theme_stylebox_override("focus",style(Color("#35413de8"),Color("#f1cb83")))
@@ -391,19 +401,19 @@ func create_ui() -> void:
 	place(objective_label,0.5,0,0.5,0,Vector4(-190,61,270,93))
 	status_label=label("",16)
 	hud.add_child(status_label)
-	place(status_label,0,1,0,1,Vector4(28,-48,620,-15))
+	place(status_label,0,1,0,1,Vector4(28,-31,620,-5))
 	hint_label=label("",22)
 	hint_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(hint_label)
 	place(hint_label,.5,.5,.5,.5,Vector4(-260,35,260,78))
-	var cross=label("+",30,Color("#e4e9db"))
+	var cross=label("·",33,Color("#e4e9db"))
 	cross.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(cross)
 	place(cross,.5,.5,.5,.5,Vector4(-15,-21,15,21))
 	notice_label=label("",22,Color("#f5ce83"))
 	notice_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(notice_label)
-	place(notice_label,.5,1,.5,1,Vector4(-310,-105,310,-55))
+	place(notice_label,.5,1,.5,1,Vector4(-310,-137,310,-105))
 	oxygen_label=label("",18,Color("#c7e8ed"))
 	hud.add_child(oxygen_label)
 	place(oxygen_label,.5,0,.5,0,Vector4(-95,82,170,110))
@@ -482,7 +492,7 @@ func show_main() -> void:
 	resume.disabled=not FileAccess.file_exists(SAVE_PATH)
 	box.add_child(resume)
 	box.add_child(button("AYARLAR",func(): show_settings("menu")))
-	box.add_child(label("ÇEVRİMDIŞI   •   ANDROID   •   0.2.0",15,Color("#a5a99b")))
+	box.add_child(label("ÇEVRİMDIŞI   •   ANDROID   •   0.3.0",15,Color("#a5a99b")))
 	set_game_controls(false)
 
 func new_game() -> void:
@@ -498,7 +508,8 @@ func new_game() -> void:
 	diving=false
 	oxygen=100
 	player.position=Vector3(0,height_at(0,55)+1.7,55)
-	yaw=0
+	yaw=-1.10
+	player.rotation.y=yaw
 	pitch=-0.08
 	for entry in resources:
 		entry.left=entry.max
@@ -718,7 +729,7 @@ func _process(delta: float) -> void:
 	if oxygen<=0: stats.x=maxf(0,stats.x-delta*9.0)
 	if held_tool:
 		hit_motion=maxf(0,hit_motion-delta*4.0)
-		held_tool.rotation.x=-.28-sin(hit_motion*PI)*.85
+		held_tool.rotation.x=-.28-sin(hit_motion*PI)*.85+sin(elapsed*2.0)*.015+sin(elapsed*10.0)*minf(.04,velocity.length()*.009)
 		held_tool.visible=inventory.get("axe",0)>0
 	if audio_enabled and footstep and velocity.length()>.7 and not underwater:
 		foot_timer-=delta
@@ -1045,11 +1056,21 @@ func create_held_tool() -> void:
 	camera.add_child(held_tool)
 	held_tool.position=Vector3(.40,-.38,-.75)
 	held_tool.rotation_degrees=Vector3(-18,0,32)
-	held_tool.scale=Vector3.ONE*.7
+	var bounds=AABB()
+	var found=false
+	for child in held_tool.find_children("*","MeshInstance3D",true,false):
+		var mesh=child as MeshInstance3D
+		var local_box=(held_tool.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
+		bounds=bounds.merge(local_box) if found else local_box
+		found=true
+	var factor=.62/maxf(.001,maxf(bounds.size.x,maxf(bounds.size.y,bounds.size.z))) if found else .7
+	held_tool.scale=Vector3.ONE*factor
+	held_tool.position-=held_tool.basis*bounds.get_center()
 	held_tool.hide()
 
 func capture_test() -> void:
 	new_game()
+	inventory["axe"]=1
 	graphics_quality=2
 	apply_quality()
 	await get_tree().create_timer(2.0).timeout
