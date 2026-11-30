@@ -102,6 +102,14 @@ def import_audio(p,stage):
             f.unlink(missing_ok=True);errors.append({"url":url,"error":str(exc)})
     if not count:raise ValueError("No verified audio files: "+str(errors))
     return out,{"audio_files":count,"download_urls":downloads,"attachment_failures":errors}
+def import_video(p,stage):
+    out=stage/"files";out.mkdir()
+    target=out/"sintel-trailer-480p.mp4"
+    download(p["url"],target)
+    result=subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=codec_name,width,height","-of","csv=p=0",str(target)],capture_output=True,text=True,timeout=25)
+    if result.returncode or not result.stdout.strip():raise ValueError("Video decode validation failed")
+    (out/"ATTRIBUTION.txt").write_text(p["attribution"]+"\n"+p["license_url"]+"\n"+p["source"]+"\n",encoding="utf-8")
+    return out,{"video_stream":result.stdout.strip(),"download_url":p["url"]}
 def run(*args,cwd=None):
     return subprocess.check_output(args,cwd=cwd,text=True,stderr=subprocess.STDOUT,timeout=180).strip()
 def import_git(p,stage):
@@ -157,9 +165,11 @@ def import_git(p,stage):
             if not f.is_file() or f.is_symlink():continue
             rel=f.relative_to(src)
             if ".git" in rel.parts or ".godot" in rel.parts or "node_modules" in rel.parts:continue
+            if p["kind"]=="godot" and f.suffix.lower() not in {".gd",".gdshader",".gdshaderinc",".tscn",".tres",".godot",".json",".md",".txt",".cfg",".cs"}:continue
             if p["kind"]!="godot" and f.suffix.lower() not in p["extensions"]:continue
             if f.stat().st_size>LIMIT:continue
-            if f.read_bytes()[:42]==b"version https://git-lfs.github.com/spec/v1":continue
+            with f.open("rb") as handle:
+                if handle.read(64).startswith(b"version https://git-lfs.github.com/spec/v1"):continue
             selected.append(f)
     if p.get("max_files"):
         selected=sorted((f for f in selected if f.suffix.lower() in {".mp4",".webm",".mov",".ogv"}),key=lambda f:f.stat().st_size)[:p["max_files"]]
@@ -181,7 +191,7 @@ for p in SOURCES:
             verified.append(cached);continue
         with tempfile.TemporaryDirectory() as tmp:
             stage=Path(tmp)
-            out,extra=import_audio(p,stage) if p["kind"]=="oga" else import_git(p,stage)
+            out,extra=import_audio(p,stage) if p["kind"]=="oga" else import_video(p,stage) if p["kind"]=="video" else import_git(p,stage)
             entries=[f for f in out.rglob("*") if f.is_file()]
             size=sum(f.stat().st_size for f in entries)
             if used+size>TOTAL:raise ValueError("Total import budget exceeded")
