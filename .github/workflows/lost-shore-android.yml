@@ -15,7 +15,7 @@ permissions:
   contents: write
 concurrency:
   group: lost-shore-android
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -31,7 +31,9 @@ jobs:
           java-version: '17'
       - name: Install media and graphics test tools
         run: |
-          command -v ffmpeg && command -v 7z && command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y ffmpeg p7zip-full xvfb mesa-utils libgl1-mesa-dri)
+          set -o pipefail
+          mkdir -p "$GAME/build"
+          { command -v ffmpeg && command -v 7z && command -v xvfb-run || (sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y ffmpeg p7zip-full xvfb mesa-utils libgl1-mesa-dri); } 2>&1 | tee "$GAME/build/setup.log"
       - name: Prepare verified game models
         run: |
           set -o pipefail
@@ -128,15 +130,16 @@ jobs:
           tag="lost-shore-android-${GITHUB_RUN_NUMBER}"
           gh release create "$tag" "$GAME/build/Kayip-Kiyi.apk" "$GAME/build/SHA256SUMS.txt" "$GAME/assets/manifest.json" "$GAME/build/gameplay-16x9.png" "$GAME/build/gameplay-wide.png" --target "$GITHUB_SHA" --title "Kayıp Kıyı Android test ${GITHUB_RUN_NUMBER}" --prerelease --notes "Debug-signed installable Android test build. Automated headless smoke test, desktop rendered frames and APK signature verification passed; no physical device test."
       - name: Save CI diagnostics
-        if: always()
+        if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
+          VALIDATION_STATUS: ${{ job.status }}
         run: |
           python3 - <<'PY'
           import json,os,pathlib
           p=pathlib.Path(os.environ["GAME"])/"build"
           logs={x.name:x.read_text(errors="replace")[-14000:] for x in p.glob("*.log")}
-          pathlib.Path("/tmp/lost-shore-ci.json").write_text(json.dumps({"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"logs":logs},ensure_ascii=False))
+          pathlib.Path("/tmp/lost-shore-ci.json").write_text(json.dumps({"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"status":os.environ["VALIDATION_STATUS"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],"logs":logs},ensure_ascii=False))
           PY
           mkdir -p ci-reports
           cp /tmp/lost-shore-ci.json ci-reports/lost-shore-android.json
@@ -152,5 +155,14 @@ jobs:
           previews={f.stem:base64.b64encode(f.read_bytes()).decode("ascii") for f in p.glob("preview-*.jpg") if f.stat().st_size<350000}
           out.write_text(json.dumps({"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"previews":previews}))
           PY
-          git add ci-reports/lost-shore-android.json ci-reports/lost-shore-visuals.json
-          if ! git diff --cached --quiet; then git commit -m "Record Lost Shore Android CI diagnostics"; git pull --rebase; git push; fi
+          mkdir -p ci-reports/lost-shore-runs
+          cp ci-reports/lost-shore-android.json "ci-reports/lost-shore-runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          git add ci-reports/lost-shore-android.json ci-reports/lost-shore-visuals.json ci-reports/lost-shore-runs/
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Lost Shore Android CI diagnostics"
+            for attempt in 1 2 3; do
+              git pull --rebase && git push && exit 0
+              sleep 3
+            done
+            exit 1
+          fi
