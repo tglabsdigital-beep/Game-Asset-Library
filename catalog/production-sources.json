@@ -1,0 +1,224 @@
+[
+  {
+    "id": "alexander-ehlers-free-music",
+    "kind": "oga",
+    "category": "Music",
+    "license": "CC0-1.0",
+    "author": "Alexander Ehlers",
+    "slug": "free-music-pack",
+    "files": [
+      "Alexander Ehlers - Free Music Pack.zip"
+    ],
+    "source": "https://opengameart.org/content/free-music-pack"
+  },
+  {
+    "id": "ragnar-orchestral-world",
+    "kind": "oga",
+    "category": "Music",
+    "license": "CC0-1.0",
+    "author": "Ragnar Random",
+    "slug": "orchestral-and-world-music-pack",
+    "files": [],
+    "source": "https://opengameart.org/content/orchestral-and-world-music-pack"
+  },
+  {
+    "id": "dark-place-loop",
+    "kind": "oga",
+    "category": "Music",
+    "license": "CC0-1.0",
+    "slug": "dark-place-loop",
+    "files": [],
+    "source": "https://opengameart.org/content/dark-place-loop"
+  },
+  {
+    "id": "creepy-ambient-loop",
+    "kind": "oga",
+    "category": "Music",
+    "license": "CC0-1.0",
+    "slug": "creepy-ambient-loop",
+    "files": [],
+    "source": "https://opengameart.org/content/creepy-ambient-loop"
+  },
+  {
+    "id": "dark-sci-fi-audio",
+    "kind": "oga",
+    "category": "Music",
+    "license": "CC0-1.0",
+    "slug": "dark-sci-fi-audio-pack",
+    "files": [],
+    "source": "https://opengameart.org/content/dark-sci-fi-audio-pack"
+  },
+  {
+    "id": "retro-loopable-music",
+    "kind": "oga",
+    "category": "Music",
+    "license": "CC0-1.0",
+    "slug": "8-bit-music-pack-loopable",
+    "files": [],
+    "source": "https://opengameart.org/content/8-bit-music-pack-loopable"
+  },
+  {
+    "id": "100-cc0-sfx-2",
+    "kind": "oga",
+    "category": "SFX",
+    "license": "CC0-1.0",
+    "slug": "100-cc0-sfx-2",
+    "files": [
+      "sfx_100_v2.zip"
+    ],
+    "source": "https://opengameart.org/content/100-cc0-sfx-2"
+  },
+  {
+    "id": "metal-wood-sfx",
+    "kind": "oga",
+    "category": "SFX",
+    "license": "CC0-1.0",
+    "slug": "100-cc0-metal-and-wood-sfx",
+    "files": [
+      "100-CC0-wood-metal-SFX.zip"
+    ],
+    "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+  },
+  {
+    "id": "fantozzi-footsteps",
+    "kind": "oga",
+    "category": "SFX",
+    "license": "CC0-1.0",
+    "author": "Fantozzi",
+    "slug": "fantozzis-footsteps-grasssand-stone",
+    "files": [],
+    "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone"
+  },
+  {
+    "id": "nature-sounds",
+    "kind": "oga",
+    "category": "SFX",
+    "license": "CC-BY-4.0",
+    "author": "Antoine Goumain (Antoinemax)",
+    "slug": "nature-sounds-pack",
+    "files": [
+      "nature_sounds_pack.7z"
+    ],
+    "source": "https://opengameart.org/content/nature-sounds-pack"
+  },
+  {
+    "id": "google-fonts",
+    "kind": "git",
+    "category": "Fonts",
+    "license": "OFL-1.1",
+    "repo": "google/fonts",
+    "paths": [
+      "ofl/inter",
+      "ofl/barlowcondensed",
+      "ofl/rajdhani",
+      "ofl/oxanium",
+      "ofl/jetbrainsmono",
+      "ofl/nunito",
+      "ofl/montserrat",
+      "ofl/notosans",
+      "ofl/pressstart2p"
+    ],
+    "extensions": [
+      ".ttf",
+      ".otf",
+      ".txt",
+      ".pb",
+      ".md"
+    ],
+    "per_dir_license": "OFL.txt",
+    "source": "https://github.com/google/fonts"
+  },
+  {
+    "id": "lucide",
+    "kind": "git",
+    "category": "Icons",
+    "license": "ISC",
+    "repo": "lucide-icons/lucide",
+    "paths": [
+      "icons"
+    ],
+    "extensions": [
+      ".svg",
+      ".json",
+      ".txt",
+      ".md"
+    ],
+    "root_license": "LICENSE",
+    "source": "https://github.com/lucide-icons/lucide"
+  },
+  {
+    "id": "godot-water",
+    "kind": "git",
+    "category": "Materials-Shaders",
+    "license": "MIT",
+    "repo": "bramreth/Godot4WaterShader",
+    "paths": [
+      "Godot 4 Water Shader"
+    ],
+    "extensions": [
+      ".godot",
+      ".gd",
+      ".gdshader",
+      ".tres",
+      ".tscn",
+      ".res",
+      ".md",
+      ".txt"
+    ],
+    "root_license": "LICENSE",
+    "review": "Godot 4 beta example; dependency and renderer compatibility review required",
+    "source": "https://github.com/bramreth/Godot4WaterShader"
+  },
+  {
+    "id": "godot-effects-code",
+    "kind": "git",
+    "category": "VFX-Shaders",
+    "license": "MIT",
+    "repo": "gdquest-demos/godot-shaders",
+    "paths": [
+      "."
+    ],
+    "extensions": [
+      ".gdshader",
+      ".gdshaderinc",
+      ".shader",
+      ".gd"
+    ],
+    "root_license": "LICENSE",
+    "review": "Code only; demo art excluded due to noncommercial licensing; adapt to Godot version",
+    "source": "https://github.com/gdquest-demos/godot-shaders"
+  },
+  {
+    "id": "godot-official-reference",
+    "kind": "godot",
+    "category": "Engine-References",
+    "license": "MIT",
+    "repo": "godotengine/godot-demo-projects",
+    "root_license": "LICENSE.md",
+    "review": "Reference projects only; per-file asset licenses and Godot version must be reviewed before use",
+    "source": "https://github.com/godotengine/godot-demo-projects"
+  },
+  {
+    "id": "video-reference",
+    "kind": "git",
+    "category": "Video-Clips",
+    "license": "CC0-1.0",
+    "repo": "shotstack/test-media",
+    "paths": [
+      "captioning",
+      "orientation"
+    ],
+    "extensions": [
+      ".mp4",
+      ".webm",
+      ".ogv",
+      ".mov",
+      ".md",
+      ".txt"
+    ],
+    "root_license": "LICENSE",
+    "max_files": 3,
+    "review": "Video playback/encoding test media, not authored cutscenes",
+    "source": "https://github.com/shotstack/test-media"
+  }
+]
