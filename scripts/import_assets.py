@@ -9,19 +9,21 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIMIT = 45 * 1024 * 1024
 sources = json.loads((ROOT / "catalog/sources.json").read_text())
-# SHA-256 pinned third-party mirror of CC0 original ZIPs.
-sources += json.loads("[{\"id\":\"kenney-nature-kit-mirror\",\"category\":\"Environments\",\"license\":\"CC0-1.0\",\"source\":\"https://kenney.nl/assets/nature-kit\",\"url\":\"https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_nature-kit.zip\",\"expected_sha256\":\"fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d\"},{\"id\":\"kenney-food-kit\",\"category\":\"3D-Models\",\"license\":\"CC0-1.0\",\"source\":\"https://kenney.nl/assets/food-kit\",\"url\":\"https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_food-kit.zip\",\"expected_sha256\":\"cdad90853682499b94c9fda2f87678b24bfd8f3264e0ed323f6b6a27fd7c6f6f\"},{\"id\":\"kenney-furniture-kit\",\"category\":\"3D-Models\",\"license\":\"CC0-1.0\",\"source\":\"https://kenney.nl/assets/furniture-kit\",\"url\":\"https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_furniture-kit.zip\",\"expected_sha256\":\"e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0\"}]")
 inventory = []
 failures = []
 for source in sources:
     dest = ROOT / source["category"] / "Kenney" / (source["id"] + ".zip")
     try:
         assert source["license"] == "CC0-1.0"
-        assert source["url"].startswith(("https://kenney.nl/media/pages/assets/", "https://github.com/WaviestSun/atelier-packs/releases/download/"))
+        assert source["url"].startswith(("https://kenney.nl/media/pages/assets/", "https://github.com/WaviestSun/atelier-packs/releases/download/", "https://opengameart.org/sites/default/files/"))
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:
             archive = pathlib.Path(tmp) / "asset.zip"
-            subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+            if dest.is_file() and source.get("expected_sha256") and hashlib.sha256(dest.read_bytes()).hexdigest() == source["expected_sha256"]:
+                archive.write_bytes(dest.read_bytes())
+                print(f"Using verified cached archive: {source['id']}", flush=True)
+            else:
+                subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
                             "--proto-redir", "=https", "--retry", "2",
                             "--connect-timeout", "20", "--max-time", "180",
                             "--max-filesize", str(LIMIT), "--output", str(archive),
