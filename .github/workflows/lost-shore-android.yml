@@ -1,6 +1,11 @@
 name: Lost Shore Android
 on:
   workflow_dispatch:
+    inputs:
+      build_apk:
+        description: 'Export and publish a test APK after all validation gates pass'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -28,7 +33,10 @@ jobs:
         run: |
           command -v ffmpeg && command -v 7z && command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y ffmpeg p7zip-full xvfb mesa-utils libgl1-mesa-dri)
       - name: Prepare verified game models
-        run: python3 "$GAME/prepare_assets.py"
+        run: |
+          set -o pipefail
+          mkdir -p "$GAME/build"
+          python3 "$GAME/prepare_assets.py" 2>&1 | tee "$GAME/build/assets.log"
       - name: Install pinned Godot editor and templates
         run: |
           set -euo pipefail
@@ -37,6 +45,7 @@ jobs:
           unzip -q /tmp/godot.zip -d /tmp/godot
           sudo install -m 755 /tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
           godot --version
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}" != "true" ]; then exit 0; fi
           curl -fL --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.zip
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           unzip -q /tmp/templates.zip 'templates/android_debug.apk' 'templates/android_release.apk' -d /tmp/godot-templates
@@ -67,10 +76,14 @@ jobs:
           test -s build/gameplay.png
           if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' build/capture-wide.log; then exit 1; fi
           mv build/gameplay.png build/gameplay-wide.png
+          ffmpeg -hide_banner -loglevel error -y -i build/gameplay-16x9.png -vf scale=960:-1 -q:v 4 build/preview-16x9.jpg
+          ffmpeg -hide_banner -loglevel error -y -i build/gameplay-wide.png -vf scale=960:-1 -q:v 4 build/preview-wide.jpg
       - uses: android-actions/setup-android@v3
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Configure Android export
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
         run: |
           set -euo pipefail
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
@@ -83,6 +96,7 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
       - name: Export Android APK
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
         run: |
           set -o pipefail
           godot --headless --path "$GAME" --export-debug Android build/Kayip-Kiyi.apk 2>&1 | tee "$GAME/build/export.log"
@@ -94,12 +108,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Kayip-Kiyi-Android
+          name: Kayip-Kiyi-validation-and-build
           path: |
             games/lost-shore-android/build/
             games/lost-shore-android/assets/manifest.json
           if-no-files-found: warn
       - name: Publish verified test APK
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -120,5 +135,8 @@ jobs:
           cp /tmp/lost-shore-ci.json ci-reports/lost-shore-android.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for preview in preview-16x9.jpg preview-wide.jpg; do
+            if [ -s "$GAME/build/$preview" ]; then cp "$GAME/build/$preview" "ci-reports/lost-shore-$preview"; git add "ci-reports/lost-shore-$preview"; fi
+          done
           git add ci-reports/lost-shore-android.json
           if ! git diff --cached --quiet; then git commit -m "Record Lost Shore Android CI diagnostics"; git pull --rebase; git push; fi
