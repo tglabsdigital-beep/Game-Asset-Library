@@ -147,6 +147,2643 @@
   "failures": [],
   "models": [
     {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-a.glb",
+      "bytes": 123604,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-b.glb",
+      "bytes": 121076,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-c.glb",
+      "bytes": 117456,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-d.glb",
+      "bytes": 109828,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-e.glb",
+      "bytes": 142876,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-f.glb",
+      "bytes": 163620,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-g.glb",
+      "bytes": 181028,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-h.glb",
+      "bytes": 142052,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-i.glb",
+      "bytes": 224396,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-j.glb",
+      "bytes": 455316,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-k.glb",
+      "bytes": 261648,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-l.glb",
+      "bytes": 305184,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-m.glb",
+      "bytes": 315672,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-n.glb",
+      "bytes": 355900,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-skyscraper-a.glb",
+      "bytes": 126004,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-skyscraper-b.glb",
+      "bytes": 153148,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-skyscraper-c.glb",
+      "bytes": 164188,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-skyscraper-d.glb",
+      "bytes": 181816,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/building-skyscraper-e.glb",
+      "bytes": 116544,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/detail-awning-wide.glb",
+      "bytes": 20208,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/detail-awning.glb",
+      "bytes": 20196,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/detail-overhang-wide.glb",
+      "bytes": 21384,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/detail-overhang.glb",
+      "bytes": 21372,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/detail-parasol-a.glb",
+      "bytes": 24988,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/detail-parasol-b.glb",
+      "bytes": 26792,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-a.glb",
+      "bytes": 29012,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-b.glb",
+      "bytes": 31008,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-c.glb",
+      "bytes": 26952,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-d.glb",
+      "bytes": 23392,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-e.glb",
+      "bytes": 22908,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-f.glb",
+      "bytes": 21604,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-g.glb",
+      "bytes": 30992,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-h.glb",
+      "bytes": 41488,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-i.glb",
+      "bytes": 26440,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-j.glb",
+      "bytes": 31076,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-k.glb",
+      "bytes": 22228,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-l.glb",
+      "bytes": 26800,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-m.glb",
+      "bytes": 29784,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-n.glb",
+      "bytes": 20576,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-wide-a.glb",
+      "bytes": 27408,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-commercial",
+      "path": "assets/city-kit-commercial/Models/GLB format/low-detail-building-wide-b.glb",
+      "bytes": 33408,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-a.glb",
+      "bytes": 191692,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-b.glb",
+      "bytes": 226416,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-c.glb",
+      "bytes": 174364,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-d.glb",
+      "bytes": 115148,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-e.glb",
+      "bytes": 143772,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-f.glb",
+      "bytes": 149292,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-g.glb",
+      "bytes": 121320,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-h.glb",
+      "bytes": 78020,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-i.glb",
+      "bytes": 88224,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-j.glb",
+      "bytes": 95172,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-k.glb",
+      "bytes": 79852,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-l.glb",
+      "bytes": 176844,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-m.glb",
+      "bytes": 153368,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-n.glb",
+      "bytes": 123664,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-o.glb",
+      "bytes": 90932,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-p.glb",
+      "bytes": 118132,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-q.glb",
+      "bytes": 195628,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-r.glb",
+      "bytes": 179504,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-s.glb",
+      "bytes": 95568,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/building-t.glb",
+      "bytes": 154276,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/chimney-basic.glb",
+      "bytes": 22980,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/chimney-large.glb",
+      "bytes": 36216,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/chimney-medium.glb",
+      "bytes": 29880,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/chimney-small.glb",
+      "bytes": 25348,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "city-kit-industrial",
+      "path": "assets/city-kit-industrial/Models/GLB format/detail-tank.glb",
+      "bytes": 38264,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/balcony-ladder-bottom.glb",
+      "bytes": 7276,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/balcony-ladder-top.glb",
+      "bytes": 6756,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/balcony-type-a.glb",
+      "bytes": 6436,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/cliff-corner.glb",
+      "bytes": 16652,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/cliff-side.glb",
+      "bytes": 17216,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-awning-small.glb",
+      "bytes": 10504,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-awning-wide.glb",
+      "bytes": 10468,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-barrier-strong-damaged.glb",
+      "bytes": 11828,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-barrier-strong-type-a.glb",
+      "bytes": 10904,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-barrier-strong-type-b.glb",
+      "bytes": 13736,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-barrier-type-a.glb",
+      "bytes": 14800,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-barrier-type-b.glb",
+      "bytes": 14804,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-beam.glb",
+      "bytes": 18820,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-bench.glb",
+      "bytes": 23576,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-block.glb",
+      "bytes": 9552,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-bricks-type-a.glb",
+      "bytes": 15892,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-bricks-type-b.glb",
+      "bytes": 16692,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-cables-type-a.glb",
+      "bytes": 4444,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-cables-type-b.glb",
+      "bytes": 4444,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-dumpster-closed.glb",
+      "bytes": 23896,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-dumpster-open.glb",
+      "bytes": 31240,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-light-double.glb",
+      "bytes": 15908,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-light-single.glb",
+      "bytes": 13616,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/detail-light-traffic.glb",
+      "bytes": 24360,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/door-type-a.glb",
+      "bytes": 16904,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/door-type-b.glb",
+      "bytes": 16904,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/grass-corner-inner.glb",
+      "bytes": 8548,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/grass-corner.glb",
+      "bytes": 8528,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/grass-hill.glb",
+      "bytes": 8488,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/grass.glb",
+      "bytes": 8412,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/pallet-small.glb",
+      "bytes": 14456,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/pallet.glb",
+      "bytes": 16780,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/planks.glb",
+      "bytes": 12200,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-center.glb",
+      "bytes": 7356,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-corner-inner.glb",
+      "bytes": 16336,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-corner-outer.glb",
+      "bytes": 16248,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-corner.glb",
+      "bytes": 17940,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-damaged.glb",
+      "bytes": 16284,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-pavement.glb",
+      "bytes": 8476,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-side.glb",
+      "bytes": 15492,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-asphalt-straight.glb",
+      "bytes": 16512,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-center.glb",
+      "bytes": 8556,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-corner-inner.glb",
+      "bytes": 17632,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-corner-outer.glb",
+      "bytes": 17544,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-corner.glb",
+      "bytes": 26344,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-damaged.glb",
+      "bytes": 17580,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-pavement.glb",
+      "bytes": 8556,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-side.glb",
+      "bytes": 16784,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-straight.glb",
+      "bytes": 17808,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/road-dirt-tile.glb",
+      "bytes": 9584,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/roof-metal-poles.glb",
+      "bytes": 20036,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/roof-metal-type-a.glb",
+      "bytes": 18820,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/roof-metal-type-b.glb",
+      "bytes": 25768,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/scaffolding-floor.glb",
+      "bytes": 14904,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/scaffolding-poles.glb",
+      "bytes": 13168,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/scaffolding-structure.glb",
+      "bytes": 20832,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-large.glb",
+      "bytes": 7380,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-park-large.glb",
+      "bytes": 25648,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-park-pine-large.glb",
+      "bytes": 24528,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-pine-large.glb",
+      "bytes": 6260,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-pine-small.glb",
+      "bytes": 6272,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-shrub.glb",
+      "bytes": 8616,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/tree-small.glb",
+      "bytes": 7400,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/truck-flat.glb",
+      "bytes": 30776,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/truck-green-cargo.glb",
+      "bytes": 18920,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/truck-green.glb",
+      "bytes": 21400,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/truck-grey-cargo.glb",
+      "bytes": 19708,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/truck-grey.glb",
+      "bytes": 22188,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-column-painted.glb",
+      "bytes": 17524,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-column.glb",
+      "bytes": 17808,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-corner-painted.glb",
+      "bytes": 16696,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-corner.glb",
+      "bytes": 16968,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-detail-painted.glb",
+      "bytes": 16612,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-detail.glb",
+      "bytes": 16860,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-diagonal.glb",
+      "bytes": 16116,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-door.glb",
+      "bytes": 31520,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-flat-garage.glb",
+      "bytes": 22716,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-flat-painted.glb",
+      "bytes": 7916,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-flat-window.glb",
+      "bytes": 23376,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-flat.glb",
+      "bytes": 8164,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-garage.glb",
+      "bytes": 23872,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-low-painted.glb",
+      "bytes": 16880,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-low.glb",
+      "bytes": 16064,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-open.glb",
+      "bytes": 19968,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-painted-diagonal.glb",
+      "bytes": 15844,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-painted.glb",
+      "bytes": 16076,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-roof-detailed.glb",
+      "bytes": 25448,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-roof-slant-detailed.glb",
+      "bytes": 23844,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-roof-slant.glb",
+      "bytes": 23084,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-roof.glb",
+      "bytes": 24080,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a-window.glb",
+      "bytes": 31540,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-a.glb",
+      "bytes": 16344,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-column.glb",
+      "bytes": 17860,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-corner.glb",
+      "bytes": 17032,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-detail-painted.glb",
+      "bytes": 23492,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-diagonal.glb",
+      "bytes": 16180,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-door.glb",
+      "bytes": 31676,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-flat-garage.glb",
+      "bytes": 15872,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-flat-window.glb",
+      "bytes": 23444,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-flat.glb",
+      "bytes": 8252,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-garage.glb",
+      "bytes": 24228,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-low.glb",
+      "bytes": 16420,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-open.glb",
+      "bytes": 20032,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-roof-detailed.glb",
+      "bytes": 25604,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-roof-slant-detailed.glb",
+      "bytes": 23964,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-roof-slant.glb",
+      "bytes": 23204,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-roof.glb",
+      "bytes": 24232,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b-window.glb",
+      "bytes": 31592,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-b.glb",
+      "bytes": 16408,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-broken-type-a.glb",
+      "bytes": 18480,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-broken-type-b.glb",
+      "bytes": 19352,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-c-flat-low.glb",
+      "bytes": 5144,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-c-flat.glb",
+      "bytes": 5132,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-fence.glb",
+      "bytes": 21800,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-steps-type-a.glb",
+      "bytes": 18844,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-steps-type-b.glb",
+      "bytes": 19416,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-type-a.glb",
+      "bytes": 16424,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/wall-type-b.glb",
+      "bytes": 17608,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/window-small-type-a.glb",
+      "bytes": 17036,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/window-small-type-b.glb",
+      "bytes": 17036,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/window-wide-type-a.glb",
+      "bytes": 17456,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/window-wide-type-b.glb",
+      "bytes": 17456,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/window-wide-type-c.glb",
+      "bytes": 17036,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "retro-urban-kit",
+      "path": "assets/retro-urban-kit/Models/GLB format/window-wide-type-d.glb",
+      "bytes": 17036,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-corner-large-ramp.glb",
+      "bytes": 68304,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-corner-large.glb",
+      "bytes": 68252,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-corner-small-ramp.glb",
+      "bytes": 51772,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-corner-small.glb",
+      "bytes": 51736,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-curve.glb",
+      "bytes": 58300,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-corner-large-ramp.glb",
+      "bytes": 71020,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-corner-large.glb",
+      "bytes": 70972,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-corner-small-ramp.glb",
+      "bytes": 53332,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-corner-small.glb",
+      "bytes": 53300,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-curve.glb",
+      "bytes": 60248,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-bend-large.glb",
+      "bytes": 71012,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-bend.glb",
+      "bytes": 53336,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-bump-down.glb",
+      "bytes": 57028,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-bump-up.glb",
+      "bytes": 57004,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-hill-beginning.glb",
+      "bytes": 57064,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-hill-complete-half.glb",
+      "bytes": 57060,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-hill-complete.glb",
+      "bytes": 57024,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-hill-end.glb",
+      "bytes": 57040,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-skew-left-side.glb",
+      "bytes": 53344,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-skew-left.glb",
+      "bytes": 53332,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-skew-right-side.glb",
+      "bytes": 53348,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight-skew-right.glb",
+      "bytes": 53336,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-damaged-straight.glb",
+      "bytes": 53240,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-corner-large-ramp.glb",
+      "bytes": 42012,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-corner-large.glb",
+      "bytes": 41976,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-corner-small-ramp.glb",
+      "bytes": 32056,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-corner-small.glb",
+      "bytes": 32040,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-curve.glb",
+      "bytes": 35316,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-bend-large.glb",
+      "bytes": 41984,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-bend.glb",
+      "bytes": 32028,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-bump-down.glb",
+      "bytes": 35368,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-bump-up.glb",
+      "bytes": 35344,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-hill-beginning.glb",
+      "bytes": 35384,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-hill-complete-half.glb",
+      "bytes": 35380,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-hill-complete.glb",
+      "bytes": 35368,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-hill-end.glb",
+      "bytes": 35384,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-skew-left-side.glb",
+      "bytes": 32052,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-skew-left.glb",
+      "bytes": 32072,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-skew-right-side.glb",
+      "bytes": 32056,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight-skew-right.glb",
+      "bytes": 32048,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-rail-straight.glb",
+      "bytes": 31980,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-bend-large.glb",
+      "bytes": 68256,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-bend.glb",
+      "bytes": 51728,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-bump-down.glb",
+      "bytes": 55056,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-bump-up.glb",
+      "bytes": 55032,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-hill-beginning.glb",
+      "bytes": 55084,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-hill-complete-half.glb",
+      "bytes": 55064,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-hill-complete.glb",
+      "bytes": 55052,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-hill-end.glb",
+      "bytes": 55068,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-skew-left-side.glb",
+      "bytes": 51772,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-skew-left.glb",
+      "bytes": 51788,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-skew-right-side.glb",
+      "bytes": 51776,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight-skew-right.glb",
+      "bytes": 51760,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/railroad-straight.glb",
+      "bytes": 51648,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/spline-segment.glb",
+      "bytes": 21800,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/spline-track-damaged.glb",
+      "bytes": 22260,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/spline-track.glb",
+      "bytes": 21852,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/track-detailed.glb",
+      "bytes": 30140,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/track-single-detailed.glb",
+      "bytes": 24616,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/track-single.glb",
+      "bytes": 23012,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/track.glb",
+      "bytes": 25376,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-box.glb",
+      "bytes": 115664,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-coal.glb",
+      "bytes": 127128,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-container-blue.glb",
+      "bytes": 133088,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-container-green.glb",
+      "bytes": 133092,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-container-red.glb",
+      "bytes": 133084,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-dirt.glb",
+      "bytes": 127128,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-flatbed-wood.glb",
+      "bytes": 119904,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-flatbed.glb",
+      "bytes": 117044,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-lumber.glb",
+      "bytes": 127204,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-tank-large.glb",
+      "bytes": 123668,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-tank.glb",
+      "bytes": 123652,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-carriage-wood.glb",
+      "bytes": 122264,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-connector.glb",
+      "bytes": 21848,
+      "meshes": 1,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-diesel-a.glb",
+      "bytes": 173332,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-diesel-b.glb",
+      "bytes": 131648,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-diesel-box-a.glb",
+      "bytes": 172956,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-diesel-box-b.glb",
+      "bytes": 130024,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-diesel-box-c.glb",
+      "bytes": 152804,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-diesel-c.glb",
+      "bytes": 133100,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-bullet-a.glb",
+      "bytes": 131508,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-bullet-b.glb",
+      "bytes": 142724,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-bullet-c.glb",
+      "bytes": 120820,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-city-a.glb",
+      "bytes": 121068,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-city-b.glb",
+      "bytes": 152608,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-city-c.glb",
+      "bytes": 138244,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-double-a.glb",
+      "bytes": 151088,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-double-b.glb",
+      "bytes": 151156,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-double-c.glb",
+      "bytes": 133828,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-square-a.glb",
+      "bytes": 162832,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-square-b.glb",
+      "bytes": 145844,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-square-c.glb",
+      "bytes": 140904,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-subway-a.glb",
+      "bytes": 156796,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-subway-b.glb",
+      "bytes": 136560,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-electric-subway-c.glb",
+      "bytes": 156964,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-locomotive-a.glb",
+      "bytes": 171492,
+      "meshes": 6,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-locomotive-b.glb",
+      "bytes": 159520,
+      "meshes": 6,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-locomotive-c.glb",
+      "bytes": 174292,
+      "meshes": 6,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-locomotive-passenger-a.glb",
+      "bytes": 136752,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-locomotive-passenger-b.glb",
+      "bytes": 145956,
+      "meshes": 3,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-tram-classic.glb",
+      "bytes": 160424,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-tram-modern.glb",
+      "bytes": 152016,
+      "meshes": 4,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
+      "package": "train-kit",
+      "path": "assets/train-kit/Models/GLB format/train-tram-round.glb",
+      "bytes": 193812,
+      "meshes": 5,
+      "skins": 0,
+      "animations": [],
+      "external": []
+    },
+    {
       "package": "Quaternius-Universal-Animation-Library-Standard",
       "path": "assets/Quaternius-Universal-Animation-Library-Standard/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
       "bytes": 7618436,
