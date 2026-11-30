@@ -34,18 +34,18 @@ jobs:
                 url,credit,source=attempt
                 req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
                 data=urllib.request.urlopen(req,timeout=35).read()
-                pathlib.Path('input.bin').write_bytes(data)
-                music=key.startswith('music')
-                subprocess.run(['ffmpeg','-v','error','-y','-i','input.bin','-af','loudnorm=I='+('-18' if music else '-20')+':TP=-2:LRA=7','-ar','44100' if music else '24000','-ac','2' if music else '1','-c:a','libvorbis','-q:a','4',key+'.ogg'],check=True)
-                out=pathlib.Path(key+'.ogg').read_bytes()
-                report.append(dict(key=key,url=url,credit=credit,source=source,sha256=hashlib.sha256(out).hexdigest(),bytes=len(out),modification='Loudness normalized and encoded as Ogg Vorbis'))
+                ext='flac' if data[:4]==b'fLaC' else 'ogg' if data[:4]==b'OggS' else 'mp3' if data[:3]==b'ID3' or data[:1]==b'\xff' else None
+                if not ext: raise ValueError('unrecognized audio header')
+                pathlib.Path(key+'.'+ext).write_bytes(data)
+                out=data
+                report.append(dict(key=key,url=url,credit=credit,source=source,sha256=hashlib.sha256(out).hexdigest(),bytes=len(out),file=key+'.'+ext,modification='Unmodified source recording'))
                 break
               except Exception as e: print(key,str(e))
             else:
               print('FAILED',key)
           pathlib.Path('input.bin').unlink(missing_ok=True)
           pathlib.Path('manifest.json').write_text(json.dumps(report,indent=2))
-          assert len(report)>=20
+          assert len(report)==len(items)
           PY
       - uses: actions/upload-artifact@v4
         with:
