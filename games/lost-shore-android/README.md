@@ -1,0 +1,2 @@
+# Kayıp Kıyı — Android
+Godot 4.5.1, landscape, first-person island survival. Imported Kenney CC0 GLB models from verified archives. Mobile controls: left thumb movement, right swipe view, action buttons. Desktop: WASD, mouse drag, E, F. The CI debug APK is an installation/testing build, not a store-signed release. Build: run prepare_assets.py in this directory, import project in Godot 4.5.1, install matching templates and Android SDK/JDK17, export Android preset. Asset manifest generated during build. No network required in gameplay.
