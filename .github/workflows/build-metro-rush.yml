@@ -1,0 +1,53 @@
+name: Metro Rush single-file WebGL build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'games/metro-rush/renderer.mjs'
+      - 'games/metro-rush/build.mjs'
+      - 'games/metro-rush/test.mjs'
+      - 'games/metro-rush/package.json'
+      - 'games/metro-rush/source.html'
+      - '.github/workflows/build-metro-rush.yml'
+permissions:
+  contents: write
+concurrency:
+  group: metro-rush-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: games/metro-rush
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build offline HTML
+        run: npm run build
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Verify offline browser, models, animations and gameplay
+        run: npm test
+      - name: Publish verified HTML and screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish tested Metro Rush WebGL single-file build"
+            git pull --rebase
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metro-rush-webgl
+          path: games/metro-rush/dist/
+          if-no-files-found: warn
