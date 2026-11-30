@@ -1068,29 +1068,47 @@ func create_held_tool() -> void:
 	held_tool.position-=held_tool.basis*bounds.get_center()
 	held_tool.hide()
 
+func capture_frame(path: String) -> bool:
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image = get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		push_error("Capture returned an empty frame: " + path)
+		return false
+	var result = image.save_png(path)
+	if result != OK:
+		push_error("Capture save failed: " + path + " error=" + str(result))
+		return false
+	print("LOST_SHORE_FRAME_SAVED ", path, " ", image.get_size())
+	return true
+
 func capture_test() -> void:
+	print("LOST_SHORE_CAPTURE_BEGIN")
 	new_game()
 	inventory["axe"]=1
 	graphics_quality=2
 	apply_quality()
-	await get_tree().create_timer(2.0).timeout
-	await RenderingServer.frame_post_draw
-	var image=get_viewport().get_texture().get_image()
-	if not image or image.is_empty():
+	# Freeze simulation for deterministic screenshots; do not render a timed
+	# sequence of expensive frames on the CI software rasterizer.
+	set_process(false)
+	set_physics_process(false)
+	if is_instance_valid(held_tool):
+		held_tool.show()
+	update_ui()
+	print("LOST_SHORE_CAPTURE_GAMEPLAY")
+	if not await capture_frame("res://build/gameplay.png"):
 		get_tree().quit(1)
 		return
-	image.save_png("res://build/gameplay.png")
-	print("LOST_SHORE_CAPTURE_PASS ",image.get_size())
 	show_inventory()
-	await get_tree().process_frame
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("res://build/inventory.png")
+	if not await capture_frame("res://build/inventory.png"):
+		get_tree().quit(1)
+		return
 	close_panel()
 	show_main()
-	await get_tree().process_frame
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("res://build/menu.png")
-	await get_tree().process_frame
+	if not await capture_frame("res://build/menu.png"):
+		get_tree().quit(1)
+		return
+	print("LOST_SHORE_CAPTURE_PASS")
 	get_tree().quit(0)
 
 func smoke_test() -> void:
