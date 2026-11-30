@@ -1,17 +1,57 @@
 {
-  "verified": [],
+  "verified": [
+    {
+      "id": "kenney-nature-kit-mirror",
+      "category": "Environments",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/nature-kit",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_nature-kit.zip",
+      "expected_sha256": "fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d",
+      "path": "Environments/Kenney/kenney-nature-kit-mirror.zip",
+      "bytes": 10537521,
+      "sha256": "fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d",
+      "archive_entries": 3618,
+      "model_files": 987
+    },
+    {
+      "id": "kenney-food-kit",
+      "category": "3D-Models",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/food-kit",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_food-kit.zip",
+      "expected_sha256": "cdad90853682499b94c9fda2f87678b24bfd8f3264e0ed323f6b6a27fd7c6f6f",
+      "path": "3D-Models/Kenney/kenney-food-kit.zip",
+      "bytes": 4606270,
+      "sha256": "cdad90853682499b94c9fda2f87678b24bfd8f3264e0ed323f6b6a27fd7c6f6f",
+      "archive_entries": 1009,
+      "model_files": 600
+    },
+    {
+      "id": "kenney-furniture-kit",
+      "category": "3D-Models",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_furniture-kit.zip",
+      "expected_sha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+      "path": "3D-Models/Kenney/kenney-furniture-kit.zip",
+      "bytes": 5130729,
+      "sha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+      "archive_entries": 1546,
+      "model_files": 420
+    }
+  ],
   "failures": [
     {
       "id": "kenney-nature-kit",
-      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmpc6w6qcxd/asset.zip', 'https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip']' returned non-zero exit status 22."
+      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmphtwyqkca/asset.zip', 'https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip']' returned non-zero exit status 22."
     },
     {
       "id": "kenney-survival-kit",
-      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmpzyezmby1/asset.zip', 'https://kenney.nl/media/pages/assets/survival-kit/4065a8185b-1712149243/kenney_survival-kit.zip']' returned non-zero exit status 22."
+      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmpgze9vxcs/asset.zip', 'https://kenney.nl/media/pages/assets/survival-kit/4065a8185b-1712149243/kenney_survival-kit.zip']' returned non-zero exit status 22."
     },
     {
       "id": "kenney-pirate-kit",
-      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmptjucz0rr/asset.zip', 'https://kenney.nl/media/pages/assets/pirate-kit/e6d4bb1525-1771333093/kenney_pirate-kit.zip']' returned non-zero exit status 22."
+      "error": "Command '['curl', '--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--retry', '2', '--connect-timeout', '20', '--max-time', '180', '--max-filesize', '47185920', '--output', '/tmp/tmpnu3sevyq/asset.zip', 'https://kenney.nl/media/pages/assets/pirate-kit/e6d4bb1525-1771333093/kenney_pirate-kit.zip']' returned non-zero exit status 22."
     }
   ]
 }
