@@ -39,7 +39,8 @@ try {
   await page.waitForFunction(()=>run.roll<.05);
   await page.evaluate(()=>{run.objects=run.objects.filter(o=>o.z>28);});
   await page.locator('#boardBtn').click();
-  await page.waitForFunction(()=>window.metroAssetDiagnostics.boardVisible&&window.metroAssetDiagnostics.boardWheels===4);
+  await page.waitForFunction(()=>window.metroAssetDiagnostics.boardVisible&&window.metroAssetDiagnostics.boardWheels===4&&Math.abs(run.x-2.9)<.1);
+  assert(await page.evaluate(()=>Math.abs(window.metroAssetDiagnostics.playerScreen.x)<.78),'Outer lane camera framing');
   assert(await page.evaluate(()=>run.power.board>0),'Visible skateboard with four wheels');
   await page.screenshot({path:path.join(root,'dist/game-mobile.png')});
   await page.locator('#pauseBtn').click();
@@ -49,10 +50,12 @@ try {
   const before=await page.evaluate(()=>{run.objects=[];run.power.board=0;run.power.shield=0;run.inv=0;run.lane=0;run.x=0;run.y=0;run.roof=0;run.vy=0;run.roll=0;run.objects.push({type:'coin',lane:0,z:.15,height:.85,done:false});return run.coins;});
   await page.waitForFunction(n=>run.coins>n,before,{timeout:10000});
   assert(await page.evaluate(n=>run.coins>n,before),'Coin pickup');
-  await page.evaluate(()=>{run.objects=[{type:'train',lane:0,z:0,length:8,done:false}];});
+  await page.evaluate(()=>{run.objects=[{type:'train',lane:0,z:4.25,length:8,done:false}];});
   await page.waitForFunction(()=>window.metroAssetDiagnostics.seenClips?.Hit_Chest>0);
+  assert(await page.evaluate(()=>run.crashStarted&&run.crashObstacle.z>3.5),'Train remains at contact point during impact');
   await page.screenshot({path:path.join(root,'dist/impact.png')});
   await page.waitForFunction(()=>window.metroAssetDiagnostics.seenClips?.Death01>0);
+  await page.screenshot({path:path.join(root,'dist/fall.png')});
   assert(await page.evaluate(()=>window.metroAssetDiagnostics.playerVisible),'Impact and fall keep character visible');
   await page.waitForFunction(()=>mode==='over');
   await page.screenshot({path:path.join(root,'dist/results.png')});
