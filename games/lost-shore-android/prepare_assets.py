@@ -245,5 +245,18 @@ for rec in byid(coastal,'mud_forest')['files']:
 manifest['material_soil']={'pack':'Poly Haven/mud_forest','license':'CC0-1.0'}
 print('ART_GATE_PASS: textured conifers, fruit, hatchet, HDRI and soil',flush=True)
 
+
+# Reuse the verified ISC-licensed Lucide artwork, not emoji or text placeholders.
+icons=byid(production,'lucide')
+for name in ['backpack','hammer','pause','axe','hand','footprints','droplet','apple','fish','heart','flame','compass','tree-pine','pickaxe','package']:
+    rec=next(r for r in icons['files'] if r['path'].endswith('/'+name+'.svg'))
+    source=root/rec['path']
+    assert hashlib.sha256(source.read_bytes()).hexdigest()==rec['sha256']
+    target=out/'icons'/(name+'.svg')
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(source.read_text().replace('currentColor','#eee9db').replace('width="24"','width="96"').replace('height="24"','height="96"'))
+verified_copy(next(r for r in icons['files'] if r['path'].endswith('/LICENSE')),out/'licenses'/'Lucide-LICENSE.txt')
+manifest['hud_icons']={'pack':'Lucide','source':'https://lucide.dev','license':'ISC','count':15}
+
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 print('Actual imported assets:',list(manifest))
