@@ -3,14 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 build-assets.py && node build.mjs",
+    "build": "node build.mjs",
     "test": "node test.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.10",
     "playwright": "1.55.0"
   }
 }
