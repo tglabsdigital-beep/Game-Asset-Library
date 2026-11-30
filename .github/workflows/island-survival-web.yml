@@ -1,0 +1,31 @@
+name: Island survival web
+on:
+  push:
+    paths:
+      - 'games/island-survival/**'
+      - '.github/workflows/island-survival-web.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: games/island-survival
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: island-survival-web
+          path: |
+            games/island-survival/index.html
+            games/island-survival/island-gameplay.png
