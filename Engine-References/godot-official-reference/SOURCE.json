@@ -1,0 +1,58 @@
+{
+  "id": "godot-official-reference",
+  "kind": "godot",
+  "category": "Engine-References",
+  "license": "MIT",
+  "repo": "godotengine/godot-demo-projects",
+  "root_license": "LICENSE.md",
+  "review": "Reference projects only; per-file asset licenses and Godot version must be reviewed before use",
+  "source": "https://github.com/godotengine/godot-demo-projects",
+  "upstream_commit": "281a99f02178db944bcddef39aa694e3bfbe354a",
+  "selected_paths": [
+    "2d/dynamic_tilemap_layers",
+    "2d/physics_platformer",
+    "2d/platformer",
+    "2d/navigation",
+    "2d/navigation_astar",
+    "2d/navigation_mesh_chunks",
+    "2d/kinematic_character",
+    "2d/physics_tests",
+    "2d/light2d_as_mask",
+    "2d/lights_and_shadows",
+    "3d/global_illumination",
+    "2d/instancing",
+    "2d/particles",
+    "3d/particles"
+  ],
+  "source_files": 481,
+  "reference_categories": {
+    "Tilemaps-Level-Data": [
+      "2d/dynamic_tilemap_layers",
+      "2d/physics_platformer",
+      "2d/platformer"
+    ],
+    "Navigation-Meshes": [
+      "2d/navigation",
+      "2d/navigation_astar",
+      "2d/navigation_mesh_chunks"
+    ],
+    "Physics-Materials-Colliders": [
+      "2d/kinematic_character",
+      "2d/physics_platformer",
+      "2d/physics_tests"
+    ],
+    "Lighting-Reflection-Probes": [
+      "2d/light2d_as_mask",
+      "2d/lights_and_shadows",
+      "3d/global_illumination"
+    ],
+    "Prefabs": [
+      "2d/instancing"
+    ],
+    "Data-Assets": [],
+    "Particle-Systems": [
+      "2d/particles",
+      "3d/particles"
+    ]
+  }
+}

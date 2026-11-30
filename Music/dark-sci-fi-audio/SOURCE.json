@@ -1,0 +1,22 @@
+{
+  "id": "dark-sci-fi-audio",
+  "kind": "oga",
+  "category": "Music",
+  "license": "CC0-1.0",
+  "slug": "dark-sci-fi-audio-pack",
+  "files": [],
+  "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+  "audio_files": 16,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/sector_0.mp3",
+    "https://opengameart.org/sites/default/files/airy_0.mp3",
+    "https://opengameart.org/sites/default/files/pulse_0.mp3",
+    "https://opengameart.org/sites/default/files/urgent_0.mp3",
+    "https://opengameart.org/sites/default/files/transmission_1.mp3",
+    "https://opengameart.org/sites/default/files/victory_4.mp3",
+    "https://opengameart.org/sites/default/files/hover_0.mp3",
+    "https://opengameart.org/sites/default/files/title_6.mp3",
+    "https://opengameart.org/sites/default/files/ogg.zip"
+  ],
+  "attachment_failures": []
+}

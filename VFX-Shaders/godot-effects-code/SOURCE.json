@@ -1,0 +1,24 @@
+{
+  "id": "godot-effects-code",
+  "kind": "git",
+  "category": "VFX-Shaders",
+  "license": "MIT",
+  "repo": "gdquest-demos/godot-shaders",
+  "paths": [
+    "."
+  ],
+  "extensions": [
+    ".gdshader",
+    ".gdshaderinc",
+    ".shader",
+    ".gd"
+  ],
+  "root_license": "LICENSE",
+  "review": "Code only; demo art excluded due to noncommercial licensing; adapt to Godot version",
+  "source": "https://github.com/gdquest-demos/godot-shaders",
+  "upstream_commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+  "selected_paths": [
+    "."
+  ],
+  "source_files": 121
+}

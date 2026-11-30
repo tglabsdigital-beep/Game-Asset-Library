@@ -1,0 +1,26 @@
+{
+  "id": "ragnar-orchestral-world",
+  "kind": "oga",
+  "category": "Music",
+  "license": "CC0-1.0",
+  "author": "Ragnar Random",
+  "slug": "orchestral-and-world-music-pack",
+  "files": [],
+  "source": "https://opengameart.org/content/orchestral-and-world-music-pack",
+  "audio_files": 12,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/01_-_it_is_dangerous_to_be_lonely_without_a_sword.ogg",
+    "https://opengameart.org/sites/default/files/02_-_the_town_where_i_got_the_magic_bottle.ogg",
+    "https://opengameart.org/sites/default/files/03_-_quest_of_magic_cowboy_dude.ogg",
+    "https://opengameart.org/sites/default/files/04_-_youthful_elf_seeking_adventure.ogg",
+    "https://opengameart.org/sites/default/files/05_-_tower_of_the_vampire.ogg",
+    "https://opengameart.org/sites/default/files/06_-_samurai_eats_ninja_for_breakfast.ogg",
+    "https://opengameart.org/sites/default/files/07_-_youthful_elf_in_the_dark_world.ogg",
+    "https://opengameart.org/sites/default/files/08_-_poison_the_sultan_with_saltpeter_slower_world_version.ogg",
+    "https://opengameart.org/sites/default/files/08_-_poison_the_sultan_with_saltpeter_world_version.ogg",
+    "https://opengameart.org/sites/default/files/09_-_the_tribe_is_mellow_0.ogg",
+    "https://opengameart.org/sites/default/files/10_-_the_shaman_is_dancing_0.ogg",
+    "https://opengameart.org/sites/default/files/11_-_dungeon_of_qetzyl_0.ogg"
+  ],
+  "attachment_failures": []
+}

@@ -1,0 +1,29 @@
+{
+  "id": "video-reference",
+  "kind": "git",
+  "category": "Video-Clips",
+  "license": "CC0-1.0",
+  "repo": "shotstack/test-media",
+  "paths": [
+    "captioning",
+    "orientation"
+  ],
+  "extensions": [
+    ".mp4",
+    ".webm",
+    ".ogv",
+    ".mov",
+    ".md",
+    ".txt"
+  ],
+  "root_license": "LICENSE",
+  "max_files": 3,
+  "review": "Video playback/encoding test media, not authored cutscenes",
+  "source": "https://github.com/shotstack/test-media",
+  "upstream_commit": "b790a2b72325feecd189291c52663ed8123b1839",
+  "selected_paths": [
+    "captioning",
+    "orientation"
+  ],
+  "source_files": 3
+}

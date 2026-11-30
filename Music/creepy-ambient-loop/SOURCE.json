@@ -1,0 +1,15 @@
+{
+  "id": "creepy-ambient-loop",
+  "kind": "oga",
+  "category": "Music",
+  "license": "CC0-1.0",
+  "slug": "creepy-ambient-loop",
+  "files": [],
+  "source": "https://opengameart.org/content/creepy-ambient-loop",
+  "audio_files": 2,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/creepyloop-v2_0.ogg",
+    "https://opengameart.org/sites/default/files/creepyloop.ogg"
+  ],
+  "attachment_failures": []
+}

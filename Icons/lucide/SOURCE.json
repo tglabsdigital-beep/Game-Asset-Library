@@ -1,0 +1,23 @@
+{
+  "id": "lucide",
+  "kind": "git",
+  "category": "Icons",
+  "license": "ISC",
+  "repo": "lucide-icons/lucide",
+  "paths": [
+    "icons"
+  ],
+  "extensions": [
+    ".svg",
+    ".json",
+    ".txt",
+    ".md"
+  ],
+  "root_license": "LICENSE",
+  "source": "https://github.com/lucide-icons/lucide",
+  "upstream_commit": "44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975",
+  "selected_paths": [
+    "icons"
+  ],
+  "source_files": 4302
+}

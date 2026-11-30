@@ -1,0 +1,40 @@
+{
+  "id": "google-fonts",
+  "kind": "git",
+  "category": "Fonts",
+  "license": "OFL-1.1",
+  "repo": "google/fonts",
+  "paths": [
+    "ofl/inter",
+    "ofl/barlowcondensed",
+    "ofl/rajdhani",
+    "ofl/oxanium",
+    "ofl/jetbrainsmono",
+    "ofl/nunito",
+    "ofl/montserrat",
+    "ofl/notosans",
+    "ofl/pressstart2p"
+  ],
+  "extensions": [
+    ".ttf",
+    ".otf",
+    ".txt",
+    ".pb",
+    ".md"
+  ],
+  "per_dir_license": "OFL.txt",
+  "source": "https://github.com/google/fonts",
+  "upstream_commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "selected_paths": [
+    "ofl/inter",
+    "ofl/barlowcondensed",
+    "ofl/rajdhani",
+    "ofl/oxanium",
+    "ofl/jetbrainsmono",
+    "ofl/nunito",
+    "ofl/montserrat",
+    "ofl/notosans",
+    "ofl/pressstart2p"
+  ],
+  "source_files": 63
+}

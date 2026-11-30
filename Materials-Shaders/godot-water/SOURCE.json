@@ -1,0 +1,28 @@
+{
+  "id": "godot-water",
+  "kind": "git",
+  "category": "Materials-Shaders",
+  "license": "MIT",
+  "repo": "bramreth/Godot4WaterShader",
+  "paths": [
+    "Godot 4 Water Shader"
+  ],
+  "extensions": [
+    ".godot",
+    ".gd",
+    ".gdshader",
+    ".tres",
+    ".tscn",
+    ".res",
+    ".md",
+    ".txt"
+  ],
+  "root_license": "LICENSE",
+  "review": "Godot 4 beta example; dependency and renderer compatibility review required",
+  "source": "https://github.com/bramreth/Godot4WaterShader",
+  "upstream_commit": "5c77b843104ffdc5a591041e3142fd64c5499b4f",
+  "selected_paths": [
+    "Godot 4 Water Shader"
+  ],
+  "source_files": 4
+}

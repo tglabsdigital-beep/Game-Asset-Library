@@ -1,0 +1,17 @@
+{
+  "id": "alexander-ehlers-free-music",
+  "kind": "oga",
+  "category": "Music",
+  "license": "CC0-1.0",
+  "author": "Alexander Ehlers",
+  "slug": "free-music-pack",
+  "files": [
+    "Alexander Ehlers - Free Music Pack.zip"
+  ],
+  "source": "https://opengameart.org/content/free-music-pack",
+  "audio_files": 7,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/Alexander%20Ehlers%20-%20Free%20Music%20Pack.zip"
+  ],
+  "attachment_failures": []
+}

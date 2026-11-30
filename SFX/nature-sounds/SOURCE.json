@@ -1,0 +1,17 @@
+{
+  "id": "nature-sounds",
+  "kind": "oga",
+  "category": "SFX",
+  "license": "CC-BY-4.0",
+  "author": "Antoine Goumain (Antoinemax)",
+  "slug": "nature-sounds-pack",
+  "files": [
+    "nature_sounds_pack.7z"
+  ],
+  "source": "https://opengameart.org/content/nature-sounds-pack",
+  "audio_files": 23,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/nature_sounds_pack.7z"
+  ],
+  "attachment_failures": []
+}

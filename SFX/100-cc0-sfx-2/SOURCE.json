@@ -1,0 +1,16 @@
+{
+  "id": "100-cc0-sfx-2",
+  "kind": "oga",
+  "category": "SFX",
+  "license": "CC0-1.0",
+  "slug": "100-cc0-sfx-2",
+  "files": [
+    "sfx_100_v2.zip"
+  ],
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "audio_files": 100,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/sfx_100_v2.zip"
+  ],
+  "attachment_failures": []
+}

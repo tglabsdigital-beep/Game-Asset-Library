@@ -1,0 +1,16 @@
+{
+  "id": "metal-wood-sfx",
+  "kind": "oga",
+  "category": "SFX",
+  "license": "CC0-1.0",
+  "slug": "100-cc0-metal-and-wood-sfx",
+  "files": [
+    "100-CC0-wood-metal-SFX.zip"
+  ],
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "audio_files": 100,
+  "download_urls": [
+    "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip"
+  ],
+  "attachment_failures": []
+}
