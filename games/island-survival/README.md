@@ -1,0 +1,3 @@
+# KAYIP KIYI — Island survival
+
+Turkish landscape-first, first-person 3D survival game. Three.js, Kenney CC0 asset archives from the parent repository. Build on GitHub Actions or Node 22 + Python 3: `npm install && npm run build`. The resulting `dist/index.html` embeds the runtime and GLB assets; no CDN required. Keyboard: WASD, arrow keys, E interact, F attack, B crafting, I inventory, Esc pause; mouse drag or touch right side to look. Mobile joystick, interact, attack, sprint, crafting and inventory buttons. Save data lives in localStorage. Asset provenance recorded by the build in asset-manifest.json. Three.js MIT, Kenney CC0. No commercial/realistic PBR assets included.
