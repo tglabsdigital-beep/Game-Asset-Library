@@ -48,7 +48,7 @@ try{
   const script=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
   const license=await fs.readFile(path.join(root,'node_modules/three/LICENSE'),'utf8');
   const credits='Kenney (city, rail, props) CC0 1.0; Quaternius (character, animation) CC0 1.0; Poly Haven (PBR) CC0 1.0. See asset-manifest.json for exact sources and checksums. Three.js license:\n'+license;
-  html=html.replace('</body>','<script>'+script+'</script>\n<!-- '+credits.replace(/--/g,'—')+' -->\n</body>');
+  html=html.replace('</body>',()=>'<script>'+script+'</script>\n<!-- '+credits.replace(/--/g,'—')+' -->\n</body>');
   const out=path.join(root,'dist');await fs.mkdir(out,{recursive:true});
   await fs.writeFile(path.join(out,'metro-rush.html'),html);
   await fs.writeFile(path.join(out,'used-assets.json'),JSON.stringify(used,null,2));
