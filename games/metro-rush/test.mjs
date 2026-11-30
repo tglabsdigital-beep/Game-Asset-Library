@@ -17,7 +17,8 @@ try {
   console.log('Asset diagnostics',JSON.stringify(diag));
   assert(diag.status==='ready','WebGL and embedded asset import');
   assert(diag.loaded.length===31,'All selected meshes, animations and PBR maps loaded');
-  await page.waitForFunction(()=>window.metroAssetDiagnostics.frames>5);
+  await page.waitForFunction(()=>window.metroAssetDiagnostics.frames>5&&window.metroAssetDiagnostics.outfit==='classic');
+  assert(await page.evaluate(()=>window.metroAssetDiagnostics.outfit==='classic'),'UV outfit loaded');
   await page.screenshot({path:path.join(root,'dist/menu-mobile.png')});
   await page.locator('#start').click();
   await page.waitForFunction(()=>mode==='play'&&run.time>.15&&['Jog_Fwd_Loop','Sprint_Loop'].includes(window.metroAssetDiagnostics.clip));
@@ -42,6 +43,8 @@ try {
   await page.waitForFunction(()=>window.metroAssetDiagnostics.boardVisible&&window.metroAssetDiagnostics.boardWheels===4&&Math.abs(run.x-2.9)<.1);
   assert(await page.evaluate(()=>Math.abs(window.metroAssetDiagnostics.playerScreen.x)<.78),'Outer lane camera framing');
   assert(await page.evaluate(()=>run.power.board>0),'Visible skateboard with four wheels');
+  await page.waitForFunction(()=>Number.isFinite(window.metroAssetDiagnostics.footGap)&&window.metroAssetDiagnostics.footGap<.20);
+  assert(await page.evaluate(()=>window.metroAssetDiagnostics.footGap<.20),'Skateboard foot contact');
   await page.screenshot({path:path.join(root,'dist/game-mobile.png')});
   await page.locator('#pauseBtn').click();
   assert(await page.evaluate(()=>mode==='pause'),'Pause');
@@ -66,6 +69,10 @@ try {
   await page.locator('#overHome').click();
   await page.locator('#shopBtn').click();
   assert(await page.evaluate(()=>mode==='shop'),'Shop');
+  await page.locator('[data-preview="neon"]').click();
+  await page.waitForFunction(()=>window.metroAssetDiagnostics.outfit==='neon');
+  assert(await page.evaluate(()=>previewSkin==='neon'&&save.skin!=='neon'),'Live outfit preview without purchase');
+  await page.screenshot({path:path.join(root,'dist/collection.png')});
   await page.locator('#shop .close').click();
   await page.locator('#missionsBtn').click();
   assert(await page.evaluate(()=>mode==='missions'),'Missions');
