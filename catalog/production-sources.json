@@ -220,5 +220,17 @@
     "max_files": 3,
     "review": "Video playback/encoding test media, not authored cutscenes",
     "source": "https://github.com/shotstack/test-media"
+  },
+  {
+    "id": "sintel-cinematic-reference",
+    "kind": "video",
+    "category": "Video-Clips",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://durian.blender.org/sharing/",
+    "url": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
+    "author": "Blender Foundation",
+    "attribution": "© copyright Blender Foundation | durian.blender.org",
+    "review": "Cinematic reference; preserve attribution and embedded credits. Not a game-specific cutscene."
   }
 ]
