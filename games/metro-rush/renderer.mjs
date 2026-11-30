@@ -100,7 +100,7 @@ async function initialize() {
     g.add(mesh(groundGeo,groundMat,0,-.08,0));
     for(const side of [-1,1]){
       g.add(mesh(sidewalkGeo,sidewalkMat,side*7.15,0,0));
-      const building=buildings[(i*3+(side>0?2:0))%buildings.length].clone(true);
+      const building=buildings[(i*5+(side>0?2:0))%buildings.length].clone(true);
       building.position.set(side*12,0,0);building.rotation.y=side>0?Math.PI/2:-Math.PI/2;
       g.add(building);
       if(i%2===0){const l=lamp.clone(true);l.position.set(side*6.1,.1,1.3);l.rotation.y=side<0?Math.PI:0;g.add(l);}
@@ -192,7 +192,7 @@ async function initialize() {
       visible.add(o);
       let g=nodesByObject.get(o);
       if(!g){g=acquire(o.type);nodesByObject.set(o,g);scene.add(g);}
-      g.position.set(laneX(o.lane),o.height||0,-o.z);
+      g.position.set(laneX(o.lane),o.height||0,-o.z);if(o.type==='ramp')g.rotation.y=0;
       if(o.type==='train'){
         const count=o.length>12?3:2, unit=o.length/count;
         for(let i=0;i<3;i++){
@@ -217,13 +217,13 @@ async function initialize() {
     const base=Math.floor(worldShift/8),off=worldShift%8;
     for(let i=0;i<sections.length;i++){const g=sections[i];g.position.z=-((i-1)*8-off+4);g.visible=g.position.z<16; }
     const y=run?.y||0;
-    camera.position.set(cameraX,4.7+y*.22,9.3);camera.lookAt(cameraX,2.2+y*.22,-5.5);
+    camera.position.set(cameraX*.65,3.65+y*.28,6.7);camera.lookAt(cameraX*.65,1.95+y*.28,-6.0);
     sky.position.copy(camera.position);
     player.position.set(run?.x||0,y,0);player.visible=!run||run.inv<=0||Math.floor(menuTime*14)%2===0;
     board.visible=!!run?.power.board;rigPivot.position.y=board.visible?.16:0;
     aura.visible=!!(run?.power.shield||run?.power.board);
     if(skin!==lastSkin){lastSkin=skin;const tint=new THREE.Color({classic:'#ffffff',neon:'#65d9c7',ember:'#ff9a85',ice:'#9fd8ff'}[skin]||'#fff');for(const m of materials)m.color.copy(m.userData.originalColor).lerp(tint,skin==='classic'?0:.28);}
-    if(!run||mode==='menu'||mode==='over'){animate('Idle_Loop');mixer.update(dt);}
+    if(!run||mode==='menu'||mode==='over'){animate('Idle_Loop');mixer.update(dt);lastJump=false;}
     else if(mode==='play'){
       const jumping=run.y>run.roof+.13;
       if(run.roll>0)animate('Roll',.78);
@@ -239,11 +239,11 @@ async function initialize() {
     const ps=particles.slice(0,128);pmesh.count=ps.length;
     for(let i=0;i<ps.length;i++){const p=ps[i];matrix.makeTranslation(p.x,p.y,-p.z);pmesh.setMatrixAt(i,matrix);pmesh.setColorAt(i,color.set(p.color));}
     pmesh.instanceMatrix.needsUpdate=true;if(pmesh.instanceColor)pmesh.instanceColor.needsUpdate=true;
-    renderer.render(scene,camera);diagnostics.frames++;diagnostics.calls=renderer.info.render.calls;diagnostics.triangles=renderer.info.render.triangles;
+    renderer.render(scene,camera);diagnostics.frames++;diagnostics.seenClips??={};diagnostics.seenClips[current]=(diagnostics.seenClips[current]||0)+1;diagnostics.calls=renderer.info.render.calls;diagnostics.triangles=renderer.info.render.triangles;
     return true;
   }
   active=draw;diagnostics.status='ready';input.style.opacity='0';canvas.style.visibility='visible';status('');
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=null;input.style.opacity='1';canvas.style.visibility='hidden';diagnostics.status='error';status('3D motoru durdu — temel çizim modu');});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=null;input.style.opacity='0';canvas.style.visibility='hidden';diagnostics.status='error';status('3D grafik bağlantısı kesildi. Sayfayı yeniden açın.');});
 }
-window.MetroAssets={draw(state){if(!active)return false;try{return active(state);}catch(e){diagnostics.errors.push(String(e));diagnostics.status='error';active=null;document.getElementById('game').style.opacity='1';document.getElementById('asset-webgl').style.visibility='hidden';status('3D çizim hatası — temel çizim modu');return false;}}};
-initialize().catch(e=>{diagnostics.status='error';diagnostics.errors.push(String(e));console.error('Metro Rush asset initialization',e);status('3D varlıklar açılamadı — temel çizim modu');});
+window.MetroAssets={draw(state){if(!active)return false;try{return active(state);}catch(e){diagnostics.errors.push(String(e));diagnostics.status='error';active=null;document.getElementById('game').style.opacity='0';document.getElementById('asset-webgl').style.visibility='hidden';status('3D çizim hatası. Sayfayı yeniden açın.');return false;}}};
+initialize().catch(e=>{diagnostics.status='error';diagnostics.errors.push(String(e));console.error('Metro Rush asset initialization',e);status('3D varlıklar açılamadı. WebGL 2 destekli tarayıcı kullanın.');});
