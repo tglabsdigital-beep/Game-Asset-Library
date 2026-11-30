@@ -44,7 +44,7 @@ try {
   assert(await page.evaluate(()=>Math.abs(window.metroAssetDiagnostics.playerScreen.x)<.78),'Outer lane camera framing');
   assert(await page.evaluate(()=>run.power.board>0),'Visible skateboard with four wheels');
   await page.waitForFunction(()=>Number.isFinite(window.metroAssetDiagnostics.footGap)&&window.metroAssetDiagnostics.footGap<.20);
-  assert(await page.evaluate(()=>window.metroAssetDiagnostics.footGap<.20),'Skateboard foot contact');
+  assert(await page.evaluate(()=>window.metroAssetDiagnostics.footGap<.20&&window.metroAssetDiagnostics.footSpan>0&&window.metroAssetDiagnostics.footSpan<1.9),'Skateboard foot contact and stance span');
   await page.screenshot({path:path.join(root,'dist/game-mobile.png')});
   await page.locator('#pauseBtn').click();
   assert(await page.evaluate(()=>mode==='pause'),'Pause');
@@ -72,6 +72,7 @@ try {
   await page.locator('[data-preview="neon"]').click();
   await page.waitForFunction(()=>window.metroAssetDiagnostics.outfit==='neon');
   assert(await page.evaluate(()=>previewSkin==='neon'&&save.skin!=='neon'),'Live outfit preview without purchase');
+  assert(await page.evaluate(()=>{const b=window.metroAssetDiagnostics.previewBounds;return b&&b.foot>.09&&b.head<.98;}),'Fitting-room full-body framing');
   await page.screenshot({path:path.join(root,'dist/collection.png')});
   await page.locator('#shop .close').click();
   await page.locator('#missionsBtn').click();
