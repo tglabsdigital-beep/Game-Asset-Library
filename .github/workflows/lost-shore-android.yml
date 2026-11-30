@@ -66,18 +66,25 @@ jobs:
         run: |
           set -o pipefail
           cd "$GAME"
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-method gl_compatibility --resolution 1280x720 -- --capture 2>&1 | tee build/capture.log
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -- --capture 2>&1 | tee build/capture.log
           grep 'LOST_SHORE_CAPTURE_PASS' build/capture.log
           test -s build/gameplay.png
           if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' build/capture.log; then exit 1; fi
           mv build/gameplay.png build/gameplay-16x9.png
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a -s "-screen 0 1600x720x24" godot --rendering-method gl_compatibility --resolution 1600x720 -- --capture 2>&1 | tee build/capture-wide.log
+          test -s build/inventory.png && mv build/inventory.png build/inventory-16x9.png
+          test -s build/menu.png && mv build/menu.png build/menu-16x9.png
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a -s "-screen 0 1600x720x24" godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1600x720 -- --capture 2>&1 | tee build/capture-wide.log
           grep 'LOST_SHORE_CAPTURE_PASS' build/capture-wide.log
           test -s build/gameplay.png
           if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' build/capture-wide.log; then exit 1; fi
           mv build/gameplay.png build/gameplay-wide.png
+          test -s build/inventory.png && mv build/inventory.png build/inventory-wide.png
+          test -s build/menu.png && mv build/menu.png build/menu-wide.png
           ffmpeg -hide_banner -loglevel error -y -i build/gameplay-16x9.png -vf scale=960:-1 -q:v 4 build/preview-16x9.jpg
           ffmpeg -hide_banner -loglevel error -y -i build/gameplay-wide.png -vf scale=960:-1 -q:v 4 build/preview-wide.jpg
+          for shot in inventory-16x9 menu-16x9 inventory-wide menu-wide; do
+            ffmpeg -hide_banner -loglevel error -y -i "build/$shot.png" -vf scale=800:-1 -q:v 5 "build/preview-$shot.jpg"
+          done
       - uses: android-actions/setup-android@v3
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_apk }}
         with:
@@ -135,8 +142,15 @@ jobs:
           cp /tmp/lost-shore-ci.json ci-reports/lost-shore-android.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for preview in preview-16x9.jpg preview-wide.jpg; do
+          for preview in preview-16x9.jpg preview-wide.jpg preview-inventory-16x9.jpg preview-menu-16x9.jpg preview-inventory-wide.jpg preview-menu-wide.jpg; do
             if [ -s "$GAME/build/$preview" ]; then cp "$GAME/build/$preview" "ci-reports/lost-shore-$preview"; git add "ci-reports/lost-shore-$preview"; fi
           done
-          git add ci-reports/lost-shore-android.json
+          python3 - <<'PY'
+          import os,pathlib,base64,json
+          p=pathlib.Path(os.environ["GAME"])/"build"
+          out=pathlib.Path("ci-reports/lost-shore-visuals.json")
+          previews={f.stem:base64.b64encode(f.read_bytes()).decode("ascii") for f in p.glob("preview-*.jpg") if f.stat().st_size<350000}
+          out.write_text(json.dumps({"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"previews":previews}))
+          PY
+          git add ci-reports/lost-shore-android.json ci-reports/lost-shore-visuals.json
           if ! git diff --cached --quiet; then git commit -m "Record Lost Shore Android CI diagnostics"; git pull --rebase; git push; fi
