@@ -41,9 +41,9 @@ def embed_textures(data, archive, member):
                 raise ValueError("texture missing or ambiguous")
             target=matches[0]
         raw=archive.read(target)
-        if raw.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        if raw.startswith(bytes.fromhex("89504e470d0a1a0a")):
             mime="image/png"
-        elif raw.startswith(b"\\xff\\xd8"):
+        elif raw.startswith(bytes.fromhex("ffd8")):
             mime="image/jpeg"
         else:
             raise ValueError("unsupported image encoding")
