@@ -38,12 +38,25 @@ jobs:
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           unzip -q /tmp/templates.zip 'templates/android_debug.apk' 'templates/android_release.apk' -d /tmp/godot-templates
           cp /tmp/godot-templates/templates/*.apk "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+      - name: Import Godot project
+        run: |
+          set -o pipefail
+          mkdir -p "$GAME/build"
+          godot --headless --editor --path "$GAME" --import 2>&1 | tee "$GAME/build/import.log"
+          if grep -E 'Parse Error|SCRIPT ERROR|Failed to load script|Shader compilation failed' "$GAME/build/import.log"; then exit 1; fi
+      - name: Survival smoke test
+        run: |
+          set -o pipefail
+          timeout 120 godot --headless --path "$GAME" -- --smoke 2>&1 | tee "$GAME/build/smoke.log"
+          grep 'LOST_SHORE_SMOKE_PASS' "$GAME/build/smoke.log"
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' "$GAME/build/smoke.log"; then exit 1; fi
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Configure Android export
         run: |
           set -euo pipefail
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           mkdir -p "$HOME/.android" "$HOME/.config/godot"
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
             keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" -noprompt
@@ -52,18 +65,9 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
-      - name: Import Godot project
-        run: |
-          mkdir -p "$GAME/build"
-          godot --headless --editor --path "$GAME" --import 2>&1 | tee "$GAME/build/import.log"
-          if grep -E 'Parse Error|SCRIPT ERROR|Failed to load script|Shader compilation failed' "$GAME/build/import.log"; then exit 1; fi
-      - name: Survival smoke test
-        run: |
-          timeout 120 godot --headless --path "$GAME" -- --smoke 2>&1 | tee "$GAME/build/smoke.log"
-          grep 'LOST_SHORE_SMOKE_PASS' "$GAME/build/smoke.log"
-          if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' "$GAME/build/smoke.log"; then exit 1; fi
       - name: Export Android APK
         run: |
+          set -o pipefail
           godot --headless --path "$GAME" --export-debug Android build/Kayip-Kiyi.apk 2>&1 | tee "$GAME/build/export.log"
           test -s "$GAME/build/Kayip-Kiyi.apk"
           "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose "$GAME/build/Kayip-Kiyi.apk"
