@@ -69,7 +69,7 @@ let boardBytes;try{boardBytes=await fs.readFile(boardPath);}catch{const res=awai
 if(boardBytes.subarray(0,4).toString()!=='glTF'||boardBytes.readUInt32LE(8)!==boardBytes.length)throw Error('Invalid skateboard GLB');
 const boardMeta=JSON.parse(boardBytes.subarray(20,20+boardBytes.readUInt32LE(12)).toString());
 if(boardMeta.images?.some(x=>x.uri&&!x.uri.startsWith('data:'))||boardMeta.buffers?.some(x=>x.uri&&!x.uri.startsWith('data:')))throw Error('External skateboard dependency');
-const wheelNames=boardMeta.nodes.filter(x=>/skateboard_wheel_/i.test(x.name||'')).map(x=>x.name);
+const wheelNames=boardMeta.nodes.filter(x=>/^skateboard_wheel_(FL|FR|RL|RR)$/i.test(x.name||'')).map(x=>x.name);
 if(wheelNames.length!==4)throw Error('Missing four independent wheel nodes: '+wheelNames);
 await fs.writeFile(boardPath,boardBytes);assets.skateboard=boardBytes.toString('base64');used.push({key:'skateboard',source:boardURL,license:'CC0-1.0',bytes:boardBytes.length,sha256:createHash('sha256').update(boardBytes).digest('hex'),wheelNames});
 // Archive-verified original sound samples, bundled separately for Web Audio.
