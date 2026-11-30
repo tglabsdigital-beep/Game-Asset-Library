@@ -1,0 +1,100 @@
+name: Lost Shore Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'games/lost-shore-android/**'
+      - '.github/workflows/lost-shore-android.yml'
+permissions:
+  contents: write
+concurrency:
+  group: lost-shore-android
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT_VERSION: '4.5.1'
+      GAME: games/lost-shore-android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare verified game models
+        run: python3 "$GAME/prepare_assets.py"
+      - name: Install pinned Godot editor and templates
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl -fL --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo install -m 755 /tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+          curl -fL --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.zip
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          unzip -q /tmp/templates.zip 'templates/android_debug.apk' 'templates/android_release.apk' -d /tmp/godot-templates
+          cp /tmp/godot-templates/templates/*.apk "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+      - name: Configure Android export
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" -noprompt
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$SDK" "$HOME/.android/debug.keystore" > "$HOME/.config/godot/editor_settings-4.5.tres"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+      - name: Import Godot project
+        run: |
+          mkdir -p "$GAME/build"
+          godot --headless --editor --path "$GAME" --import 2>&1 | tee "$GAME/build/import.log"
+          if grep -E 'Parse Error|SCRIPT ERROR|Failed to load script|Shader compilation failed' "$GAME/build/import.log"; then exit 1; fi
+      - name: Survival smoke test
+        run: |
+          timeout 120 godot --headless --path "$GAME" -- --smoke 2>&1 | tee "$GAME/build/smoke.log"
+          grep 'LOST_SHORE_SMOKE_PASS' "$GAME/build/smoke.log"
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|Parse Error' "$GAME/build/smoke.log"; then exit 1; fi
+      - name: Export Android APK
+        run: |
+          godot --headless --path "$GAME" --export-debug Android build/Kayip-Kiyi.apk 2>&1 | tee "$GAME/build/export.log"
+          test -s "$GAME/build/Kayip-Kiyi.apk"
+          "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose "$GAME/build/Kayip-Kiyi.apk"
+          cd "$GAME/build"
+          sha256sum Kayip-Kiyi.apk > SHA256SUMS.txt
+      - name: Upload APK and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kayip-Kiyi-Android
+          path: |
+            games/lost-shore-android/build/
+            games/lost-shore-android/assets/manifest.json
+          if-no-files-found: warn
+      - name: Publish verified test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="lost-shore-android-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" "$GAME/build/Kayip-Kiyi.apk" "$GAME/build/SHA256SUMS.txt" "$GAME/assets/manifest.json" --target "$GITHUB_SHA" --title "Kayıp Kıyı Android test ${GITHUB_RUN_NUMBER}" --prerelease --notes "Debug-signed installable Android test build. Automated headless smoke test and APK signature verification passed; no physical device test."
+      - name: Save CI diagnostics
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["GAME"])/"build"
+          logs={x.name:x.read_text(errors="replace")[-14000:] for x in p.glob("*.log")}
+          pathlib.Path("/tmp/lost-shore-ci.json").write_text(json.dumps({"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"logs":logs},ensure_ascii=False))
+          PY
+          mkdir -p ci-reports
+          cp /tmp/lost-shore-ci.json ci-reports/lost-shore-android.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci-reports/lost-shore-android.json
+          if ! git diff --cached --quiet; then git commit -m "Record Lost Shore Android CI diagnostics"; git pull --rebase; git push; fi
