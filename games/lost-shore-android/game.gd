@@ -480,7 +480,8 @@ func show_crafting() -> void:
 	box.add_child(button("KAPAT",func(): close_panel()))
 
 func can_craft(key: String) -> bool:
-	if not RECIPES.has(key) or not models.has(key): return false
+	if not RECIPES.has(key): return false
+	if key not in ["axe","spear"] and not models.has(key): return false
 	if key in ["axe","spear"] and inventory.get(key,0)>0: return false
 	for item in RECIPES[key].cost:
 		if inventory.get(item,0)<RECIPES[key].cost[item]: return false
