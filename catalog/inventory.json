@@ -62,6 +62,30 @@
       "sha256": "667ed2caf92954ddb98f7b7cede831fe99ab75063c26b25e23d32715bee9c943",
       "archive_entries": 370,
       "model_files": 216
+    },
+    {
+      "id": "kenney-mini-market",
+      "category": "3D-Models",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-market",
+      "url": "https://opengameart.org/sites/default/files/kenney_mini-market.zip",
+      "path": "3D-Models/Kenney/kenney-mini-market.zip",
+      "bytes": 1135859,
+      "sha256": "6f2e69090e359204ace43e4c98dc3fb8639b75e423109672b5c890d194c45203",
+      "archive_entries": 114,
+      "model_files": 60
+    },
+    {
+      "id": "kenney-blocky-characters",
+      "category": "3D-Models",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/blocky-characters",
+      "url": "https://opengameart.org/sites/default/files/kenney_blocky-characters_2.0.zip",
+      "path": "3D-Models/Kenney/kenney-blocky-characters.zip",
+      "bytes": 2148510,
+      "sha256": "5e123859aa0c1598342b600c6db197024a1d63eb9ec531398b310725f589887e",
+      "archive_entries": 150,
+      "model_files": 54
     }
   ],
   "failures": []
