@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import models from './models.generated.json';
 import * as E from './economy.mjs';
+import {createTicket,scanTicket,addChange,resetChange,canComplete,denominations} from './pos.ts';
 import {layout,bounds,walkable,route} from './navigation.mjs';
 import {StoreAudio} from './audio.mjs';
 
@@ -62,11 +63,40 @@ function syncStaff(){while(staff.length<s.staff){const n=staff.length,a=actor(as
 function moveStocker(w,dt){if(!s.open){anim(w.a,false,dt);return}if(w.path.length){if(moveToward(w,w.path[0],dt,1.8))w.path.shift();anim(w.a,true,dt);return}anim(w.a,false,dt);if(w.i>=0){w.work+=dt;if(w.work>=1.6){if(E.restock(s,w.i)){staffRestocks++;document.body.dataset.staffRestocks=String(staffRestocks);updateStock()}w.i=-1;w.work=0}return}const i=E.stockingTarget(s);if(i<0||stockers.some(other=>other!==w&&other.i===i))return;const rack=chooseRack(i,w.a.o.position);const path=route(w.a.o.position,rack,s.level);if(path.length){w.i=i;w.path=path;w.work=0}}
 const aimRay=new THREE.Ray(),aimBox=new THREE.Box3(),aimHit=new THREE.Vector3();
 function nearest(){let best={i:-1,d:Infinity};const p=player.o.position;aimRay.origin.set(p.x,1.62,p.z);aimRay.direction.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));for(const r of [...racks,{i:5,x:checkoutPos.x,z:checkoutPos.z}]){const half=r.i===5?.865:.94;aimBox.min.set(r.x-half,0,r.z-.46);aimBox.max.set(r.x+half,r.i===5?1.55:2.05,r.z+.46);const hit=aimRay.intersectBox(aimBox,aimHit);if(!hit)continue;const d=aimRay.origin.distanceTo(hit);if(d<=2.55&&d<best.d)best={i:r.i,d}}return best}
-function interact(){if(!ready)return;const n=nearest();if(n.i<0){say('Rafa veya kasaya yaklaş ve ona bak.');return}if(n.i===5){say(pay()?'Satış tamamlandı.':'Kasada bekleyen müşteri yok.')}else if(E.restock(s,n.i)){say(E.products[n.i].name+' rafı dolduruldu.');sound('cloth',.65);updateStock()}else say('Raf dolu veya depoda ürün yok.');save();refresh()}
+let ticket=null;
+function showCheckout(){
+  if(!s.open||!s.queue.length){say('Kasada bekleyen müşteri yok.');return}
+  ticket=createTicket(s.queue[0],s.price[s.queue[0]],s.sold);
+  drawCheckout();$('pos').showModal();
+}
+function drawCheckout(){
+  if(!ticket)return;
+  $('posItem').textContent=E.products[ticket.product].name;
+  $('posTotal').textContent=money(ticket.total);
+  $('posMethod').textContent=ticket.method==='cash'?'NAKİT':'KART';
+  $('posTender').textContent=ticket.method==='cash'?money(ticket.tender):'Temassız ödeme';
+  $('posScan').disabled=ticket.scanned;
+  $('posScan').textContent=ticket.scanned?'Ürün okutuldu':'Barkodu okut';
+  $('posCash').hidden=ticket.method!=='cash';
+  $('posChange').textContent=money(ticket.change);
+  $('posExpected').textContent=money(ticket.tender-ticket.total);
+  $('posConfirm').disabled=!canComplete(ticket);
+  $('posConfirm').textContent=ticket.method==='card'?'Kart ödemesini onayla':'Satışı tamamla';
+  $('posStatus').textContent=!ticket.scanned?'Önce ürünü okut.':canComplete(ticket)?'Ödemeyi tamamlayabilirsin.':ticket.change>ticket.tender-ticket.total?'Fazla para üstü; sıfırla ve tekrar seç.':'Doğru para üstünü seç.';
+  for(const btn of $('posCoins').querySelectorAll('button'))btn.disabled=!ticket.scanned;
+  $('posReset').disabled=!ticket.scanned||ticket.change===0;
+}
+for(const n of denominations){const btn=document.createElement('button');btn.textContent=money(n);btn.dataset.amount=String(n);btn.onclick=()=>{if(ticket){ticket=addChange(ticket,n);sound('click',.45);drawCheckout()}};$('posCoins').append(btn)}
+$('posScan').onclick=()=>{if(ticket){ticket=scanTicket(ticket);sound('click',.8);drawCheckout()}};
+$('posReset').onclick=()=>{if(ticket){ticket=resetChange(ticket);drawCheckout()}};
+$('posConfirm').onclick=()=>{if(!ticket||!canComplete(ticket)||s.queue[0]!==ticket.product||s.price[ticket.product]!==ticket.total)return;if(pay()){save();refresh();say('Satış tamamlandı.');$('pos').close()}};
+$('posCancel').onclick=()=>$('pos').close();
+$('pos').addEventListener('close',()=>{ticket=null;clear();stopLook();keys.clear()});
+function interact(){if(!ready)return;const n=nearest();if(n.i<0){say('Rafa veya kasaya yaklaş ve ona bak.');return}if(n.i===5){showCheckout()}else if(E.restock(s,n.i)){say(E.products[n.i].name+' rafı dolduruldu.');sound('cloth',.65);updateStock()}else say('Raf dolu veya depoda ürün yok.');save();refresh()}
 function refresh(){$('cash').textContent=money(s.cash);$('day').textContent=s.day+' · '+Math.floor(s.elapsed/E.DAY_SECONDS*100)+'%';$('rep').textContent=Math.round(s.reputation)+'%';$('open').textContent=s.open?'Market açık':'Market aç';$('open').disabled=s.open;$('objective').textContent=s.completed?'Kariyer tamamlandı · Serbest oyun':'Seviye '+s.level+' · '+s.sold+'/180 satış · '+s.queue.length+' kuyruk';$('goal').textContent='Hedef: 12 gün · 3. seviye · ₺4.000';const target=player?nearest().i:-1;$('interact').textContent=target===5?'Kasayı işlet':target>=0?'Raf doldur':'Etkileşim';$('target').textContent=target===5?'Kasa':target>=0?E.products[target].name:'';$('target').hidden=target<0;document.body.dataset.look=[yaw.toFixed(3),pitch.toFixed(3)].join(',');$('clock').style.width=Math.min(100,s.elapsed/E.DAY_SECONDS*100)+'%';document.body.dataset.queue=String(s.queue.length);document.body.dataset.sales=String(s.sold);if(player)document.body.dataset.player=[player.o.position.x.toFixed(3),player.o.position.z.toFixed(3)].join(',')}
 function panel(){const el=$('items');el.replaceChildren();E.products.forEach((p,i)=>{const row=document.createElement('div');row.className='product';const info=document.createElement('span');info.textContent=p.name;const sub=document.createElement('small');sub.textContent='Raf '+s.shelf[i]+'/'+E.capacity(s,i)+' · Depo '+s.warehouse[i];info.append(sub);const price=document.createElement('input');price.type='number';price.min=p.cost;price.max=p.price*2;price.value=s.price[i];price.setAttribute('aria-label',p.name+' satış fiyatı');price.onchange=()=>{E.setPrice(s,i,Number(price.value));price.value=s.price[i];save();updateStock()};const buy=document.createElement('button');buy.textContent='10 al · '+money(p.cost*10);buy.disabled=s.cash<p.cost*10;buy.onclick=()=>{E.order(s,i);save();sound('click');panel()};const fill=document.createElement('button');fill.textContent='Doldur';fill.disabled=s.warehouse[i]<=0||s.shelf[i]>=E.capacity(s,i);fill.onclick=()=>{E.restock(s,i);save();sound('cloth');updateStock();panel()};row.append(info,price,buy,fill);el.append(row)});$('report').textContent='Bugün: '+s.daySales+' satış · Ciro '+money(s.dayRevenue)+' · Gider '+money(s.dayExpenses);$('hire').textContent='Kasiyer · ₺650 ('+s.staff+'/2)';$('hireStocker').textContent='Reyon görevlisi · ₺550 ('+s.stockStaff+'/2)';$('hireStocker').disabled=s.stockStaff>=2||s.cash<550;$('hire').disabled=s.staff>=2||s.cash<650;$('expand').textContent='Büyüt · '+money(s.level*1600);$('expand').disabled=s.level>=3||s.cash<s.level*1600;$('finish').disabled=!s.open;refresh()}
 function report(){const h=s.history.at(-1);if(!h)return;$('summaryTitle').textContent=h.day+'. gün tamamlandı';$('summaryBody').textContent=h.sales+' satış · Ciro '+money(h.revenue)+' · Gider '+money(h.expenses)+' · Net '+money(h.net)+' · Kasa '+money(h.cash);$('summary').showModal()}
-function endDay(){if(E.closeDay(s)){for(const c of customers)removeActor(c.a);customers=[];line=[];for(const w of stockers){w.i=-1;w.path=[];w.work=0}spawn=service=0;save();updateStock();sound('reward',.6);say('Gün kapandı. Yeni gün hazır.');refresh();if($('panel').open)$('panel').close();report()}}
+function endDay(){if($('pos').open)$('pos').close();if(E.closeDay(s)){for(const c of customers)removeActor(c.a);customers=[];line=[];for(const w of stockers){w.i=-1;w.path=[];w.work=0}spawn=service=0;save();updateStock();sound('reward',.6);say('Gün kapandı. Yeni gün hazır.');refresh();if($('panel').open)$('panel').close();report()}}
 $('manage').onclick=()=>{sound('click');panel();$('panel').showModal()};$('resume').onclick=()=>$('panel').close();$('hire').onclick=()=>{if(E.hire(s)){syncStaff();sound('reward',.5);save()}panel()};$('hireStocker').onclick=()=>{if(E.hireStocker(s)){syncStaff();sound('reward',.5);save()}panel()};$('expand').onclick=()=>{if(E.expand(s)){rebuild();sound('reward',.6);save();say('Yeni reyon alanı açıldı!')}panel()};$('finish').onclick=endDay;$('open').onclick=()=>{s.open=true;save();refresh();say('Market açıldı. Müşteriler geliyor.')};$('interact').onclick=interact;
 $('summaryClose').onclick=()=>$('summary').close();$('settings').onclick=()=>{$('options').showModal()};$('settingsClose').onclick=()=>$('options').close();for(const k of ['master','music','sfx']){$(k).value=Math.round(audio.vol[k]*100);$(k).oninput=()=>audio.set(k,Number($(k).value)/100)}
 document.addEventListener('pointerdown',()=>{audio.unlock().then(ok=>{if(ok)audio.startMusic()}).catch(e=>console.error(e))},{once:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();stopLook();keys.clear();save();audio.suspend()}else audio.resume()});
@@ -78,7 +108,7 @@ function moveCustomer(c,dt){if(c.phase==='queue'){const idx=line.indexOf(c);cons
  else if(c.phase==='checkout'){if(E.take(s,c.i)){c.phase='queue';c.wait=0;line.push(c);updateStock()}else leave(c)}
  else if(c.phase==='exit'){removeActor(c.a);customers.splice(customers.indexOf(c),1)}
 }
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.10,(now-previous)/1000);previous=now;if(!ready||document.hidden)return;const paused=[$('panel'),$('summary'),$('options')].some(x=>x.open);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.10,(now-previous)/1000);previous=now;if(!ready||document.hidden)return;const paused=[$('panel'),$('summary'),$('options'),$('pos')].some(x=>x.open);
  if(!paused){const dir=new THREE.Vector2(axis.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),axis.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0));if(dir.length()>1)dir.normalize();if(keys.has('q'))rotateLook(-120*dt,0);if(keys.has('e'))rotateLook(120*dt,0);const localX=dir.x,localZ=dir.y;dir.set(localX*Math.cos(yaw)+localZ*Math.sin(yaw),-localX*Math.sin(yaw)+localZ*Math.cos(yaw));const before=player.o.position.clone();if(dir.length()>.05){const count=Math.ceil(dt/.025);for(let k=0;k<count;k++){const x=player.o.position.x+dir.x*3.3*dt/count,z=player.o.position.z+dir.y*3.3*dt/count;if(walkable(x,player.o.position.z,s.level))player.o.position.x=x;if(walkable(player.o.position.x,z,s.level))player.o.position.z=z}player.o.rotation.y=Math.atan2(dir.x,dir.y)}const moved=before.distanceTo(player.o.position)>.001;if(moved){stepTime+=dt;if(stepTime>.4){stepTime=0;audio.play('step'+Math.floor(Math.random()*5),.38,.86+Math.random()*.14)}}else stepTime=0;
  if(s.open){s.elapsed+=dt;spawn+=dt;service+=dt;if(spawn>2.8){spawn=0;if(customers.length<10&&line.length<8){const available=E.products.map((p,i)=>i).filter(i=>s.shelf[i]>0);if(available.length){const i=available[Math.floor(Math.random()*available.length)];if(Math.random()<Math.min(.97,1.05*E.products[i].price/s.price[i]))addCustomer(i);else s.reputation=Math.max(0,s.reputation-.25)}else s.reputation=Math.max(0,s.reputation-.5)}}if(s.staff&&service>3/s.staff){service=0;pay()}if(s.elapsed>=E.DAY_SECONDS)endDay()}
  for(const c of [...customers])moveCustomer(c,dt);for(const a of staff)anim(a,false,dt);for(const w of stockers)moveStocker(w,dt)}
