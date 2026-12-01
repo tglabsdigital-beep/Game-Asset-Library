@@ -1,0 +1,41 @@
+[
+  {
+    "key": "fruit",
+    "file": "fruit.glb",
+    "source": "https://3dassets.dev/assets/fresh-produce-and-groceries-apple-red-5bd9c939",
+    "url": "https://cdn.3dassets.dev/assets/24320/v1/model.glb",
+    "revision": "v1",
+    "bytes": 58968,
+    "sha256": "4c9ea7b353a201b63be6c80a5d6eb83383d3216f3a1d97c1ad26bcea80eab167",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "3D Assets",
+    "ai_generated": true
+  },
+  {
+    "key": "bread",
+    "file": "bread.glb",
+    "source": "https://3dassets.dev/assets/fresh-produce-and-groceries-sliced-loaf-bag-0a2aa4f8",
+    "url": "https://cdn.3dassets.dev/assets/24412/v1/model.glb",
+    "revision": "v1",
+    "bytes": 115564,
+    "sha256": "24d90bfc096bba4b64ecf8202bcc94e666e890d20df8fc2229075086f154e971",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "3D Assets",
+    "ai_generated": true
+  },
+  {
+    "key": "cold",
+    "file": "cold.glb",
+    "source": "https://3dassets.dev/assets/fresh-produce-and-groceries-milk-bottle-cc9d2c0b",
+    "url": "https://cdn.3dassets.dev/assets/24390/v1/model.glb",
+    "revision": "v1",
+    "bytes": 29932,
+    "sha256": "52713703a12c9be23080313f9cacee1fc874322ab14065b94fcf6d4315025483",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "3D Assets",
+    "ai_generated": true
+  }
+]
