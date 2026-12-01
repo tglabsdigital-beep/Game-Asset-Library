@@ -36,5 +36,19 @@
     "license": "CC0-1.0",
     "source": "https://opengameart.org/content/pirate-kit",
     "url": "https://opengameart.org/sites/default/files/kenney_pirate-kit_2.1.zip"
+  },
+  {
+    "id": "kenney-mini-market",
+    "category": "3D-Models",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/mini-market",
+    "url": "https://opengameart.org/sites/default/files/kenney_mini-market.zip"
+  },
+  {
+    "id": "kenney-blocky-characters",
+    "category": "3D-Models",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/blocky-characters",
+    "url": "https://opengameart.org/sites/default/files/kenney_blocky-characters_2.0.zip"
   }
 ]
