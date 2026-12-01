@@ -1,17 +1,19 @@
 {
   "name": "freshmart-3d",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test economy.test.mjs",
-    "build": "node build.mjs"
+    "test": "npm run typecheck && node --experimental-strip-types --test economy.test.mjs pos.test.mjs",
+    "build": "node build.mjs",
+    "typecheck": "tsc --strict --noEmit --target ES2022 --skipLibCheck pos.ts"
   },
   "dependencies": {
     "three": "0.180.0"
   },
   "devDependencies": {
     "esbuild": "0.25.10",
-    "@playwright/test": "1.56.1"
+    "@playwright/test": "1.56.1",
+    "typescript": "5.9.3"
   }
 }
