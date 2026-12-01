@@ -62,10 +62,10 @@ audio={}; audio_report=[]
 for key in ['step0','step1','step2','step3','step4','click','coin','cloth','reward','musicMenu']:
     e=next(x for x in audio_manifest if x['key']==key)
     data=(audio_root/e['file']).read_bytes();assert digest(data)==e['sha256']
-    args=['ffmpeg','-hide_banner','-loglevel','error','-i',str(audio_root/e['file']),'-vn','-map_metadata','-1','-ar','44100','-ac','2' if key=='musicMenu' else '1','-af','loudnorm=I=-23:TP=-2:LRA=7','-c:a','libopus','-b:a','64k' if key=='musicMenu' else '40k','-f','ogg','pipe:1']
+    args=['ffmpeg','-hide_banner','-loglevel','error','-i',str(audio_root/e['file']),'-vn','-map_metadata','-1','-ar','48000','-ac','2' if key=='musicMenu' else '1','-af','loudnorm=I=-23:TP=-2:LRA=7','-c:a','libopus','-b:a','64k' if key=='musicMenu' else '40k','-f','ogg','pipe:1']
     encoded=subprocess.check_output(args);assert encoded[:4]==b'OggS'
     audio[key]='data:audio/ogg;base64,'+base64.b64encode(encoded).decode()
-    audio_report.append({**e,'embedded_sha256':digest(encoded),'transformation':'FFmpeg Opus encode, loudness normalization, 44.1kHz input resample'})
+    audio_report.append({**e,'embedded_sha256':digest(encoded),'transformation':'FFmpeg Opus encode, loudness normalization, 48kHz output resample'})
 (out/'models.generated.json').write_text(json.dumps(models))
 (out/'audio.generated.json').write_text(json.dumps(audio))
 (out/'asset-manifest.json').write_text(json.dumps({'models':report,'audio':audio_report},indent=2))
