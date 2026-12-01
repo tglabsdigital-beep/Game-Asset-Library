@@ -1,0 +1,5 @@
+# Freshmart 3D — development candidate (not a final release)
+
+Separate from the previous Canvas Freshmart game. Turkish landscape-first UI, WebGL Three.js, touch joystick, keyboard, restocking, prices, customer visits, checkout, staff, expansion, daily expenses, save and career target. Stylized licensed Kenney GLB fixtures. Actual model archive must be verified in catalog/inventory.json before build; no external runtime fetches. Run prepare_assets.py, npm install, npm test, npm run build. Source and build are separate; dist/index.html is the intended single-file artifact. 
+
+Outstanding: validate actual model filenames, animation clips and customer rig, collision and queue fidelity, stock-dependent shelf appearance, professional audio and original branding, true physical expansion, full mobile touch and long-run E2E, real device performance, accessibility and visual review. The current source is an implementation candidate, not a studio-quality full release. Do not claim it has passed these gates.

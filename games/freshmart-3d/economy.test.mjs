@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,order,restock,take,checkout,hire,expand,closeDay,setPrice,load} from './economy.mjs';
+test('stock conserved and payment credited once',()=>{let s=initial();s.open=true;const money=s.cash;assert(take(s,0));assert(checkout(s));assert(!checkout(s));assert.equal(s.cash,money+s.price[0]);assert(restock(s,0));assert.equal(s.warehouse[0]+s.shelf[0],27)});
+test('budget and price limits',()=>{let s=initial();s.cash=0;assert(!order(s,0));assert(!hire(s));assert(!expand(s));setPrice(s,0,-20);assert.equal(s.price[0],12);assert(!setPrice(s,0,NaN))});
+test('close restores unpurchased stock, charges costs',()=>{let s=initial();s.open=true;take(s,2);assert(closeDay(s));assert.equal(s.shelf[2],8);assert.equal(s.day,2);assert.equal(s.cash,2400);assert(!closeDay(s))});
+test('save validation and resume',()=>{let s=initial();s.cash=3333;assert.equal(load(JSON.stringify(s)).cash,3333);assert.equal(load('bad').cash,2500);assert.equal(load(JSON.stringify({...s,cash:-1})).cash,2500)});
