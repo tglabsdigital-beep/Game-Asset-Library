@@ -1,7 +1,7 @@
 name: Freshmart 3D build and QA
 on:
   push:
-    branches: [main, freshmart-fps-v3]
+    branches: [freshmart-fps-v5]
     paths:
       - 'games/freshmart-3d/**'
       - '.github/workflows/build-freshmart-3d.yml'
@@ -37,15 +37,17 @@ jobs:
           ffmpeg -version
       - name: Import and validate versioned CC0 models
         run: python3 import_v3_assets.py
+      - name: Import animated civilian characters
+        run: python3 import_v5_characters.py
       - name: Persist validated assets to the development branch
-        if: github.ref == 'refs/heads/freshmart-fps-v3' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/freshmart-fps-v5' && github.event_name == 'push'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f assets/v3
+          git add -f assets/v3 assets/v5
           if ! git diff --cached --quiet; then
-            git commit -m 'Import verified Freshmart V3 CC0 product GLBs'
-            git push origin HEAD:refs/heads/freshmart-fps-v3
+            git commit -m 'Import validated Freshmart V5 humanoid GLBs and license manifest'
+            git push origin HEAD:refs/heads/freshmart-fps-v5
           fi
       - run: python3 prepare_assets.py
       - run: npm install --no-audit --no-fund
@@ -56,7 +58,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: freshmart-3d-fps-development
+          name: freshmart-3d-fps-v5-development
           path: |
             games/freshmart-3d/dist
             games/freshmart-3d/asset-manifest.json
