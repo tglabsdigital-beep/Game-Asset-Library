@@ -1,0 +1,36 @@
+name: Freshmart 3D build and QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'games/freshmart-3d/**'
+      - '.github/workflows/build-freshmart-3d.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: games/freshmart-3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 prepare_assets.py
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: freshmart-3d-development
+          path: |
+            games/freshmart-3d/dist
+            games/freshmart-3d/asset-manifest.json
+            games/freshmart-3d/qa
