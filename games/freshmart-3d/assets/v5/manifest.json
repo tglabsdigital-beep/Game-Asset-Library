@@ -1,0 +1,78 @@
+[
+  {
+    "key": "person0",
+    "file": "person0.glb",
+    "title": "Man in Polo Shirt",
+    "creator": "vinish.dev",
+    "source": "https://vinish.dev/free-3d-models/casual-people",
+    "url": "https://vinish-models.pages.dev/casual-people/man-in-polo-shirt.glb",
+    "sha256": "1a221ed2c7010c3c3cb048214eab70c83352c1754f9209111cf49b7fa3e7c32e",
+    "bytes": 862412,
+    "triangles": 14112,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "In-game scale normalization; no source mesh modification"
+  },
+  {
+    "key": "person1",
+    "file": "person1.glb",
+    "title": "Woman in Denim Jacket",
+    "creator": "vinish.dev",
+    "source": "https://vinish.dev/free-3d-models/casual-people",
+    "url": "https://vinish-models.pages.dev/casual-people/woman-in-denim-jacket.glb",
+    "sha256": "873ef1d415080b21d52231c71d3cbb87865d349397295d86db5fd6669f8febe5",
+    "bytes": 895952,
+    "triangles": 14256,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "In-game scale normalization; no source mesh modification"
+  },
+  {
+    "key": "person2",
+    "file": "person2.glb",
+    "title": "Man in Flannel Shirt",
+    "creator": "vinish.dev",
+    "source": "https://vinish.dev/free-3d-models/casual-people",
+    "url": "https://vinish-models.pages.dev/casual-people/man-in-flannel-shirt.glb",
+    "sha256": "03d0bbe8287523b96297757bcd060e8ee4a6254d959cd974606f9dbb2fa3a73f",
+    "bytes": 825284,
+    "triangles": 13928,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "In-game scale normalization; no source mesh modification"
+  },
+  {
+    "key": "person3",
+    "file": "person3.glb",
+    "title": "Older Man in Cardigan",
+    "creator": "vinish.dev",
+    "source": "https://vinish.dev/free-3d-models/casual-people",
+    "url": "https://vinish-models.pages.dev/casual-people/older-man-in-cardigan.glb",
+    "sha256": "bce74025264f90509ff84f94c960de4cdb198fadf82f88c05629b73cf72d10a6",
+    "bytes": 1023996,
+    "triangles": 14880,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "In-game scale normalization; no source mesh modification"
+  }
+]
