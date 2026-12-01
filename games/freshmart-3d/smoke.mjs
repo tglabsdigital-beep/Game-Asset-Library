@@ -11,5 +11,36 @@ try{await page.goto(url);await page.locator('#loading').waitFor({state:'hidden',
  await page.reload();await page.locator('#loading').waitFor({state:'hidden',timeout:30000});assert.equal(await page.locator('#open').isDisabled(),true);assert.equal(await dataset('stockStaff'),'1');
  await page.addInitScript(()=>{if(sessionStorage.getItem('qa-seed-expansion')!=='yes')return;sessionStorage.removeItem('qa-seed-expansion');const k='freshmart-3d-save-v1',s=JSON.parse(localStorage.getItem(k));s.cash=15000;localStorage.setItem(k,JSON.stringify(s))});await page.evaluate(()=>sessionStorage.setItem('qa-seed-expansion','yes'));await page.reload();await page.locator('#loading').waitFor({state:'hidden',timeout:30000});
  assert.match(await page.locator('#cash').textContent(),/15[.]000/);await page.locator('#manage').tap();await page.locator('#expand').tap();assert.equal(await dataset('racks'),'10');await page.locator('#expand').tap();assert.equal(await dataset('racks'),'15');await page.locator('#resume').tap();await page.waitForTimeout(400);await page.screenshot({path:'qa/expanded.png'});await page.locator('#manage').tap();await page.locator('#finish').tap();await page.locator('#summary').waitFor({state:'visible'});await page.screenshot({path:'qa/report.png'});await page.locator('#summaryClose').tap();assert.equal(await page.locator('#open').isEnabled(),true);assert.deepEqual(errors,[]);
- await writeFile('qa/report.json',JSON.stringify({status:'passed',environment:'Chromium SwiftShader, mobile viewport, offline file URL, CDP touch; not physical Android',drawCalls:await dataset('drawCalls'),errors},null,2));
+
+ // Separate seeded checkout scenario: no auto cashier, both payment methods, real touch look and joystick.
+ const posPage=await browser.newPage({viewport:{width:853,height:384},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+ posPage.on('pageerror',e=>errors.push(e.message));await posPage.route('http**://**',route=>route.abort());
+ await posPage.addInitScript(()=>{if(sessionStorage.getItem('pos-seeded'))return;sessionStorage.setItem('pos-seeded','yes');localStorage.setItem('freshmart-3d-save-v1',JSON.stringify({open:true,queue:[0,2],shelf:[7,8,7,8,8]}))});
+ await posPage.goto(url);await posPage.locator('#loading').waitFor({state:'hidden',timeout:30000});
+ const pc=await posPage.context().newCDPSession(posPage),j=await posPage.locator('#joy').boundingBox();
+ await pc.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:j.x+j.width/2+42,y:j.y+j.height/2}]});
+ await posPage.waitForFunction(()=>Number(document.body.dataset.player?.split(',')[0])>=2.15,{},{timeout:15000});
+ await pc.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await pc.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:250,y:150}]});
+ await pc.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:565,y:190}]});
+ await pc.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await posPage.waitForFunction(()=>document.getElementById('target').textContent==='Kasa',{},{timeout:10000});
+ await posPage.locator('#interact').tap();await posPage.locator('#pos').waitFor({state:'visible'});
+ assert.equal(await posPage.locator('#posMethod').textContent(),'NAKİT');assert.equal(await posPage.locator('#posConfirm').isDisabled(),true);
+ await posPage.locator('#posScan').tap();assert.equal(await posPage.locator('#posConfirm').isDisabled(),true);
+ await posPage.locator('#posCoins [data-amount="50"]').tap();assert.equal(await posPage.locator('#posConfirm').isDisabled(),true);
+ await posPage.locator('#posReset').tap();
+ await posPage.locator('#posCancel').tap();assert.equal(await posPage.locator('#cash').textContent(),'₺2.500');
+ await posPage.locator('#interact').tap();await posPage.locator('#posScan').tap();
+ for(const n of [20,5,2,1])await posPage.locator('#posCoins [data-amount="'+n+'"]').tap();
+ assert.equal(await posPage.locator('#posConfirm').isEnabled(),true);await posPage.screenshot({path:'qa/pos-cash.png'});
+ await posPage.locator('#posConfirm').tap();await posPage.locator('#pos').waitFor({state:'hidden'});
+ assert.equal(await posPage.locator('#cash').textContent(),'₺2.522');
+ await posPage.locator('#interact').tap();assert.equal(await posPage.locator('#posMethod').textContent(),'KART');
+ assert.equal(await posPage.locator('#posConfirm').isDisabled(),true);await posPage.locator('#posScan').tap();
+ await posPage.screenshot({path:'qa/pos-card.png'});await posPage.locator('#posConfirm').tap();
+ await posPage.locator('#pos').waitFor({state:'hidden'});assert.equal(await posPage.locator('#cash').textContent(),'₺2.571');
+ const recorded=await posPage.evaluate(()=>JSON.parse(localStorage.getItem('freshmart-3d-save-v1')));assert.equal(recorded.sold,2);assert.equal(recorded.revenue,71);assert.deepEqual(recorded.queue,[]);
+ await posPage.close();assert.deepEqual(errors,[]);
+ await writeFile('qa/report.json',JSON.stringify({status:'passed',environment:'Chromium SwiftShader, mobile viewport, offline file URL, CDP touch; not physical Android',drawCalls:await dataset('drawCalls'),manualPOS:'cash, card, wrong change, cancellation, exact accounting',errors},null,2));
  }catch(e){await page.screenshot({path:'qa/failure.png'});await writeFile('qa/report.json',JSON.stringify({status:'failed',error:String(e),loading:await page.locator('#loadText').textContent(),errors},null,2));throw e}finally{await browser.close()}
