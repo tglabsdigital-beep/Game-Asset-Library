@@ -66,6 +66,15 @@ for key in ['step0','step1','step2','step3','step4','click','coin','cloth','rewa
     encoded=subprocess.check_output(args);assert encoded[:4]==b'OggS'
     audio[key]='data:audio/ogg;base64,'+base64.b64encode(encoded).decode()
     audio_report.append({**e,'embedded_sha256':digest(encoded),'transformation':'FFmpeg Opus encode, loudness normalization, 48kHz output resample'})
+# Replace the selected stock visuals with validated, repository-pinned V3 GLBs.
+v3=out/'assets/v3'
+for e in json.loads((v3/'manifest.json').read_text()):
+    data=(v3/e['file']).read_bytes()
+    assert digest(data)==e['sha256'] and len(data)==e['bytes']
+    doc,_=parse(data)
+    models[e['key']]=base64.b64encode(data).decode()
+    report=[x for x in report if x['key']!=e['key']]
+    report.append({**e,'entry':str((v3/e['file']).relative_to(root)),'embedded_sha256':digest(data),'animations':[a.get('name','') for a in doc.get('animations',[])]})
 (out/'models.generated.json').write_text(json.dumps(models))
 (out/'audio.generated.json').write_text(json.dumps(audio))
 (out/'asset-manifest.json').write_text(json.dumps({'models':report,'audio':audio_report},indent=2))
