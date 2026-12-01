@@ -75,6 +75,16 @@ for e in json.loads((v3/'manifest.json').read_text()):
     models[e['key']]=base64.b64encode(data).decode()
     report=[x for x in report if x['key']!=e['key']]
     report.append({**e,'entry':str((v3/e['file']).relative_to(root)),'embedded_sha256':digest(data),'animations':[a.get('name','') for a in doc.get('animations',[])]})
+# V5 rigged civilian characters replace blocky V3 NPCs; fail if CI assets are absent.
+v5=out/'assets/v5'
+for e in json.loads((v5/'manifest.json').read_text()):
+    data=(v5/e['file']).read_bytes()
+    assert digest(data)==e['sha256'] and len(data)==e['bytes']
+    doc,_=parse(data)
+    assert doc.get('skins')
+    models[e['key']]=base64.b64encode(data).decode()
+    report=[x for x in report if x['key']!=e['key']]
+    report.append({**e,'entry':str((v5/e['file']).relative_to(root)),'embedded_sha256':digest(data)})
 (out/'models.generated.json').write_text(json.dumps(models))
 (out/'audio.generated.json').write_text(json.dumps(audio))
 (out/'asset-manifest.json').write_text(json.dumps({'models':report,'audio':audio_report},indent=2))
